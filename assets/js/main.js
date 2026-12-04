@@ -1,388 +1,202 @@
 /* =========================================================================
-   Portfolio renderer — reads window.PORTFOLIO (assets/data/portfolio.js)
-   and renders both pages. No external dependencies.
+   Foxira — portfolio renderer
+   Reads window.SITE and renders the current page (home / software / mods).
    ========================================================================= */
 (function () {
   "use strict";
 
-  var DATA = window.PORTFOLIO;
-  if (!DATA) return;
+  var SITE = window.SITE;
+  if (!SITE) return;
 
-  /* ------------------------------------------------------------- helpers */
-  function esc(value) {
-    return String(value == null ? "" : value)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
+  var ALL = SITE.software.concat(SITE.mods);
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
 
-  function $(sel, root) { return (root || document).querySelector(sel); }
-  function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
-
-  var ICONS = {
-    check:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>',
-    shield:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 5 5.8v5.4c0 4.4 3 8.1 7 9.8 4-1.7 7-5.4 7-9.8V5.8L12 3Z"/><path d="m9 11.8 2.2 2.2L15.5 9.5"/></svg>',
-    drive:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8.8 4.5h6.4l5.3 9.2-3.2 5.8H6.7l-3.2-5.8 5.3-9.2Z"/><path d="M8.8 4.5 14 13.7m1.2-9.2L9.9 13.7m10.6 0H9.9m-6.4 0 3.2 5.8"/></svg>',
-    search:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>',
-    code:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></svg>',
-    cube:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 2.8 20.5 7v10L12 21.2 3.5 17V7L12 2.8Z"/><path d="M3.7 7.2 12 11.5l8.3-4.3M12 11.5v9.4"/></svg>',
-    clock:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>'
-  };
-
-  function categoryById(id) {
-    for (var i = 0; i < DATA.categories.length; i++) {
-      if (DATA.categories[i].id === id) return DATA.categories[i];
-    }
+  function byId(id) {
+    for (var i = 0; i < ALL.length; i++) if (ALL[i].id === id) return ALL[i];
     return null;
   }
 
-  function categoryIcon(id) { return id === "minecraft" ? ICONS.cube : ICONS.code; }
-
-  function slotLabel(p) {
-    return categoryById(p.category).prefix + "-" + String(p.slot).padStart(2, "0");
+  function categoryOf(p) {
+    return SITE.software.indexOf(p) !== -1 ? "Software" : "Minecraft mod";
   }
 
-  function isReleased(p) { return p.status === "verified"; }
-
-  function statusBadge(p) {
-    return isReleased(p)
-      ? '<span class="badge badge-verified">Verified · Released</span>'
-      : '<span class="badge badge-dev">In development</span>';
+  function pageOf(p) {
+    return SITE.software.indexOf(p) !== -1 ? "software.html" : "mods.html";
   }
 
-  function counts() {
-    var out = { all: DATA.projects.length, released: 0, inDev: 0 };
-    DATA.categories.forEach(function (c) { out[c.id] = 0; });
-    DATA.projects.forEach(function (p) {
-      out[p.category] = (out[p.category] || 0) + 1;
-      if (isReleased(p)) out.released++;
-      else out.inDev++;
+  function extAttrs(url) {
+    return ' href="' + esc(url) + '" target="_blank" rel="noopener noreferrer"';
+  }
+
+  /* ---- Navigation ---------------------------------------------------- */
+  function markNav() {
+    var page = document.body.getAttribute("data-page");
+    var links = document.querySelectorAll(".nav-links a[data-nav]");
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].getAttribute("data-nav") === page) {
+        links[i].setAttribute("aria-current", "page");
+      }
+    }
+  }
+
+  /* ---- Featured cards (home) ----------------------------------------- */
+  function renderFeatured() {
+    var host = document.getElementById("featured");
+    if (!host) return;
+    var html = "";
+    SITE.featured.forEach(function (id) {
+      var p = byId(id);
+      if (!p) return;
+      var img = p.images[0];
+      html +=
+        '<a class="card reveal" href="' + pageOf(p) + '#' + esc(p.id) + '">' +
+          '<div class="card-media"><img src="' + esc(img.src) + '" alt="' + esc(img.alt) + '" loading="lazy"></div>' +
+          '<div class="card-body">' +
+            '<div class="card-cat">' + esc(categoryOf(p)) + '</div>' +
+            '<h3>' + esc(p.name) + '</h3>' +
+            '<p>' + esc(p.tagline) + '</p>' +
+            '<span class="card-link">View project <span class="arrow">&rarr;</span></span>' +
+          '</div>' +
+        '</a>';
     });
-    return out;
+    host.innerHTML = html;
   }
 
-  /* -------------------------------------------------------- card rendering */
-  function projectCard(project) {
-    var cat = categoryById(project.category);
-    var media = project.media || [];
-    var mainImg = media.length
-      ? '<div class="media-frame"><img class="card-media" src="' + esc(media[0].src) + '" alt="' + esc(media[0].alt) + '" loading="lazy" width="854" height="480"></div>'
-      : "";
-    var thumbs = media.length > 1
-      ? '<div class="media-thumbs" role="group" aria-label="Screenshots for ' + esc(project.name) + '">' +
-        media.map(function (m, i) {
-          return (
-            '<button type="button" class="media-thumb' + (i === 0 ? " active" : "") +
-            '" data-src="' + esc(m.src) + '" data-alt="' + esc(m.alt) +
-            '" aria-label="Show screenshot ' + (i + 1) + ': ' + esc(m.alt) + '">' +
-            '<img src="' + esc(m.src) + '" alt="" loading="lazy"></button>'
-          );
-        }).join("") + "</div>"
-      : "";
-    var tech = (project.technologies || [])
-      .map(function (t) { return '<span class="tech-chip">' + esc(t) + "</span>"; })
-      .join("");
-    var features = (project.features || [])
-      .map(function (f) { return "<li>" + esc(f) + "</li>"; })
-      .join("");
-    var footRight = project.repository
-      ? '<a class="card-link" href="' + esc(project.repository) + '" target="_blank" rel="noopener noreferrer">GitHub ↗</a>'
-      : '<span class="card-license">' + esc(project.license || "") + "</span>";
-    var versionChip = project.version
-      ? ' <span class="version-chip mono' + (isReleased(project) ? "" : " dev") + '">v' + esc(project.version) + "</span>"
-      : "";
-    var metaLine = (project.completed || "In development") + " · " + project.platforms;
+  /* ---- Gallery ------------------------------------------------------- */
+  function galleryHTML(p) {
+    var imgs = p.images;
+    var multi = imgs.length > 1;
+    var h = '<div class="gallery" data-gallery="' + esc(p.id) + '">';
+    h += '<div class="gallery-main">' +
+           '<img class="gallery-img" src="' + esc(imgs[0].src) + '" alt="' + esc(imgs[0].alt) + '">' +
+           (multi ? '<span class="gallery-count"><span class="g-cur">1</span> / ' + imgs.length + '</span>' : '') +
+         '</div>';
+    if (multi) {
+      h += '<div class="gallery-thumbs" role="tablist" aria-label="' + esc(p.name) + ' screenshots">';
+      imgs.forEach(function (im, i) {
+        h += '<button class="thumb" type="button" role="tab" data-i="' + i + '"' +
+             ' aria-current="' + (i === 0 ? 'true' : 'false') + '"' +
+             ' aria-label="Show image ' + (i + 1) + ' of ' + imgs.length + '">' +
+             '<img src="' + esc(im.src) + '" alt="" loading="lazy"></button>';
+      });
+      h += '</div>';
+    }
+    h += '</div>';
+    return h;
+  }
+
+  function wireGalleries(root) {
+    var galleries = root.querySelectorAll("[data-gallery]");
+    Array.prototype.forEach.call(galleries, function (g) {
+      var p = byId(g.getAttribute("data-gallery"));
+      if (!p || p.images.length < 2) return;
+      var main = g.querySelector(".gallery-img");
+      var cur = g.querySelector(".g-cur");
+      var thumbs = g.querySelectorAll(".thumb");
+      Array.prototype.forEach.call(thumbs, function (t) {
+        t.addEventListener("click", function () {
+          var i = parseInt(t.getAttribute("data-i"), 10);
+          var im = p.images[i];
+          if (!im) return;
+          main.src = im.src;
+          main.alt = im.alt;
+          if (cur) cur.textContent = String(i + 1);
+          Array.prototype.forEach.call(thumbs, function (o) {
+            o.setAttribute("aria-current", o === t ? "true" : "false");
+          });
+        });
+      });
+    });
+  }
+
+  /* ---- Project article ----------------------------------------------- */
+  function projectHTML(p) {
+    var chips = "";
+    if (p.version) chips += '<span class="chip version">v' + esc(p.version) + '</span>';
+    if (p.status) chips += '<span class="chip dev">' + esc(p.status) + '</span>';
+
+    var links = "";
+    if (p.curseforge) {
+      links += '<a class="btn primary"' + extAttrs(p.curseforge) + '>CurseForge <span class="arrow">&rarr;</span></a>';
+    }
+    if (p.links) {
+      p.links.forEach(function (l) {
+        links += '<a class="btn"' + extAttrs(l.url) + '>' + esc(l.label) + ' <span class="arrow">&rarr;</span></a>';
+      });
+    }
+
+    var feats = "";
+    p.features.forEach(function (f) { feats += "<li>" + esc(f) + "</li>"; });
+
+    var tech = "";
+    p.tech.forEach(function (t) { tech += "<span>" + esc(t) + "</span>"; });
 
     return (
-      '<article class="card card-verified reveal" data-category="' + esc(project.category) + '" data-status="' + esc(project.status) + '" aria-label="' + esc(project.name) + '">' +
-        '<div class="card-top">' +
-          '<span class="slot-id">ENTRY ' + slotLabel(project) + "</span>" +
-          statusBadge(project) +
-        "</div>" +
-        '<div class="card-body">' +
-          '<h3 class="card-title">' + esc(project.name) + versionChip + "</h3>" +
-          '<p class="card-meta mono">' + esc(metaLine) + "</p>" +
-          mainImg + thumbs +
-          '<p class="card-text">' + esc(project.summary) + "</p>" +
-          (tech ? '<div class="tech-chips">' + tech + "</div>" : "") +
-          (features ? '<p class="needs-label">Key features</p><ul class="feature-list">' + features + "</ul>" : "") +
-          '<div class="card-foot">' +
-            '<span class="cat-chip cat-' + esc(project.category) + '">' + categoryIcon(project.category) + esc(cat.name) + "</span>" +
-            footRight +
+      '<article class="project reveal" id="' + esc(p.id) + '">' +
+        '<div class="project-head"><h2>' + esc(p.name) + "</h2>" + chips + "</div>" +
+        '<p class="project-meta">' + esc(p.meta) + "</p>" +
+        '<div class="project-body">' +
+          galleryHTML(p) +
+          '<div class="project-info">' +
+            '<p class="tagline">' + esc(p.tagline) + "</p>" +
+            '<p class="desc">' + esc(p.description) + "</p>" +
+            '<ul class="features">' + feats + "</ul>" +
+            '<div class="tech">' + tech + "</div>" +
+            '<div class="project-links">' + links + "</div>" +
           "</div>" +
         "</div>" +
       "</article>"
     );
   }
 
-  /* ------------------------------------------------------- shared renderers */
-  function renderSteps(el) {
-    if (!el) return;
-    el.innerHTML = DATA.verification.steps
-      .map(function (s, i) {
-        return (
-          '<div class="step-card reveal"><span class="step-num">0' + (i + 1) + "</span>" +
-          "<h3>" + esc(s.title) + "</h3><p>" + esc(s.text) + "</p></div>"
-        );
-      })
-      .join("");
+  function renderProjects(list, hostId) {
+    var host = document.getElementById(hostId);
+    if (!host) return;
+    host.innerHTML = list.map(projectHTML).join("");
+    wireGalleries(host);
   }
 
-  function renderPolicy(el) {
-    if (!el) return;
-    el.innerHTML = DATA.verification.policy
-      .map(function (p) { return "<li>" + ICONS.check + "<span>" + esc(p) + "</span></li>"; })
-      .join("");
-  }
-
-  function renderDriveAudit() {
-    var driveSummary = $("#drive-audit-summary");
-    if (driveSummary) driveSummary.textContent = DATA.driveAudit.summary;
-    var driveStats = $("#drive-audit-stats");
-    if (driveStats) {
-      driveStats.innerHTML =
-        '<div class="audit-stat"><span class="audit-num">' + DATA.driveAudit.reviewed + '</span><span class="audit-label">projects reviewed</span></div>' +
-        '<div class="audit-stat"><span class="audit-num ok">' + DATA.driveAudit.included + '</span><span class="audit-label">listed on portfolio</span></div>' +
-        '<div class="audit-stat"><span class="audit-num pending">' + DATA.driveAudit.excluded + '</span><span class="audit-label">excluded (owner request)</span></div>';
-    }
-    var evidenceTypes = $("#evidence-types");
-    if (evidenceTypes) {
-      evidenceTypes.innerHTML = DATA.driveAudit.evidenceTypes
-        .map(function (t) { return "<li>" + ICONS.check + "<span>" + esc(t) + "</span></li>"; })
-        .join("");
-    }
-  }
-
-  function renderRepoTable(tbody) {
-    if (!tbody) return;
-    tbody.innerHTML = DATA.repositories
-      .map(function (r) {
-        var badge = r.canVerifyProject
-          ? '<span class="badge badge-verified">Project evidence</span>'
-          : '<span class="badge badge-neutral">' + esc(r.statusLabel || "Repository") + "</span>";
-        return (
-          "<tr>" +
-          '<td><strong>' + esc(r.name) + '</strong><br><a class="mono" href="' + esc(r.url) +
-          '" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a></td>' +
-          "<td>" + esc(r.visibility) + "</td>" +
-          "<td>" + esc(r.finding) + "</td>" +
-          "<td>" + badge + "</td>" +
-          "</tr>"
-        );
-      })
-      .join("");
-  }
-
-  /* ------------------------------------------------------------ index page */
-  function initIndex() {
-    var c = counts();
-
-    /* Hero status panel — real numbers only. */
-    var statusRows = $("#status-rows");
-    if (statusRows) {
-      statusRows.innerHTML =
-        '<div class="status-row"><dt>Projects listed</dt><dd>' + c.all + "</dd></div>" +
-        '<div class="status-row"><dt>Released</dt><dd class="ok">' + c.released + "</dd></div>" +
-        '<div class="status-row"><dt>In development</dt><dd class="dev">' + c.inDev + "</dd></div>" +
-        '<div class="status-row"><dt>Work categories</dt><dd>' + DATA.categories.length + "</dd></div>";
-    }
-    var statusDate = $("#status-date");
-    if (statusDate) statusDate.textContent = DATA.meta.lastUpdated;
-
-    /* Tabs */
-    var tabs = $("#tabs");
-    if (tabs) {
-      var tabDefs = [{ id: "all", name: "All projects", count: c.all }].concat(
-        DATA.categories.map(function (cat) {
-          return { id: cat.id, name: cat.name, count: c[cat.id] || 0 };
-        })
-      );
-      tabs.innerHTML = tabDefs
-        .map(function (t, i) {
-          return (
-            '<button class="tab" role="tab" id="tab-' + t.id + '" data-filter="' + t.id +
-            '" aria-selected="' + (i === 0 ? "true" : "false") + '" aria-controls="project-grid">' +
-            esc(t.name) + '<span class="count">' + t.count + "</span></button>"
-          );
-        })
-        .join("");
-    }
-
-    /* Scope chips */
-    var scopes = $("#scope-chips");
-    function renderScopes(filter) {
-      if (!scopes) return;
-      var chips = [];
-      DATA.categories.forEach(function (cat) {
-        if (filter !== "all" && filter !== cat.id) return;
-        cat.scopes.forEach(function (s) { chips.push(s); });
-      });
-      scopes.innerHTML = chips.length
-        ? chips.map(function (s) { return '<span class="scope-chip">' + esc(s) + "</span>"; }).join("")
-        : "";
-      scopes.style.display = chips.length ? "" : "none";
-    }
-
-    /* Project grid */
-    var grid = $("#project-grid");
-    var tabMeta = $("#tab-meta");
-
-    function renderGrid(filter) {
-      var items = DATA.projects.filter(function (p) {
-        return filter === "all" || p.category === filter;
-      });
-      if (grid) grid.innerHTML = items.map(projectCard).join("");
-      if (tabMeta) {
-        var released = items.filter(isReleased).length;
-        var inDev = items.length - released;
-        var label = filter === "all" ? "all categories" : categoryById(filter).name.toLowerCase();
-        tabMeta.textContent =
-          "// " + label + " · " + items.length + (items.length === 1 ? " project" : " projects") +
-          " · " + released + " released · " + inDev + " in development";
-      }
-      renderScopes(filter);
-      observeReveals(grid || document);
-    }
-
-    if (tabs) {
-      tabs.addEventListener("click", function (e) {
-        var btn = e.target.closest(".tab");
-        if (!btn) return;
-        $all(".tab", tabs).forEach(function (t) { t.setAttribute("aria-selected", "false"); });
-        btn.setAttribute("aria-selected", "true");
-        renderGrid(btn.getAttribute("data-filter"));
-      });
-      tabs.addEventListener("keydown", function (e) {
-        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-        var btns = $all(".tab", tabs);
-        var idx = btns.indexOf(document.activeElement);
-        if (idx === -1) return;
-        var next = e.key === "ArrowRight" ? (idx + 1) % btns.length : (idx - 1 + btns.length) % btns.length;
-        btns[next].focus();
-        btns[next].click();
-        e.preventDefault();
-      });
-    }
-
-    /* Screenshot thumbnail switching (delegated) */
-    if (grid) {
-      grid.addEventListener("click", function (e) {
-        var thumb = e.target.closest(".media-thumb");
-        if (!thumb) return;
-        var body = thumb.closest(".card-body");
-        var main = body && body.querySelector(".card-media");
-        if (!main) return;
-        main.src = thumb.getAttribute("data-src");
-        main.alt = thumb.getAttribute("data-alt");
-        $all(".media-thumb", body).forEach(function (t) { t.classList.remove("active"); });
-        thumb.classList.add("active");
-      });
-    }
-
-    renderGrid("all");
-    renderSteps($("#steps-grid"));
-    renderDriveAudit();
-    renderRepoTable($("#repo-table-body"));
-    renderPolicy($("#policy-list"));
-
-    var contactNote = $("#contact-note");
-    if (contactNote) contactNote.textContent = DATA.profile.contactNote;
-  }
-
-  /* ------------------------------------------------------ verification page */
-  function initVerification() {
-    var c = counts();
-
-    var metaLine = $("#verify-meta");
-    if (metaLine) {
-      metaLine.innerHTML =
-        "<span>" + ICONS.clock + "Analysis date: " + esc(DATA.meta.analysisDate) + "</span>" +
-        "<span>" + ICONS.shield + "Projects listed: " + c.all + "</span>" +
-        "<span>" + ICONS.check + "Released: " + c.released + "</span>" +
-        "<span>" + ICONS.drive + "Drive projects reviewed: " + DATA.driveAudit.reviewed + "</span>";
-    }
-
-    var scanList = $("#scan-list");
-    if (scanList) {
-      scanList.innerHTML = DATA.verification.scanned
-        .map(function (s) { return "<li>" + ICONS.search + "<span>" + esc(s) + "</span></li>"; })
-        .join("");
-    }
-
-    renderDriveAudit();
-    renderRepoTable($("#repo-table-body"));
-
-    var ledger = $("#ledger-body");
-    if (ledger) {
-      ledger.innerHTML = DATA.projects
-        .map(function (p) {
-          var cat = categoryById(p.category);
-          return (
-            "<tr>" +
-            '<td class="mono">' + slotLabel(p) + "</td>" +
-            "<td><strong>" + esc(p.name) + "</strong><br><span class=\"mono\">" +
-              (p.version ? "v" + esc(p.version) + " · " : "") +
-              esc(p.completed || "in development") + "</span></td>" +
-            '<td><span class="cat-chip cat-' + esc(p.category) + '">' + categoryIcon(p.category) + esc(cat.name) + "</span></td>" +
-            "<td>" + statusBadge(p) + "</td>" +
-            "<td>" + esc(p.evidence) + "</td>" +
-            "</tr>"
-          );
-        })
-        .join("");
-    }
-
-    renderPolicy($("#policy-list"));
-    renderSteps($("#steps-grid"));
-  }
-
-  /* ------------------------------------------------------- reveal on scroll */
-  var observer = null;
-  function observeReveals(root) {
-    var els = $all(".reveal", root || document);
-    var reducedMotion =
-      typeof window.matchMedia === "function" &&
+  /* ---- Reveal on scroll ---------------------------------------------- */
+  function reveal() {
+    var els = document.querySelectorAll(".reveal");
+    var reduce = typeof window.matchMedia === "function" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reducedMotion || !("IntersectionObserver" in window)) {
-      els.forEach(function (el) { el.classList.add("visible"); });
+    if (reduce || typeof window.IntersectionObserver !== "function") {
+      Array.prototype.forEach.call(els, function (e) { e.classList.add("in"); });
       return;
     }
-    if (!observer) {
-      observer = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("visible");
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
-      );
-    }
-    els.forEach(function (el) {
-      if (!el.classList.contains("visible")) observer.observe(el);
-    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
+    Array.prototype.forEach.call(els, function (e) { io.observe(e); });
   }
 
-  /* ------------------------------------------------------------------- boot */
-  document.addEventListener("DOMContentLoaded", function () {
+  /* ---- Boot ---------------------------------------------------------- */
+  function boot() {
+    markNav();
     var page = document.body.getAttribute("data-page");
-    if (page === "verification") initVerification();
-    else initIndex();
+    if (page === "home") renderFeatured();
+    if (page === "software") renderProjects(SITE.software, "projects");
+    if (page === "mods") renderProjects(SITE.mods, "projects");
+    reveal();
 
-    $all("[data-year]").forEach(function (el) {
-      el.textContent = String(new Date().getFullYear());
-    });
-    observeReveals(document);
-  });
+    // Deep-link: scroll to a project anchor after render.
+    if (location.hash) {
+      var target = document.getElementById(location.hash.slice(1));
+      if (target) setTimeout(function () { target.scrollIntoView(); }, 60);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
 })();
