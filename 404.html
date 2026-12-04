@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page not found — Fox · Portfolio</title>
+  <meta name="theme-color" content="#0a0e16">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="404">
+  <div class="backdrop" aria-hidden="true"></div>
+  <main>
+    <section class="section" style="padding-top: 120px;">
+      <div class="container">
+        <div class="contact-card">
+          <p class="eyebrow" style="justify-content: center; display: inline-flex;">Error 404</p>
+          <h2>This page doesn't exist</h2>
+          <p>The address may be mistyped, or the page may have moved.</p>
+          <a class="btn btn-primary" id="home-link" href="./">Back to the portfolio</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    // GitHub Pages serves this file for any missing path under the project
+    // site (e.g. /Portfolio/anything). Resolve the site root from the first
+    // path segment so the link works at any depth.
+    (function () {
+      var seg = window.location.pathname.split("/").filter(Boolean)[0];
+      var link = document.getElementById("home-link");
+      if (seg && seg.indexOf(".") === -1) link.setAttribute("href", "/" + seg + "/");
+    })();
+  </script>
+</body>
+</html>
