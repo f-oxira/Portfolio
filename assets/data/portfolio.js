@@ -1,253 +1,184 @@
 /* =========================================================================
-   PORTFOLIO DATA — single source of truth for the entire site.
-   -------------------------------------------------------------------------
-   POLICY (owner-confirmed):
-   - Projects are listed at the owner's discretion, each backed by real
-     artifacts (release builds, source archives, READMEs, screenshots)
-     reviewed in Google Drive. Release status is shown honestly:
-     "verified" = finished release · "in-development" = active project.
-   - No project source code is stored in this repository — images only.
-   - Never invent names, technologies, clients, statistics or testimonials.
-
-   AUDIT RESULT (2026-12-04): 12 Drive projects reviewed → 3 listed
-   (Rivet, Fox's Foxy Cosmetics, This Is You), 9 excluded at owner request.
+   SITE DATA — single source of truth.
+   Facts come from the owner's project files and public CurseForge pages.
+   Images: self-hosted captures from the owner's files, plus public
+   CurseForge CDN images for mods whose captures live only there.
    ========================================================================= */
 
-window.PORTFOLIO = {
-  meta: {
-    lastUpdated: "2026-12-04",
-    analysisDate: "2026-12-04"
-  },
-
+window.SITE = {
   profile: {
-    name: "Fox",
-    handle: "f-oxira",
-    authorName: "Foxira",
+    name: "Foxira",
     role: "Freelance Developer",
     github: "https://github.com/f-oxira",
-    tagline: "Software Development & Minecraft Mods",
-    contactNote:
-      "Additional contact channels (email, Discord, etc.) have not been " +
-      "provided yet and will be listed here once confirmed."
+    curseforge: "https://www.curseforge.com/members/foxira/projects",
+    intro:
+      "I'm Foxira, a freelance developer. I make native desktop tools and " +
+      "client-side Fabric mods — here's what I've designed, built and shipped."
   },
 
-  categories: [
+  software: [
     {
-      id: "software",
-      name: "Software Development",
-      prefix: "SW",
-      description:
-        "Applications, bots, and backend systems, verified against real artifacts.",
-      scopes: [
-        "Discord Bots",
-        "Automation Tools",
-        "Web Applications",
-        "APIs",
-        "Backend Systems",
-        "Desktop Applications",
-        "Utilities"
-      ]
-    },
-    {
-      id: "minecraft",
-      name: "Minecraft Mods",
-      prefix: "MC",
-      description:
-        "Released Minecraft mods, checked against release JARs, source " +
-        "archives, documentation and in-game screenshots.",
-      scopes: ["Fabric", "Client-side", "Java"]
-    }
-  ],
-
-  /* -----------------------------------------------------------------------
-     PROJECT ENTRIES — 3 owner-approved projects.
-     ----------------------------------------------------------------------- */
-  projects: [
-    {
-      id: "sw-01",
-      slot: 1,
-      category: "software",
-      status: "in-development",
+      id: "rivet",
       name: "Rivet",
       version: "0.1.0",
-      completed: null,
-      platforms: "Windows-first desktop · native Rust / egui",
-      license: null,
-      summary:
-        "A Discord server architect: describe your community once and Rivet's AI " +
-        "writes the channels, categories, roles and rules — checked against " +
-        "Discord's real limits — then keeps everything in one place. A native " +
-        "Rust rewrite of the original single-file HTML app, with Firebase " +
-        "accounts and Supabase-synced projects and documents.",
-      technologies: ["Rust", "egui / eframe (OpenGL)", "Firebase Auth", "Supabase", "Anthropic / Groq APIs", "Windows Credential Manager"],
+      status: "In development",
+      meta: "Windows-first desktop · Rust / egui",
+      tagline: "A Rust-native Discord server architect.",
+      description:
+        "Describe your community once and Rivet's AI writes the channels, " +
+        "categories, roles and rules — checked against Discord's real limits — " +
+        "then keeps everything in one place. Rivet started as a single-file " +
+        "HTML app and is being rebuilt as a native Rust desktop application " +
+        "with Firebase accounts and Supabase-synced projects and documents.",
       features: [
-        "AI server architecture: describe your server and pick a size — generates a full channel list and role hierarchy, validated against Discord's limits",
-        "Visual layout editor for categories, text/voice channels and roles — with undo, JSON import/copy and save-to-Library",
+        "AI server architecture — describe your server, pick a size, get a full channel list and role hierarchy validated against Discord's limits",
+        "Visual layout editor for categories, text/voice channels and roles, with undo and JSON import/export",
         "Role editing: colours, hoisting, mentionability and common permissions",
-        "Library and Gallery of saved layouts and documents, synced from Supabase after sign-in",
+        "Library and Gallery of saved layouts, synced from Supabase after sign-in",
         "AI chat and generation through your own Anthropic or Groq API key, stored in Windows Credential Manager",
-        "Firebase email/password accounts with in-app email verification and opt-in saved login"
+        "Firebase email/password accounts with in-app verification and opt-in saved login"
       ],
-      media: [
-        { src: "assets/img/projects/rivet-logo.png",
-          alt: "Rivet logo — a black aperture-style mark with a pink outline" }
+      tech: ["Rust", "egui / eframe", "Firebase Auth", "Supabase", "Anthropic / Groq"],
+      images: [
+        { src: "assets/img/projects/rivet-logo.png", alt: "Rivet logo — a black aperture-style mark with a pink outline" }
       ],
-      evidence:
-        "23 Windows release builds (latest Rivet-9bbebe2.exe, 2026-11-18) and 60 " +
-        "source archives in Drive; native README, Cargo manifest, release notes, " +
-        "design docs and brand assets reviewed on 2026-12-04. Public repository " +
-        "f-oxira/Rivet-Public exists (currently empty).",
-      repository: "https://github.com/f-oxira/Rivet-Public"
-    },
+      links: [
+        { label: "GitHub", url: "https://github.com/f-oxira/Rivet-Public" }
+      ]
+    }
+  ],
+
+  mods: [
     {
-      id: "mc-01",
-      slot: 1,
-      category: "minecraft",
-      status: "verified",
-      name: "Fox's Foxy Cosmetics",
-      version: "1.25.0",
-      completed: "2026-11",
-      platforms: "Minecraft 26.1–26.3 · Fabric · client-side",
-      license: "All Rights Reserved",
-      summary:
-        "A client-side cosmetic mod that gives your Minecraft character a fully " +
-        "customisable fox-inspired look — ears, animated tails, capes, kitsune " +
-        "masks and emotes — personalised through a sleek in-game GUI with live " +
-        "previews. No server installation required.",
-      technologies: ["Java 25", "Fabric Loader 0.19.0+", "Fabric API", "Minecraft 26.x"],
-      features: [
-        "Fox ears: 40 colours, 6 sculpted styles, top/side placement and 4 angles, with independent idle and movement animation",
-        "Animated tails, 20-colour capes, kitsune masks, collars with a fox-head charm, paw gloves and paw shoes",
-        "18 full-set variants — one pick recolours every cosmetic piece together",
-        "10 particle auras (Flame, Frost, Foxfire, Cherry Petals…) at three intensity levels",
-        "8 fox emotes from a radial popup wheel — Howl, Curled Sleep, Sit, Play Bow, Tail Wag, Ear Flick, Groom, Sniff — with first-person camera follow",
-        "Draggable click GUI (K) with live front-and-back preview, 6 accent themes, and settings that migrate across every update"
-      ],
-      media: [
-        { src: "assets/img/projects/foxy-emote-wheel.png",
-          alt: "Foxy Cosmetics emote wheel in-game, with the Curled Sleep slice highlighted" },
-        { src: "assets/img/projects/foxy-emote-sleep.png",
-          alt: "A Minecraft character with fox ears and tail performing the Curled Sleep emote" }
-      ],
-      evidence:
-        "Release JARs 1.24.0 and 1.25.0 (plus mc26.3 copies), the 201-file source " +
-        "tree, CurseForge description and changelog, QA report and exact-JAR " +
-        "gameplay screenshots reviewed in Google Drive on 2026-12-04.",
-      repository: null
-    },
-    {
-      id: "mc-02",
-      slot: 2,
-      category: "minecraft",
-      status: "verified",
+      id: "this-is-you",
       name: "This Is You",
       version: "1.0.0",
-      completed: "2026-12",
-      platforms: "Minecraft 26.2 · Fabric · client-side",
-      license: "Proprietary (All Rights Reserved)",
-      summary:
-        "Show up as yourself: an identity mod inspired by pronouns.page. Set your " +
-        "names and pronouns, pick your flags, wear pride capes and tags, and share " +
-        "a profile card anyone can open with one key — backed by a privacy-aware " +
-        "cloud profile with live sync. Servers never need the mod installed.",
-      technologies: ["Java 25", "Fabric Loader / API", "Supabase (Postgres, Realtime, Edge Functions)", "Web admin dashboard"],
+      meta: "Minecraft 26.2 · Fabric · Client-side",
+      tagline:
+        "Show your names, pronouns and flags to other players, with profile " +
+        "cards, pride capes and personas.",
+      description:
+        "An identity mod inspired by pronouns.page. Set your names and pronouns, " +
+        "pick your flags, wear pride capes and tags, and share a profile card " +
+        "anyone can open with one key — backed by a privacy-aware cloud profile " +
+        "with live sync. Servers never need the mod installed.",
       features: [
-        "Profiles with names and pronoun sets (each with an opinion), tagline, mood, bio, interests and links — one-click import from pronouns.page",
-        "297 searchable flags (42 pride flags plus countries and regions) shown above the name tag with smooth cross-fade cycling",
-        "Pride capes and identity tags anyone can wear, plus granted role tags (Founder, Early supporter, Bug reporter, Tester…)",
-        "Per-field privacy enforced server-side, full profile hiding, and separate personas per server",
-        "Live sync via Supabase Realtime with polling fallback; name-based lookup supports offline-mode servers",
-        "Friends, guestbook and reports with an admin dashboard, read-only web profiles, and 6 languages (EN, ES, DE, FR, PT, PL)"
+        "Names and pronoun sets, each with an opinion, plus tagline, mood, bio and links — one-click import from pronouns.page",
+        "297 searchable flags shown above your name tag with smooth cross-fade cycling",
+        "Pride capes and identity tags, plus granted role tags like Founder and Early supporter",
+        "Per-field privacy enforced server-side, and separate personas for different servers",
+        "Live sync via Supabase Realtime; name-based lookup works on offline-mode servers",
+        "Friends, guestbook and reports, read-only web profiles, and 6 languages"
       ],
-      media: [
-        { src: "assets/img/projects/tiy-profile-card.png",
-          alt: "This Is You profile card showing names, pronouns, flags, role tags and a guestbook entry" },
-        { src: "assets/img/projects/tiy-pride-capes.png",
-          alt: "This Is You pride capes screen with cape options" }
+      tech: ["Java 25", "Fabric API", "Supabase", "Realtime sync", "Web dashboard"],
+      images: [
+        { src: "assets/img/projects/tiy-profile-card.png", alt: "Profile card with names, pronouns, flags and role tags" },
+        { src: "assets/img/projects/tiy-names.png", alt: "Names and pronouns editor" },
+        { src: "assets/img/projects/tiy-flags.png", alt: "Flag picker with pride and region flags" },
+        { src: "assets/img/projects/tiy-style.png", alt: "Style editor with colour and gradient pickers" },
+        { src: "assets/img/projects/tiy-themes.png", alt: "Card theme selection" },
+        { src: "assets/img/projects/tiy-pride-capes.png", alt: "Pride capes screen" },
+        { src: "assets/img/projects/tiy-tags.png", alt: "Identity tags screen" },
+        { src: "assets/img/projects/tiy-settings.png", alt: "Settings and account sync" }
       ],
-      evidence:
-        "Release JARs this-is-you-1.0.0 and this-is-you-admin-1.0.0, the full " +
-        "source archive, the 25 KB project README, licence and an eight-image " +
-        "CurseForge gallery reviewed in Google Drive on 2026-12-04.",
-      repository: null
-    }
-  ],
-
-  /* -----------------------------------------------------------------------
-     AUDIT FINDINGS — factual results, safe for public display.
-     ----------------------------------------------------------------------- */
-  repositories: [
-    {
-      name: "f-oxira/Portfolio",
-      url: "https://github.com/f-oxira/Portfolio",
-      visibility: "Private",
-      statusLabel: "Site repository",
-      finding:
-        "Holds this portfolio site only. No project source code is stored or " +
-        "published here — images and factual metadata only.",
-      canVerifyProject: false
+      curseforge: "https://www.curseforge.com/minecraft/mc-mods/this-is-you"
     },
     {
-      name: "f-oxira/Rivet-Public",
-      url: "https://github.com/f-oxira/Rivet-Public",
-      visibility: "Public",
-      statusLabel: "Project repository",
-      finding:
-        "Public repository for the Rivet desktop app (created 2026-11-16), " +
-        "currently empty while the app is in active development.",
-      canVerifyProject: false
+      id: "foxy-cosmetics",
+      name: "Foxs Foxy Cosmetics",
+      version: "1.25.0",
+      meta: "Minecraft 26.1–26.3 · Fabric · Client-side",
+      tagline:
+        "Fully customisable fox-themed cosmetics — ears, tails, capes, masks, " +
+        "gloves, shoes, collars and colour presets.",
+      description:
+        "A lightweight cosmetic mod that gives your character a fox-inspired " +
+        "look, personalised through a sleek in-game GUI with live previews. " +
+        "Perform eight fox emotes from a radial wheel, tune every colour, and " +
+        "keep your settings across every update. No server install needed.",
+      features: [
+        "Fox ears: 40 colours, 6 sculpted styles, top/side placement and 4 angles, animated independently",
+        "Animated tails, 20-colour capes, kitsune masks, collars, paw gloves and paw shoes",
+        "18 full-set variants — one pick recolours every piece together",
+        "10 particle auras at three intensity levels",
+        "8 emotes from a radial wheel, with first-person camera follow",
+        "Draggable GUI (K) with live front-and-back preview and 6 accent themes"
+      ],
+      tech: ["Java 25", "Fabric Loader 0.19.0+", "Fabric API", "Client-side"],
+      images: [
+        { src: "assets/img/projects/foxy-look-top.png", alt: "Fox ears worn in-game — natural top placement" },
+        { src: "assets/img/projects/foxy-ears-inward.png", alt: "Fox ears angled inward, in-game" },
+        { src: "assets/img/projects/foxy-look-side.png", alt: "Fox ears in the side placement, in-game" },
+        { src: "assets/img/projects/foxy-emote-wheel.png", alt: "Emote wheel with the Curled Sleep slice highlighted" },
+        { src: "assets/img/projects/foxy-emote-sleep.png", alt: "Curled Sleep emote in-game" },
+        { src: "assets/img/projects/foxy-emote-ear-flick.png", alt: "Ear Flick emote in-game" },
+        { src: "assets/img/projects/foxy-idle.gif", alt: "Animated idle motion of the fox ears" },
+        { src: "assets/img/projects/foxy-walking.gif", alt: "Animated walking motion of the fox ears" }
+      ],
+      curseforge: "https://www.curseforge.com/minecraft/mc-mods/foxs-foxy-cosmetics"
+    },
+    {
+      id: "kitty-cosmetics",
+      name: "Foxs Kitty Cosmetics",
+      version: null,
+      meta: "Minecraft 26.1.2–26.2 · Fabric · Client-side",
+      tagline:
+        "Cute feline cosmetics — ears, tails, collars, wings and shoulder companions.",
+      description:
+        "A lightweight, client-only visual mod that lets you customise your " +
+        "player with feline ears, tails, collars, wings and accessories. " +
+        "Everything is 100% client-side, so you can wear your favourite " +
+        "cosmetics on any vanilla server or multiplayer world.",
+      features: [
+        "Six cat-ear styles with twitch animations, and six smooth tails that wag and bend as you move",
+        "Collars and harnesses in 12 colour palettes, plus whiskers, noses, face bows and glasses",
+        "Paw gloves and paw shoes tailored for standard and slim player models",
+        "Layered Cat, Angel and Ribbon wings, plus Shoulder Cat, Sleeping Cat and Mini Kitten companions",
+        "In-game menu (K): 12 palettes, Smooth/Plush finishes, Classic/Petite sizing and particle trails",
+        "Settings for armour visibility, fit clearance, animation intensity and companions"
+      ],
+      tech: ["Java 25", "Fabric Loader 0.19.5+", "Fabric API", "Client-side"],
+      images: [
+        { src: "https://media.forgecdn.net/attachments/1973/555/2026-09-24_22-50-48-png.png", alt: "Kitty Cosmetics in-game screenshot" },
+        { src: "https://media.forgecdn.net/attachments/1973/554/2026-09-24_22-50-51-png.png", alt: "Kitty Cosmetics in-game screenshot" },
+        { src: "https://media.forgecdn.net/attachments/1973/556/2026-09-24_22-50-56-png.png", alt: "Kitty Cosmetics in-game screenshot" },
+        { src: "https://media.forgecdn.net/attachments/1973/553/2026-09-24_22-50-56-png.png", alt: "Kitty Cosmetics in-game screenshot" }
+      ],
+      curseforge: "https://www.curseforge.com/minecraft/mc-mods/foxs-kitty-cosmetics"
+    },
+    {
+      id: "anti-afk",
+      name: "Foxs Anti Afk",
+      version: null,
+      meta: "Minecraft 26.1–26.3 · Fabric · Client-side",
+      tagline:
+        "Lightweight, mixin-free anti-AFK suite with node-aware auto-reconnect " +
+        "and silent commands.",
+      description:
+        "A client-side utility that keeps your character active, recovers from " +
+        "connection problems, navigates routes intelligently and manages " +
+        "per-server configurations. It uses real vanilla keybindings and client " +
+        "actions rather than artificial packets — no mixins, no extra " +
+        "dependencies. Check your server's rules before use.",
+      features: [
+        "Physical anti-AFK: walk, strafe, sprint, jump, crouch, punch, use item and spin — all configurable, even in menus",
+        "Smart route navigation with obstacle avoidance, stuck detection and automatic recalculation",
+        "Live in-world route rendering: path, waypoints and destination",
+        "Universal auto-reconnect with node awareness for proxy networks — lobby to target backend",
+        "Per-server profiles from the main menu or in-game (U), with 5 repeating silent-command slots",
+        "Optional randomisation: movement variance, look-around, head patterns and hotbar cycling"
+      ],
+      tech: ["Java 25", "Fabric Loader 0.16.0+", "Key Mapping API", "No mixins"],
+      images: [
+        { src: "https://media.forgecdn.net/attachments/1953/756/2026-09-17_13-13-03-png.png", alt: "How Anti Afk rejoins after a connection kick" },
+        { src: "https://media.forgecdn.net/attachments/1957/447/2026-09-18_21-04-41-png.png", alt: "Anti Afk configuration menu" },
+        { src: "https://media.forgecdn.net/attachments/1957/462/2026-09-18_21-03-40-png.png", alt: "Anti Afk configuration menu" },
+        { src: "https://media.forgecdn.net/attachments/1973/495/2026-09-24_22-20-32-png.png", alt: "Webhooks menu" },
+        { src: "https://media.forgecdn.net/attachments/1973/496/screenshot-2026-09-24-222210-png.png", alt: "Anti Afk keybinds" }
+      ],
+      curseforge: "https://www.curseforge.com/minecraft/mc-mods/foxs-anti-afk"
     }
   ],
 
-  driveAudit: {
-    date: "2026-12-04",
-    reviewed: 12,
-    included: 3,
-    excluded: 9,
-    summary:
-      "The owner's Google Drive was audited folder by folder: release builds " +
-      "and JARs, source archives (read in place, never copied into this site), " +
-      "READMEs, QA reports, changelogs, real screenshots and brand assets. " +
-      "12 projects were reviewed; 3 are listed — two finished releases and one " +
-      "active development project (Rivet). 9 were excluded at the owner's " +
-      "request, including Discord bots, Linux builds and apps, and unfinished mods.",
-    evidenceTypes: [
-      "Release binaries / mod JARs with version numbers and dates",
-      "Source archives inspected read-only for stack and feature facts",
-      "Project READMEs, design notes, QA reports and changelogs",
-      "Real screenshots and brand assets used on the project cards"
-    ]
-  },
-
-  verification: {
-    scanned: [
-      "Google Drive: Apps & Projects and Minecraft Mods folders, file by file",
-      "Release folders, source archives, docs, previews and screenshot galleries",
-      "Connected GitHub account: repositories, contents, releases and profile",
-      "Workspace files and git history of the portfolio repository",
-      "Owner instructions on which projects to list"
-    ],
-    steps: [
-      {
-        title: "Scan",
-        text: "Every project folder in the owner's Drive is inventoried, and the connected GitHub account is audited via the GitHub API."
-      },
-      {
-        title: "Verify",
-        text: "A project's stack, features and status are read from real artifacts — release builds, source archives and documentation — never assumed."
-      },
-      {
-        title: "Publish",
-        text: "Owner-approved projects go live with real media, an evidence record and an honest status label: released, or in development."
-      }
-    ],
-    policy: [
-      "Every project is owner-approved and backed by real artifacts.",
-      "Release status is shown honestly — released vs in development.",
-      "No fictional projects, clients, reviews, or testimonials.",
-      "No invented statistics, metrics, or experience claims.",
-      "Screenshots and logos are real assets from the owner's files.",
-      "No project source code is stored in this repository."
-    ]
-  }
+  featured: ["rivet", "this-is-you", "foxy-cosmetics"]
 };
