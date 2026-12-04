@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fox — Freelance Software &amp; Minecraft Developer</title>
+  <meta name="description" content="Verification-first freelance portfolio of Fox (f-oxira): software development and Minecraft mods. Every project is backed by real artifacts with honest status labels — nothing invented.">
+  <meta name="theme-color" content="#0a0e16">
+  <meta property="og:title" content="Fox — Freelance Software &amp; Minecraft Developer">
+  <meta property="og:description" content="Verification-first freelance portfolio. Real evidence only — unverifiable entries are clearly marked, never fabricated.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="index">
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html" aria-label="Fox — portfolio home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <defs>
+            <linearGradient id="brand-g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#6d8dff"/><stop offset="1" stop-color="#4ade80"/>
+            </linearGradient>
+          </defs>
+          <path d="M6 7 L14 13.5 L18 13.5 L26 7 L26 16 L16 26.5 L6 16 Z" fill="url(#brand-g)"/>
+        </svg>
+        Fox <small>/ f-oxira</small>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#verification">Verification</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-cta" href="https://github.com/f-oxira" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          GitHub
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============================================================ HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Freelance Developer · Portfolio</p>
+          <h1>Fox</h1>
+          <p class="tagline">Software Development &amp; Minecraft Mods</p>
+          <p class="lede">
+            A verification-first portfolio. Every project here is backed by real
+            artifacts — release builds, source archives and documentation — with
+            honest status labels and nothing invented.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#work">
+              View project entries
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="verification.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 5 5.8v5.4c0 4.4 3 8.1 7 9.8 4-1.7 7-5.4 7-9.8V5.8L12 3Z"/><path d="m9 11.8 2.2 2.2L15.5 9.5"/></svg>
+              Verification report
+            </a>
+          </div>
+        </div>
+
+        <aside class="status-card" aria-label="Portfolio status">
+          <div class="status-card-head"><span class="pulse-dot" aria-hidden="true"></span> Portfolio status · audit</div>
+          <dl class="status-rows" id="status-rows"></dl>
+          <div class="status-card-foot">
+            Last analysed <span class="mono" id="status-date"></span> ·
+            <a href="verification.html">Full report →</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============================================================ WORK -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Selected work</p>
+          <h2>Projects</h2>
+          <p>
+            Work is organised into two categories: Software Development and Minecraft
+            Mods. Every card is built from the project's real artifacts, with its
+            release status shown honestly.
+          </p>
+        </div>
+
+        <div class="tabs" id="tabs" role="tablist" aria-label="Filter projects by category"></div>
+        <p class="tab-meta" id="tab-meta" aria-live="polite"></p>
+        <div class="scope-chips" id="scope-chips" aria-label="Category focus areas"></div>
+
+        <div class="verified-grid" id="project-grid" role="tabpanel" aria-label="Projects"></div>
+      </div>
+    </section>
+
+    <!-- ==================================================== VERIFICATION -->
+    <section class="section" id="verification">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Trust &amp; transparency</p>
+          <h2>How this portfolio is verified</h2>
+          <p>
+            This site is designed for portfolio verification: every claim must trace
+            back to evidence a third party can inspect.
+          </p>
+        </div>
+
+        <div class="steps-grid" id="steps-grid"></div>
+
+        <div class="panel reveal">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8.8 4.5h6.4l5.3 9.2-3.2 5.8H6.7l-3.2-5.8 5.3-9.2Z"/><path d="M8.8 4.5 14 13.7m1.2-9.2L9.9 13.7m10.6 0H9.9m-6.4 0 3.2 5.8"/></svg>
+            Google Drive audit
+          </h3>
+          <p id="drive-audit-summary"></p>
+          <div class="audit-stats" id="drive-audit-stats"></div>
+          <ul class="policy-list" id="evidence-types"></ul>
+        </div>
+
+        <div class="panel reveal">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3.5h12a1 1 0 0 1 1 1V20a.5.5 0 0 1-.5.5H6.5A2.5 2.5 0 0 1 4 18V5.5a2 2 0 0 1 2-2Z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H19"/><path d="M8.5 7.5h7"/></svg>
+            Repository findings
+          </h3>
+          <p>Factual results of the repository scan performed on the analysis date.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Repository</th><th scope="col">Visibility</th><th scope="col">Finding</th><th scope="col">Status</th></tr>
+              </thead>
+              <tbody id="repo-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel reveal">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 5 5.8v5.4c0 4.4 3 8.1 7 9.8 4-1.7 7-5.4 7-9.8V5.8L12 3Z"/><path d="m9 11.8 2.2 2.2L15.5 9.5"/></svg>
+            Content policy
+          </h3>
+          <p>Rules applied to every entry on this site.</p>
+          <ul class="policy-list" id="policy-list"></ul>
+          <p style="margin-top:18px; margin-bottom:0;">
+            <a href="verification.html">Read the full verification report →</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================== ABOUT -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">About</p>
+          <h2>Behind the portfolio</h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-copy reveal">
+            <p>
+              I'm <strong>Fox</strong> — <span class="mono">f-oxira</span> on GitHub — a
+              freelance developer working across <strong>software development</strong>
+              and <strong>Minecraft mods</strong>, published under the author name
+              <strong>Foxira</strong>.
+            </p>
+            <p>
+              This portfolio is verification-first: every project is checked against
+              its real artifacts and documentation, and its status is labelled
+              honestly — released or in development. Nothing on this site is invented.
+            </p>
+            <p>
+              Skills and technologies are deliberately listed <strong>per project</strong>,
+              taken from the actual codebases — not as unsupported claims on a profile.
+            </p>
+          </div>
+          <div class="panel reveal">
+            <h3>Profile facts</h3>
+            <p>Only details verifiable from the connected GitHub account.</p>
+            <dl class="facts">
+              <div class="fact"><dt>Name</dt><dd>Fox</dd></div>
+              <div class="fact"><dt>GitHub</dt><dd><a href="https://github.com/f-oxira" target="_blank" rel="noopener noreferrer">@f-oxira ↗</a></dd></div>
+              <div class="fact"><dt>Mod author name</dt><dd>Foxira</dd></div>
+              <div class="fact"><dt>Focus areas</dt><dd>Software · Minecraft Mods</dd></div>
+              <div class="fact"><dt>Portfolio status</dt><dd>3 projects · 2 released</dd></div>
+              <div class="fact"><dt>Other contact channels</dt><dd class="pending-text">Pending</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= CONTACT -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-card reveal">
+          <h2>Let's build something</h2>
+          <p>
+            Have a software or Minecraft project in mind? GitHub is the verified way to
+            reach me right now — open an issue or start a conversation there.
+          </p>
+          <a class="btn btn-primary" href="https://github.com/f-oxira" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+            Contact via GitHub
+          </a>
+          <p class="contact-note" id="contact-note"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <p>© <span data-year>2026</span> Fox (f-oxira) · Static site, ready for GitHub Pages.</p>
+      <div class="footer-links">
+        <a href="verification.html">Verification report</a>
+        <a href="https://github.com/f-oxira" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="#work">Back to work ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/data/portfolio.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

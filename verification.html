@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verification Report — Fox · Freelance Portfolio</title>
+  <meta name="description" content="Full verification report for the portfolio of Fox (f-oxira): scan methodology, repository findings, entry status ledger, and content policy.">
+  <meta name="theme-color" content="#0a0e16">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="verification">
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html" aria-label="Fox — portfolio home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <defs>
+            <linearGradient id="brand-g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#6d8dff"/><stop offset="1" stop-color="#4ade80"/>
+            </linearGradient>
+          </defs>
+          <path d="M6 7 L14 13.5 L18 13.5 L26 7 L26 16 L16 26.5 L6 16 Z" fill="url(#brand-g)"/>
+        </svg>
+        Fox <small>/ f-oxira</small>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html#work">Work</a>
+        <a href="verification.html" aria-current="page">Verification</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#contact">Contact</a>
+        <a class="nav-cta" href="https://github.com/f-oxira" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          GitHub
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Trust &amp; transparency</p>
+        <h1>Portfolio verification report</h1>
+        <p>
+          This report documents exactly what was analysed and what was found.
+          Projects are verified against the owner's Google Drive artifacts —
+          release builds, source archives, documentation and real media — and
+          listed with honest status labels: released, or in development.
+        </p>
+        <div class="meta-line" id="verify-meta"></div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 24px;">
+      <div class="container">
+
+        <div class="panel reveal">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+            What was scanned
+          </h3>
+          <p>Sources examined during the analysis, before any content was generated.</p>
+          <ul class="scan-list" id="scan-list"></ul>
+        </div>
+
+        <div class="panel reveal">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8.8 4.5h6.4l5.3 9.2-3.2 5.8H6.7l-3.2-5.8 5.3-9.2Z"/><path d="M8.8 4.5 14 13.7m1.2-9.2L9.9 13.7m10.6 0H9.9m-6.4 0 3.2 5.8"/></svg>
+            Google Drive audit — primary evidence source
+          </h3>
+          <p id="drive-audit-summary"></p>
+          <div class="audit-stats" id="drive-audit-stats"></div>
+          <ul class="policy-list" id="evidence-types"></ul>
+        </div>
+
+        <div class="panel reveal">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3.5h12a1 1 0 0 1 1 1V20a.5.5 0 0 1-.5.5H6.5A2.5 2.5 0 0 1 4 18V5.5a2 2 0 0 1 2-2Z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H19"/><path d="M8.5 7.5h7"/></svg>
+            Repository findings
+          </h3>
+          <p>
+            Two repositories exist on the connected GitHub account. Project source
+            code is kept private by the owner and is never copied into this site.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Repository</th><th scope="col">Visibility</th><th scope="col">Finding</th><th scope="col">Status</th></tr>
+              </thead>
+              <tbody id="repo-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel reveal">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 5 5.8v5.4c0 4.4 3 8.1 7 9.8 4-1.7 7-5.4 7-9.8V5.8L12 3Z"/><path d="m9 11.8 2.2 2.2L15.5 9.5"/></svg>
+            Entry status ledger
+          </h3>
+          <p>
+            Every project on the portfolio and its verification state. Evidence
+            records refer to private Drive files inspected during the audit;
+            public links are added where they exist, and more will follow as
+            projects are published.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Entry</th><th scope="col">Project</th><th scope="col">Category</th><th scope="col">Status</th><th scope="col">Evidence</th></tr>
+              </thead>
+              <tbody id="ledger-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel reveal">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 5 5.8v5.4c0 4.4 3 8.1 7 9.8 4-1.7 7-5.4 7-9.8V5.8L12 3Z"/><path d="m9 11.8 2.2 2.2L15.5 9.5"/></svg>
+            Content policy
+          </h3>
+          <p>Rules applied to every entry on this site.</p>
+          <ul class="policy-list" id="policy-list"></ul>
+        </div>
+
+        <div class="section-head reveal" style="margin-top: 48px;">
+          <p class="eyebrow">Methodology</p>
+          <h2>Scan → Verify → Publish</h2>
+        </div>
+        <div class="steps-grid" id="steps-grid"></div>
+
+        <div class="panel reveal">
+          <h3>How to re-verify this portfolio yourself</h3>
+          <p>
+            The public GitHub profile is the identity anchor:
+            <a href="https://github.com/f-oxira" target="_blank" rel="noopener noreferrer">github.com/f-oxira ↗</a>,
+            and Rivet's public repository is
+            <a href="https://github.com/f-oxira/Rivet-Public" target="_blank" rel="noopener noreferrer">f-oxira/Rivet-Public ↗</a>.
+            Project evidence (release builds, source archives, QA docs and
+            screenshots) is held privately in the owner's Google Drive and was
+            inspected during the audit — it is deliberately not redistributed
+            here, and no project source code is stored in this repository. When a
+            project is published (for example on CurseForge or GitHub), its public
+            link will be added to the card so anyone can check the claims
+            directly. The site's entire content lives in one auditable data file,
+            <span class="mono">assets/data/portfolio.js</span>.
+          </p>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <p>© <span data-year>2026</span> Fox (f-oxira) · Static site, ready for GitHub Pages.</p>
+      <div class="footer-links">
+        <a href="index.html">← Back to portfolio</a>
+        <a href="https://github.com/f-oxira" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/data/portfolio.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
