@@ -1,19 +1,120 @@
 /* =========================================================================
-   SITE DATA — single source of truth.
-   Facts come from the owner's project files and public CurseForge pages.
-   Images: self-hosted captures from the owner's files, plus public
-   CurseForge CDN images for mods whose captures live only there.
+   SITE DATA. Single source of truth.
+   Facts come from the owner's project files, the Rivet "About" profile,
+   and public CurseForge pages. No em dashes. No project source code.
    ========================================================================= */
 
 window.SITE = {
   profile: {
     name: "Foxira",
-    role: "Freelance Developer",
+    alias: "Rings",
+    avatar: "assets/img/foxira.jpg",
+    role: "Minecraft staff, builder & Discord configuration",
+    location: "United Kingdom",
     github: "https://github.com/f-oxira",
     curseforge: "https://www.curseforge.com/members/foxira/projects",
     intro:
-      "I'm Foxira, a freelance developer. I make native desktop tools and " +
-      "client-side Fabric mods — here's what I've designed, built and shipped."
+      "I'm Foxira, also known as Rings. I'm a UK-based Minecraft staff member " +
+      "and builder, I run RDMC for Discord server configuration, and I build " +
+      "native software and Fabric mods in my spare time."
+  },
+
+  about: {
+    intro:
+      "Hello, I'm Foxira (also known as Rings), a UK-based staff member with " +
+      "experience in Minecraft moderation, management, building, and Discord " +
+      "configuration.",
+    ign: ["Rings_", "foxira_", "Fxuri"],
+    interests: [
+      "Coding: JavaScript and vibe coding",
+      "Minecraft",
+      "Spending time with my dog, Mabel"
+    ],
+    why:
+      "Professionalism, fair decision-making, community experience, " +
+      "reliability, adaptability and inclusivity.",
+    tools:
+      "I built my own staff client so I can work faster and more consistently. " +
+      "Rivet is part of that.",
+    links: [
+      { label: "CurseForge", url: "https://www.curseforge.com/members/foxira/projects" },
+      { label: "RDMC Studio", url: "https://bit.ly/RDMC-Studios" },
+      { label: "GitHub", url: "https://github.com/f-oxira" },
+      { label: "Discord: foxira.md", url: "https://discord.com/users/834689653365800960" },
+      { label: "Instagram: @f.oxira", url: "https://instagram.com/f.oxira" },
+      { label: "Instagram: @rivet_ai", url: "https://instagram.com/rivet_ai" },
+      { label: "Email: foxira.md@gmail.com", url: "mailto:foxira.md@gmail.com" }
+    ]
+  },
+
+  experience: {
+    professional:
+      "I have 1 year of hands-on staffing experience across a variety of " +
+      "Minecraft communities, from small Minehut servers to SMPs averaging " +
+      "50+ players.",
+    skills: [
+      "Moderation and player support",
+      "Staff coordination",
+      "Community engagement",
+      "Building and small-network management",
+      "Professional communication"
+    ],
+    servers: [
+      { name: "EchoSMP Giveaways", role: "Co-Owner" },
+      { name: "EchoSMP", role: "Moderator" },
+      { name: "SpicySMP", role: "Junior Moderator" },
+      { name: "Solaris Network", role: "Manager" },
+      { name: "MerryBoxPVP", role: "Helper" },
+      { name: "Owners Connect", role: "Community Mod" },
+      { name: "ForeignMc", role: "Mod" }
+    ],
+    building: [
+      { name: "WestMC", role: "Builder" },
+      { name: "Acending", role: "Builder" },
+      { name: "Valatic", role: "Trial Builder" }
+    ],
+    why:
+      "Professionalism, fair decision-making, community experience, " +
+      "reliability, adaptability and inclusivity.",
+    tools:
+      "I built my own staff client so I can work faster and more consistently. " +
+      "Rivet is part of that.",
+    vouchesNote: "A selection of vouches from my staff profile."
+  },
+
+  vouches: [
+    { who: "KryzenOrb", role: "HayMC", img: "assets/img/vouches/v6.webp" },
+    { who: "ya\u2026", role: "Jestic's Cavern", img: "assets/img/vouches/v5.webp" },
+    { who: "ve\u2026", role: "Builder", img: "assets/img/vouches/v2.webp" },
+    { who: "flm3x_", role: "StaticPVP", img: "assets/img/vouches/v20.webp" },
+    { who: "Dynasty", role: "UnstablePvP", img: "assets/img/vouches/v28.webp" },
+    { who: "real_alyssa", role: "Guest", img: "assets/img/vouches/v33.webp" },
+    { who: "pbadmanlu\u2026", role: "DWC", img: "assets/img/vouches/v40.webp" },
+    { who: "SrS", role: "Owners United", img: "assets/img/vouches/v24.webp" },
+    { who: "De\u2026", role: "SychnoX", img: "assets/img/vouches/v13.webp" },
+    { who: "Prank\u2026", role: "UniversalMC", img: "assets/img/vouches/v12.webp" }
+  ],
+
+  rdmc: {
+    name: "RDMC Studio",
+    tagline: "Discord server configuration by Foxira.",
+    intro:
+      "RDMC creates clean, well-structured and automated Discord server " +
+      "configurations.",
+    about:
+      "I also operate RDMC, a service focused on creating high-quality, " +
+      "long-term Discord server configurations.",
+    services: [
+      "Full server redesign",
+      "Role hierarchy setup",
+      "Automation and bot systems",
+      "Consistent server theme and structure",
+      "Complete Discord server configuration"
+    ],
+    ownership:
+      "We prefer to create and configure the server ourselves, then transfer " +
+      "ownership to the client once the project is complete.",
+    url: "https://bit.ly/RDMC-Studios"
   },
 
   software: [
@@ -26,12 +127,12 @@ window.SITE = {
       tagline: "A Rust-native Discord server architect.",
       description:
         "Describe your community once and Rivet's AI writes the channels, " +
-        "categories, roles and rules — checked against Discord's real limits — " +
+        "categories, roles and rules, checked against Discord's real limits, " +
         "then keeps everything in one place. Rivet started as a single-file " +
         "HTML app and is being rebuilt as a native Rust desktop application " +
         "with Firebase accounts and Supabase-synced projects and documents.",
       features: [
-        "AI server architecture — describe your server, pick a size, get a full channel list and role hierarchy validated against Discord's limits",
+        "AI server architecture: describe your server, pick a size, get a full channel list and role hierarchy validated against Discord's limits",
         "Visual layout editor for categories, text/voice channels and roles, with undo and JSON import/export",
         "Role editing: colours, hoisting, mentionability and common permissions",
         "Library and Gallery of saved layouts, synced from Supabase after sign-in",
@@ -40,7 +141,8 @@ window.SITE = {
       ],
       tech: ["Rust", "egui / eframe", "Firebase Auth", "Supabase", "Anthropic / Groq"],
       images: [
-        { src: "assets/img/projects/rivet-logo.png", alt: "Rivet logo — a black aperture-style mark with a pink outline" }
+        { src: "assets/img/projects/rivet-mark.png", alt: "Rivet logo: a black aperture-style mark with a pink outline" },
+        { src: "assets/img/projects/rivet-logo.png", alt: "Rivet brand mark on a dark background" }
       ],
       links: [
         { label: "GitHub", url: "https://github.com/f-oxira/Rivet-Public" }
@@ -60,14 +162,14 @@ window.SITE = {
       description:
         "An identity mod inspired by pronouns.page. Set your names and pronouns, " +
         "pick your flags, wear pride capes and tags, and share a profile card " +
-        "anyone can open with one key — backed by a privacy-aware cloud profile " +
+        "anyone can open with one key, backed by a privacy-aware cloud profile " +
         "with live sync. Servers never need the mod installed.",
       features: [
-        "Names and pronoun sets, each with an opinion, plus tagline, mood, bio and links — one-click import from pronouns.page",
+        "Names and pronoun sets, each with an opinion, plus tagline, mood, bio and links. One-click import from pronouns.page",
         "297 searchable flags shown above your name tag with smooth cross-fade cycling",
         "Pride capes and identity tags, plus granted role tags like Founder and Early supporter",
         "Per-field privacy enforced server-side, and separate personas for different servers",
-        "Live sync via Supabase Realtime; name-based lookup works on offline-mode servers",
+        "Live sync via Supabase Realtime. Name-based lookup works on offline-mode servers",
         "Friends, guestbook and reports, read-only web profiles, and 6 languages"
       ],
       tech: ["Java 25", "Fabric API", "Supabase", "Realtime sync", "Web dashboard"],
@@ -87,9 +189,9 @@ window.SITE = {
       id: "foxy-cosmetics",
       name: "Foxs Foxy Cosmetics",
       version: "1.25.0",
-      meta: "Minecraft 26.1–26.3 · Fabric · Client-side",
+      meta: "Minecraft 26.1 to 26.3 · Fabric · Client-side",
       tagline:
-        "Fully customisable fox-themed cosmetics — ears, tails, capes, masks, " +
+        "Fully customisable fox-themed cosmetics: ears, tails, capes, masks, " +
         "gloves, shoes, collars and colour presets.",
       description:
         "A lightweight cosmetic mod that gives your character a fox-inspired " +
@@ -99,21 +201,17 @@ window.SITE = {
       features: [
         "Fox ears: 40 colours, 6 sculpted styles, top/side placement and 4 angles, animated independently",
         "Animated tails, 20-colour capes, kitsune masks, collars, paw gloves and paw shoes",
-        "18 full-set variants — one pick recolours every piece together",
+        "18 full-set variants: one pick recolours every piece together",
         "10 particle auras at three intensity levels",
         "8 emotes from a radial wheel, with first-person camera follow",
         "Draggable GUI (K) with live front-and-back preview and 6 accent themes"
       ],
       tech: ["Java 25", "Fabric Loader 0.19.0+", "Fabric API", "Client-side"],
       images: [
-        { src: "assets/img/projects/foxy-look-top.png", alt: "Fox ears worn in-game — natural top placement" },
+        { src: "assets/img/projects/foxy-look-top.png", alt: "Fox ears worn in-game, natural top placement" },
         { src: "assets/img/projects/foxy-ears-inward.png", alt: "Fox ears angled inward, in-game" },
         { src: "assets/img/projects/foxy-look-side.png", alt: "Fox ears in the side placement, in-game" },
-        { src: "assets/img/projects/foxy-emote-wheel.png", alt: "Emote wheel with the Curled Sleep slice highlighted" },
-        { src: "assets/img/projects/foxy-emote-sleep.png", alt: "Curled Sleep emote in-game" },
-        { src: "assets/img/projects/foxy-emote-ear-flick.png", alt: "Ear Flick emote in-game" },
-        { src: "assets/img/projects/foxy-idle.gif", alt: "Animated idle motion of the fox ears" },
-        { src: "assets/img/projects/foxy-walking.gif", alt: "Animated walking motion of the fox ears" }
+        { src: "assets/img/projects/foxy-emote-wheel.png", alt: "Emote wheel with the Curled Sleep slice highlighted" }
       ],
       curseforge: "https://www.curseforge.com/minecraft/mc-mods/foxs-foxy-cosmetics"
     },
@@ -121,9 +219,9 @@ window.SITE = {
       id: "kitty-cosmetics",
       name: "Foxs Kitty Cosmetics",
       version: null,
-      meta: "Minecraft 26.1.2–26.2 · Fabric · Client-side",
+      meta: "Minecraft 26.1.2 to 26.2 · Fabric · Client-side",
       tagline:
-        "Cute feline cosmetics — ears, tails, collars, wings and shoulder companions.",
+        "Cute feline cosmetics: ears, tails, collars, wings and shoulder companions.",
       description:
         "A lightweight, client-only visual mod that lets you customise your " +
         "player with feline ears, tails, collars, wings and accessories. " +
@@ -150,7 +248,7 @@ window.SITE = {
       id: "anti-afk",
       name: "Foxs Anti Afk",
       version: null,
-      meta: "Minecraft 26.1–26.3 · Fabric · Client-side",
+      meta: "Minecraft 26.1 to 26.3 · Fabric · Client-side",
       tagline:
         "Lightweight, mixin-free anti-AFK suite with node-aware auto-reconnect " +
         "and silent commands.",
@@ -158,13 +256,13 @@ window.SITE = {
         "A client-side utility that keeps your character active, recovers from " +
         "connection problems, navigates routes intelligently and manages " +
         "per-server configurations. It uses real vanilla keybindings and client " +
-        "actions rather than artificial packets — no mixins, no extra " +
+        "actions rather than artificial packets: no mixins, no extra " +
         "dependencies. Check your server's rules before use.",
       features: [
-        "Physical anti-AFK: walk, strafe, sprint, jump, crouch, punch, use item and spin — all configurable, even in menus",
+        "Physical anti-AFK: walk, strafe, sprint, jump, crouch, punch, use item and spin, all configurable, even in menus",
         "Smart route navigation with obstacle avoidance, stuck detection and automatic recalculation",
         "Live in-world route rendering: path, waypoints and destination",
-        "Universal auto-reconnect with node awareness for proxy networks — lobby to target backend",
+        "Universal auto-reconnect with node awareness for proxy networks, lobby to target backend",
         "Per-server profiles from the main menu or in-game (U), with 5 repeating silent-command slots",
         "Optional randomisation: movement variance, look-around, head patterns and hotbar cycling"
       ],
@@ -178,7 +276,5 @@ window.SITE = {
       ],
       curseforge: "https://www.curseforge.com/minecraft/mc-mods/foxs-anti-afk"
     }
-  ],
-
-  featured: ["rivet", "this-is-you", "foxy-cosmetics"]
+  ]
 };

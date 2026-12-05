@@ -1,6 +1,6 @@
-# Foxira — Portfolio
+# Foxira Portfolio
 
-A freelance portfolio for **Foxira ([f-oxira](https://github.com/f-oxira))**, covering **Software Development** and **Minecraft Mods**. Pure static HTML/CSS/JS — no build step, no dependencies — hosted on GitHub Pages.
+A personal portfolio for **Foxira (also known as Rings, [f-oxira](https://github.com/f-oxira))**: Minecraft staff member, builder, Discord configuration specialist (RDMC), and developer of native software and Fabric mods. Pure static HTML/CSS/JS, no build step, hosted on GitHub Pages.
 
 **Live:** https://f-oxira.github.io/Portfolio/
 
@@ -8,49 +8,46 @@ A freelance portfolio for **Foxira ([f-oxira](https://github.com/f-oxira))**, co
 
 | Page | File | Contents |
 |---|---|---|
-| Home | `index.html` | Intro, selected work, category links |
+| Home | `index.html` | About me, interests, why choose me, links |
 | Software | `software.html` | Rivet |
-| Mods | `mods.html` | This Is You · Foxs Foxy Cosmetics · Foxs Kitty Cosmetics · Foxs Anti Afk |
+| Mods | `mods.html` | This Is You, Foxs Foxy Cosmetics, Foxs Kitty Cosmetics, Foxs Anti Afk |
+| Experience | `experience.html` | Staffing experience, skills, server history, vouches |
+| RDMC | `rdmc.html` | RDMC Studio Discord configuration service |
 
-## Projects
+The browser tab title is "Foxira Portfolio" on every page. There is no footer.
 
-| Project | Category | Status |
-|---|---|---|
-| Rivet — Rust-native Discord server architect | Software | In development (v0.1.0) |
-| This Is You | Minecraft mod | Released (v1.0.0) |
-| Foxs Foxy Cosmetics | Minecraft mod | Released (v1.25.0) |
-| Foxs Kitty Cosmetics | Minecraft mod | Released |
-| Foxs Anti Afk | Minecraft mod | Released |
+## Content sources
 
-Every project links to its public CurseForge page (or GitHub for Rivet). Descriptions and feature lists come from the owner's project files and published CurseForge pages. **No project source code is stored here** — images and factual metadata only. No fictional projects, statistics, clients or testimonials.
+- About me, experience, server history, why choose me, links and RDMC text come from the About profile in the owner's Rivet application.
+- The avatar (`assets/img/foxira.jpg`) and the vouch screenshots (`assets/img/vouches/`) are real assets from Rivet.
+- Project descriptions and feature lists come from the owner's project files and public CurseForge pages.
+- Most project screenshots are self-hosted in `assets/img/projects/`. The Kitty Cosmetics and Anti Afk galleries load from the public CurseForge CDN (`media.forgecdn.net`).
+
+No project source code is stored here. No fictional projects, statistics, clients or testimonials. The site uses no em dashes.
 
 ## Structure
 
 ```
-index.html / software.html / mods.html   The three pages (shared header + footer)
-404.html                                 GitHub Pages not-found page
-.nojekyll                                Serve files as-is on GitHub Pages
+index.html / software.html / mods.html / experience.html / rdmc.html
+404.html                          GitHub Pages not-found page
+.nojekyll                         Serve files as-is on GitHub Pages
 assets/
-  css/style.css                          Editorial dark theme, responsive
-  js/main.js                             Renderer — builds each page from the data file
-  data/portfolio.js                      ★ All site content lives here (single source of truth)
-  img/favicon.svg                        Brand mark
-  img/projects/                          Screenshots and brand assets
+  css/style.css                   Editorial dark theme, responsive
+  js/main.js                      Renderer, builds each page from the data file
+  data/portfolio.js               All site content (single source of truth)
+  img/favicon.svg                 Brand mark
+  img/foxira.jpg                  Avatar
+  img/projects/                   Project screenshots and brand assets
+  img/vouches/                    Real vouch screenshots
 ```
-
-Most screenshots are self-hosted in `assets/img/projects/`. The Kitty Cosmetics and Anti Afk galleries are served from the public CurseForge CDN (`media.forgecdn.net`), since those captures live only on CurseForge.
 
 ## Editing content
 
-1. Open `assets/data/portfolio.js` and edit the `software` / `mods` arrays. Each project has `name`, `version` (or `null`), `meta`, `tagline`, `description`, `features`, `tech`, `images` and a `curseforge` or `links` URL.
-2. Add real screenshots to `assets/img/projects/` and reference them in `images` (never mockups, never code).
-3. `featured` on the home page lists project `id`s to highlight.
-
-Pages, galleries and cards all render from this file automatically.
+Open `assets/data/portfolio.js`. It holds `profile`, `about`, `experience`, `vouches`, `rdmc`, `software` and `mods`. Pages, galleries and cards render from this file automatically. Add real images to `assets/img/` and reference them; never add code or mockups.
 
 ## Deploying
 
-The site deploys from `main` (root folder) via GitHub Pages. Merge changes into `main` and Pages rebuilds automatically at https://f-oxira.github.io/Portfolio/. All asset paths are relative, so it works at the Pages subpath and locally.
+The site deploys from `main` (root folder) via GitHub Pages. Merge changes into `main` and Pages rebuilds automatically. All asset paths are relative.
 
 ## Local preview
 
@@ -58,5 +55,3 @@ The site deploys from `main` (root folder) via GitHub Pages. Merge changes into 
 python3 -m http.server 8000
 # then open http://localhost:8000
 ```
-
-Any static file server works — there is nothing to build.
