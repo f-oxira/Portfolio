@@ -52,15 +52,18 @@
         '<p class="alias">also known as ' + esc(p.alias) + ' &middot; ' + esc(p.location) + '</p>' +
         '<p class="lede">' + esc(p.intro) + '</p>' +
         '<div class="hero-actions">' +
-          '<a class="btn primary" href="experience.html">Experience' + arrow() + '</a>' +
+          '<a class="btn primary" href="experience.html">See my experience' + arrow() + '</a>' +
           '<a class="btn" href="rdmc.html">RDMC Studio' + arrow() + '</a>' +
         '</div>' +
       '</div>' +
     '</section>';
 
     h += '<section class="section wrap"><div class="prose reveal">' +
-      '<h2>About me</h2>' +
+      '<div class="section-head"><h2>About me</h2></div>' +
       '<p>' + esc(a.intro) + '</p>' +
+    '</div></section>';
+
+    h += '<section class="section wrap"><div class="reveal">' +
       '<div class="fact-grid">' +
         '<div class="fact"><h3>Minecraft IGN</h3><p>' + a.ign.map(esc).join(" &middot; ") + '</p></div>' +
         '<div class="fact"><h3>Interests</h3><ul class="plain">' +
@@ -70,12 +73,13 @@
     '</div></section>';
 
     h += '<section class="section wrap"><div class="prose reveal">' +
-      '<h2>Why choose me</h2><p>' + esc(a.why) + '</p>' +
+      '<div class="section-head"><h2>Why choose me</h2></div>' +
+      '<p>' + esc(a.why) + '</p>' +
       '<h3>I build my own tools</h3><p>' + esc(a.tools) + '</p>' +
     '</div></section>';
 
     h += '<section class="section wrap"><div class="reveal">' +
-      '<h2 class="block-title">Find me online</h2>' +
+      '<div class="section-head"><h2>Find me online</h2></div>' +
       '<div class="links-grid">' +
         a.links.map(function (l) {
           return '<a class="link-pill"' + ext(l.url) + '>' + esc(l.label) + '</a>';
@@ -83,12 +87,14 @@
       '</div>' +
     '</div></section>';
 
-    h += '<section class="section wrap"><div class="tiles reveal">' +
+    h += '<section class="section wrap"><div class="reveal">' +
+      '<div class="section-head"><h2>What I do</h2></div>' +
+      '<div class="tiles">' +
       '<a class="tile" href="software.html"><div class="tile-top"><h3>Software</h3><span class="arrow">&rarr;</span></div>' +
         '<p>Native desktop tools, including Rivet.</p></a>' +
       '<a class="tile" href="mods.html"><div class="tile-top"><h3>Minecraft Mods</h3><span class="arrow">&rarr;</span></div>' +
         '<p>Client-side Fabric mods, published on CurseForge.</p></a>' +
-    '</div></section>';
+    '</div></div></section>';
 
     host.innerHTML = h;
   }
@@ -106,39 +112,101 @@
     var h = "";
 
     h += '<section class="section wrap"><div class="prose reveal">' +
-      '<h2>Professional experience</h2><p>' + esc(e.professional) + '</p>' +
+      '<div class="section-head"><h2>Professional experience</h2></div>' +
+      '<p>' + esc(e.professional) + '</p>' +
       '<h3>Key skills</h3><ul class="check-list">' +
         e.skills.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") +
       '</ul>' +
     '</div></section>';
 
     h += '<section class="section wrap"><div class="reveal">' +
-      '<h2 class="block-title">Server history</h2>' +
+      '<div class="section-head"><h2>Server history</h2></div>' +
       '<div class="history-cols">' +
         '<div><h3 class="sub">General</h3>' + historyList(e.servers) + '</div>' +
         '<div><h3 class="sub">Building</h3>' + historyList(e.building) + '</div>' +
       '</div>' +
     '</div></section>';
 
-    h += '<section class="section wrap"><div class="prose reveal">' +
-      '<h2>Why choose me</h2><p>' + esc(e.why) + '</p>' +
-      '<h3>I build my own tools</h3><p>' + esc(e.tools) + '</p>' +
-    '</div></section>';
-
-    h += '<section class="section wrap"><div class="reveal">' +
-      '<h2 class="block-title">Vouches</h2>' +
+    h += '<section class="section wrap" id="vouches"><div class="reveal">' +
+      '<div class="section-head">' +
+        '<h2 class="block-title">Vouches</h2>' +
+        '<p class="section-note"><span class="v-total">' + SITE.vouches.length + '</span> screenshots</p>' +
+      '</div>' +
       '<p class="muted-note">' + esc(e.vouchesNote) + '</p>' +
-      '<div class="vouches">' +
-        SITE.vouches.map(function (v) {
-          return '<figure class="vouch">' +
-            '<img src="' + esc(v.img) + '" alt="Vouch from ' + esc(v.who) + ', ' + esc(v.role) + '" loading="lazy">' +
-            '<figcaption>' + esc(v.who) + ' &middot; ' + esc(v.role) + '</figcaption>' +
-          '</figure>';
+      '<div class="vouch-grid">' +
+        SITE.vouches.map(function (v, i) {
+          var cap = v.role ? esc(v.who) + ' &middot; ' + esc(v.role) : esc(v.who);
+          return '<button class="vouch-card reveal" type="button" data-v="' + i + '"' +
+            ' aria-label="Open vouch ' + (i + 1) + ' of ' + SITE.vouches.length + ': ' + esc(v.who) + '">' +
+            '<span class="vouch-shot"><img src="' + esc(v.img) + '" alt="" loading="lazy"></span>' +
+            '<span class="vouch-cap">' + cap + '</span>' +
+          '</button>';
         }).join("") +
       '</div>' +
     '</div></section>';
 
     host.innerHTML = h;
+    wireVouchViewer(host);
+  }
+
+  /* ---- Vouch viewer --------------------------------------------------- */
+  function wireVouchViewer(root) {
+    var cards = root.querySelectorAll("[data-v]");
+    if (!cards.length) return;
+    var viewer = document.createElement("div");
+    viewer.className = "viewer";
+    viewer.setAttribute("role", "dialog");
+    viewer.setAttribute("aria-modal", "true");
+    viewer.setAttribute("aria-label", "Vouch screenshots");
+    viewer.innerHTML =
+      '<button class="viewer-close" type="button" aria-label="Close">&times;</button>' +
+      '<button class="viewer-nav prev" type="button" aria-label="Previous vouch">&larr;</button>' +
+      '<button class="viewer-nav next" type="button" aria-label="Next vouch">&rarr;</button>' +
+      '<figure class="viewer-stage"><img class="viewer-img" alt=""><figcaption class="viewer-cap"></figcaption></figure>';
+    document.body.appendChild(viewer);
+
+    var img = viewer.querySelector(".viewer-img");
+    var cap = viewer.querySelector(".viewer-cap");
+    var idx = 0, last = null;
+
+    function paint() {
+      var v = SITE.vouches[idx];
+      img.src = v.img;
+      img.alt = "Vouch from " + (v.role ? v.who + ", " + v.role : v.who);
+      cap.textContent = (v.role ? v.who + " \u00b7 " + v.role : v.who) +
+        "   (" + (idx + 1) + " / " + SITE.vouches.length + ")";
+    }
+    function open(i) {
+      idx = i; last = document.activeElement; paint();
+      viewer.classList.add("open");
+      document.body.style.overflow = "hidden";
+      viewer.querySelector(".viewer-close").focus();
+    }
+    function close() {
+      viewer.classList.remove("open");
+      document.body.style.overflow = "";
+      if (last && last.focus) last.focus();
+    }
+    function step(d) {
+      idx = (idx + d + SITE.vouches.length) % SITE.vouches.length;
+      paint();
+    }
+
+    Array.prototype.forEach.call(cards, function (c) {
+      c.addEventListener("click", function () { open(parseInt(c.getAttribute("data-v"), 10)); });
+    });
+    viewer.querySelector(".viewer-close").addEventListener("click", close);
+    viewer.querySelector(".prev").addEventListener("click", function () { step(-1); });
+    viewer.querySelector(".next").addEventListener("click", function () { step(1); });
+    viewer.addEventListener("click", function (ev) {
+      if (ev.target === viewer) close();
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (!viewer.classList.contains("open")) return;
+      if (ev.key === "Escape") close();
+      else if (ev.key === "ArrowLeft") step(-1);
+      else if (ev.key === "ArrowRight") step(1);
+    });
   }
 
   /* ---- RDMC ---------------------------------------------------------- */

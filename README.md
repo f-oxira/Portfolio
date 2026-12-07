@@ -11,7 +11,7 @@ A personal portfolio for **Foxira (also known as Rings, [f-oxira](https://github
 | Home | `index.html` | About me, interests, why choose me, links |
 | Software | `software.html` | Rivet |
 | Mods | `mods.html` | This Is You, Foxs Foxy Cosmetics, Foxs Kitty Cosmetics, Foxs Anti Afk |
-| Experience | `experience.html` | Staffing experience, skills, server history, vouches |
+| Experience | `experience.html` | Staffing experience, skills, server history, all 41 vouch screenshots |
 | RDMC | `rdmc.html` | RDMC Studio Discord configuration service |
 
 The browser tab title is "Foxira Portfolio" on every page. There is no footer.
@@ -19,7 +19,7 @@ The browser tab title is "Foxira Portfolio" on every page. There is no footer.
 ## Content sources
 
 - About me, experience, server history, why choose me, links and RDMC text come from the About profile in the owner's Rivet application.
-- The avatar (`assets/img/foxira.jpg`) and the vouch screenshots (`assets/img/vouches/`) are real assets from Rivet.
+- The avatar (`assets/img/foxira.jpg`) and the 41 vouch screenshots (`assets/img/vouches/`) are real assets from Rivet, extracted from its embedded vouch archive. Every vouch in Rivet's data is included except `v7`, which has no screenshot.
 - Project descriptions and feature lists come from the owner's project files and public CurseForge pages.
 - Most project screenshots are self-hosted in `assets/img/projects/`. The Kitty Cosmetics and Anti Afk galleries load from the public CurseForge CDN (`media.forgecdn.net`).
 
@@ -38,7 +38,7 @@ assets/
   img/favicon.svg                 Brand mark
   img/foxira.jpg                  Avatar
   img/projects/                   Project screenshots and brand assets
-  img/vouches/                    Real vouch screenshots
+  img/vouches/                    All 41 real vouch screenshots
 ```
 
 ## Editing content
