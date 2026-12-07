@@ -73,26 +73,51 @@ window.SITE = {
       { name: "Acending", role: "Builder" },
       { name: "Valatic", role: "Trial Builder" }
     ],
-    why:
-      "Professionalism, fair decision-making, community experience, " +
-      "reliability, adaptability and inclusivity.",
-    tools:
-      "I built my own staff client so I can work faster and more consistently. " +
-      "Rivet is part of that.",
-    vouchesNote: "A selection of vouches from my staff profile."
+    vouchesNote: "Screenshots of vouches left on my staff profile, in the order I received them."
   },
 
   vouches: [
+    { who: "M…", role: "Freelancer", img: "assets/img/vouches/v1.webp" },
+    { who: "ve…", role: "Builder", img: "assets/img/vouches/v2.webp" },
+    { who: "d…", role: "AcentraMC", img: "assets/img/vouches/v3.webp" },
+    { who: "ConcordMC", role: null, img: "assets/img/vouches/v4.webp" },
+    { who: "ya…", role: "Jestic's Cavern", img: "assets/img/vouches/v5.webp" },
     { who: "KryzenOrb", role: "HayMC", img: "assets/img/vouches/v6.webp" },
-    { who: "ya\u2026", role: "Jestic's Cavern", img: "assets/img/vouches/v5.webp" },
-    { who: "ve\u2026", role: "Builder", img: "assets/img/vouches/v2.webp" },
+    { who: "Scrainyr", role: "CrystalChaos", img: "assets/img/vouches/v8.webp" },
+    { who: "Al", role: "EchoSMP", img: "assets/img/vouches/v9.webp" },
+    { who: "Frosty", role: "Artist", img: "assets/img/vouches/v10.webp" },
+    { who: "Nasyo", role: "Guest", img: "assets/img/vouches/v11.webp" },
+    { who: "Prank…", role: "UniversalMC", img: "assets/img/vouches/v12.webp" },
+    { who: "De…", role: "SychnoX", img: "assets/img/vouches/v13.webp" },
+    { who: "SandyCheeks", role: "Cresta", img: "assets/img/vouches/v14.webp" },
+    { who: "realp0ps…", role: "Guest", img: "assets/img/vouches/v15.webp" },
+    { who: "Trial Staff", role: null, img: "assets/img/vouches/v16.webp" },
+    { who: "Management", role: null, img: "assets/img/vouches/v17.webp" },
+    { who: "BoiPanda", role: "Guest", img: "assets/img/vouches/v18.webp" },
+    { who: "Clown", role: "Blockfun", img: "assets/img/vouches/v19.webp" },
     { who: "flm3x_", role: "StaticPVP", img: "assets/img/vouches/v20.webp" },
-    { who: "Dynasty", role: "UnstablePvP", img: "assets/img/vouches/v28.webp" },
-    { who: "real_alyssa", role: "Guest", img: "assets/img/vouches/v33.webp" },
-    { who: "pbadmanlu\u2026", role: "DWC", img: "assets/img/vouches/v40.webp" },
+    { who: "adam", role: "Guest", img: "assets/img/vouches/v21.webp" },
+    { who: "Jayden", role: null, img: "assets/img/vouches/v22.webp" },
+    { who: "Stonerz", role: "Cresta", img: "assets/img/vouches/v23.webp" },
     { who: "SrS", role: "Owners United", img: "assets/img/vouches/v24.webp" },
-    { who: "De\u2026", role: "SychnoX", img: "assets/img/vouches/v13.webp" },
-    { who: "Prank\u2026", role: "UniversalMC", img: "assets/img/vouches/v12.webp" }
+    { who: "Wave", role: "MythMC", img: "assets/img/vouches/v25.webp" },
+    { who: "cup", role: "BreezeVanilla", img: "assets/img/vouches/v26.webp" },
+    { who: "therealmash89", role: "EuropeMC", img: "assets/img/vouches/v27.webp" },
+    { who: "Dynasty", role: "UnstablePvP", img: "assets/img/vouches/v28.webp" },
+    { who: "Kumori", role: "Freelancer", img: "assets/img/vouches/v29.webp" },
+    { who: "florence", role: "BlitzMC", img: "assets/img/vouches/v30.webp" },
+    { who: "ugotqd", role: "ForeignMC", img: "assets/img/vouches/v31.webp" },
+    { who: "Crystally_", role: "Unstable PvP", img: "assets/img/vouches/v32.webp" },
+    { who: "real_alyssa", role: "Guest", img: "assets/img/vouches/v33.webp" },
+    { who: "Just_Lex1", role: "Trainee", img: "assets/img/vouches/v34.webp" },
+    { who: "cat", role: null, img: "assets/img/vouches/v35.webp" },
+    { who: "nununuuni", role: "Helper · DSMP", img: "assets/img/vouches/v36.webp" },
+    { who: "PhanTZo", role: "Sr. Helper", img: "assets/img/vouches/v37.webp" },
+    { who: "modinaa", role: "Helper", img: "assets/img/vouches/v38.webp" },
+    { who: "Youssef", role: "ForeignMC", img: "assets/img/vouches/v39.webp" },
+    { who: "pbadmanlu…", role: "DWC", img: "assets/img/vouches/v40.webp" },
+    { who: "specialsn…", role: "CloverMC", img: "assets/img/vouches/v41.webp" },
+    { who: "soccernoob90", role: "Guest", img: "assets/img/vouches/v42.webp" }
   ],
 
   rdmc: {
@@ -141,8 +166,7 @@ window.SITE = {
       ],
       tech: ["Rust", "egui / eframe", "Firebase Auth", "Supabase", "Anthropic / Groq"],
       images: [
-        { src: "assets/img/projects/rivet-mark.png", alt: "Rivet logo: a black aperture-style mark with a pink outline" },
-        { src: "assets/img/projects/rivet-logo.png", alt: "Rivet brand mark on a dark background" }
+        { src: "assets/img/projects/rivet-mark.png", alt: "Rivet logo: a black aperture-style mark with a pink outline" }
       ],
       links: [
         { label: "GitHub", url: "https://github.com/f-oxira/Rivet-Public" }
