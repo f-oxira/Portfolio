@@ -27,13 +27,14 @@ window.SITE = {
       "configuration.",
     ign: ["Rings_", "foxira_", "Fxuri"],
     interests: [
-      "Coding: JavaScript and vibe coding",
+      "Coding: JavaScript, Rust and Python",
       "Minecraft",
       "Spending time with my dog, Mabel"
     ],
-    why:
-      "Professionalism, fair decision-making, community experience, " +
-      "reliability, adaptability and inclusivity.",
+    why: [
+      "I run RDMC, a Discord configuration service: clients get a finished, ready-to-run server handed over at the end of the project.",
+      "One year of hands-on staffing across small Minehut servers and SMPs averaging 50+ players, in roles from Helper to Co-Owner."
+    ],
     tools:
       "I built my own staff client so I can work faster and more consistently. " +
       "Rivet is part of that.",
@@ -87,7 +88,7 @@ window.SITE = {
     { who: "Frosty", role: "Artist", img: "assets/img/vouches/v10.webp" },
     { who: "Nasyo", role: "Guest", img: "assets/img/vouches/v11.webp" },
     { who: "Prank…", role: "UniversalMC", img: "assets/img/vouches/v12.webp" },
-    { who: "De…", role: "SychnoX", img: "assets/img/vouches/v13.webp" },
+    { who: "De SSyhx", role: "SychnoX", img: "assets/img/vouches/v13.webp" },
     { who: "SandyCheeks", role: "Cresta", img: "assets/img/vouches/v14.webp" },
     { who: "realp0ps…", role: "Guest", img: "assets/img/vouches/v15.webp" },
     { who: "Trial Staff", role: null, img: "assets/img/vouches/v16.webp" },
