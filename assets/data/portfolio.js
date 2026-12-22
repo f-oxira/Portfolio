@@ -43,7 +43,6 @@ window.SITE = {
       { label: "GitHub", url: "https://github.com/f-oxira" },
       { label: "Discord: foxira.md", url: "https://discord.com/users/834689653365800960" },
       { label: "Instagram: @f.oxira", url: "https://instagram.com/f.oxira" },
-      { label: "Instagram: @rivet_ai", url: "https://instagram.com/rivet_ai" },
       { label: "Email: foxira.md@gmail.com", url: "mailto:foxira.md@gmail.com" }
     ]
   },
