@@ -168,8 +168,8 @@ window.SITE = {
       ],
       tech: ["C", "C++", "Python", "Shell", "BusyBox", "Linux kernel"],
       images: [
+        { src: "assets/img/projects/bypasser-home-screen.png", alt: "Bypasser desktop home screen with its default background" },
         { src: "assets/img/projects/bypasser-start-menu.png", alt: "Bypasser desktop with its searchable Start menu and floating dock" },
-        { src: "assets/img/projects/bypasser-home-screen.png", alt: "Bypasser desktop home screen" },
         { src: "assets/img/projects/bypasser-personalisation.png", alt: "Personalisation settings for accent colours, wallpaper and desktop options" }
       ],
       links: [

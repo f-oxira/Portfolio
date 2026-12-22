@@ -34,23 +34,7 @@
   }
   function arrow() { return ' <span class="arrow">&rarr;</span>'; }
 
-  /* Split a link label like "Discord: foxira.md" into name + handle, or
-     fall back to the label and the URL host. */
-  function linkMeta(l) {
-    var i = l.label.indexOf(": ");
-    if (i !== -1) return { name: l.label.slice(0, i), sub: l.label.slice(i + 2) };
-    if (l.url.indexOf("mailto:") === 0) return { name: "Email", sub: l.url.slice(7) };
-    var host = l.url;
-    try { host = new URL(l.url).hostname.replace(/^www\./, ""); } catch (e) {}
-    return { name: l.label, sub: host };
-  }
 
-  /* First ~cap characters of a description, cut at a word boundary. */
-  function previewText(text, cap) {
-    if (text.length <= cap) return text;
-    var cut = text.lastIndexOf(" ", cap);
-    return text.slice(0, cut > cap * 0.6 ? cut : cap) + "\u2026";
-  }
 
   /* ---- Navigation ---------------------------------------------------- */
   function markNav() {
@@ -82,19 +66,20 @@
       '</div>' +
     '</section>';
 
-    h += '<section class="section wrap"><div class="prose reveal">' +
-      '<div class="section-head"><h2>About me</h2></div>' +
-      '<p>' + esc(a.intro) + '</p>' +
-    '</div></section>';
-
-    h += '<section class="section wrap"><div class="reveal">' +
-      '<div class="fact-grid">' +
-        '<div class="fact"><h3>Minecraft IGN</h3><p>' + a.ign.map(esc).join(" &middot; ") + '</p></div>' +
-        '<div class="fact"><h3>Interests</h3><ul class="plain">' +
-          a.interests.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") +
-        '</ul></div>' +
+    h += '<section class="section wrap">' +
+      '<div class="prose reveal">' +
+        '<div class="section-head"><h2>About me</h2></div>' +
+        '<p>' + esc(a.intro) + '</p>' +
       '</div>' +
-    '</div></section>';
+      '<div class="reveal">' +
+        '<div class="fact-grid">' +
+          '<div class="fact"><h3>Minecraft IGN</h3><p>' + a.ign.map(esc).join(" &middot; ") + '</p></div>' +
+          '<div class="fact"><h3>Interests</h3><ul class="plain">' +
+            a.interests.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") +
+          '</ul></div>' +
+        '</div>' +
+      '</div>' +
+    '</section>';
 
     h += '<section class="section wrap"><div class="prose reveal">' +
       '<div class="section-head"><h2>Why choose me</h2></div>' +
@@ -119,11 +104,9 @@
       '<div class="section-head"><h2>Find me online</h2></div>' +
       '<div class="links-grid">' +
         a.links.map(function (l) {
-          var m = linkMeta(l);
           return '<a class="link-card"' + ext(l.url) + '>' +
-            '<span class="lc-top"><span class="lc-name">' + esc(m.name) + '</span>' +
+            '<span class="lc-top"><span class="lc-name">' + esc(l.label) + '</span>' +
             '<span class="lc-arrow">&rarr;</span></span>' +
-            '<span class="lc-sub">' + esc(m.sub) + '</span>' +
           '</a>';
         }).join("") +
       '</div>' +
@@ -370,7 +353,7 @@
         '<div class="preview-head"><h2><a href="' + esc(href) + '">' + esc(p.name) + '</a></h2>' + chips + '</div>' +
         '<p class="project-meta">' + esc(p.meta) + '</p>' +
         '<p class="preview-tag">' + esc(p.tagline) + '</p>' +
-        '<p class="preview-desc">' + esc(previewText(p.description, 240)) + '</p>' +
+        '<p class="preview-desc">' + esc(p.description) + '</p>' +
         '<div class="preview-foot">' +
           '<div class="preview-links">' + links + '</div>' +
           '<a class="btn primary" href="' + esc(href) + '">View project' + arrow() + '</a>' +
