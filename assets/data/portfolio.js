@@ -16,7 +16,8 @@ window.SITE = {
     intro:
       "I'm Foxira, also known as Rings. I'm a UK-based Minecraft staff member " +
       "and builder, I run RDMC for Discord server configuration, and I build " +
-      "native software and Fabric mods in my spare time."
+      "an operating system, native software, websites and Fabric mods in my " +
+      "spare time."
   },
 
   about: {
@@ -143,6 +144,71 @@ window.SITE = {
   },
 
   software: [
+    {
+      id: "bypasser",
+      name: "Bypasser",
+      version: "0.2.1",
+      status: "Development prototype",
+      meta: "x86-64 Linux desktop · C / C++ / Python / Shell",
+      tagline: "A lightweight independent Linux operating system built for simplicity, performance and customisation.",
+      description:
+        "Bypasser is an experimental x86-64 Linux desktop built around a direct " +
+        "framebuffer shell, BusyBox and a custom boot process. The project " +
+        "builds its own kernel and BusyBox and stages selected applications from " +
+        "the build host, aiming for a small, understandable system with familiar " +
+        "window controls and a red-and-black desktop. Version 0.2.1 is a " +
+        "development prototype: there is no stable release yet, and the live ISO " +
+        "is unsigned.",
+      features: [
+        "Searchable Start menu, pinned applications, window tiling, drag-and-drop moves, a notification inbox, clock and calendar, and per-account preferences",
+        "Everyday tools: Atlas file manager, Quill notes, Dragon screen capture, Gallery, Terminal, Software and wired networking, with experimental Wi-Fi and Bluetooth",
+        "Shield Antivirus powered by ClamAV: definition updates, background download watch, daily sign-in checks, auto isolation and a restore vault",
+        "System Manager for storage, driver and hardware inventories, app permissions, firewall status, Secure Boot, disk encryption and account recovery",
+        "Update Manager with a signed catalogue, single or bulk installs, version review and package restore",
+        "Live media, a guided UEFI installer with optional LUKS2 encryption, graphical sign-in and locking"
+      ],
+      tech: ["C", "C++", "Python", "Shell", "BusyBox", "Linux kernel"],
+      images: [
+        { src: "assets/img/projects/bypasser-start-menu.png", alt: "Bypasser desktop with its searchable Start menu and floating dock" },
+        { src: "assets/img/projects/bypasser-shield-antivirus.png", alt: "Shield Antivirus showing a sample scan result" },
+        { src: "assets/img/projects/bypasser-security-overview.png", alt: "System Manager security overview for an encrypted installation" }
+      ],
+      links: [
+        { label: "GitHub", url: "https://github.com/f-oxira/Bypasser" }
+      ]
+    },
+    {
+      id: "fylith",
+      name: "FyLith",
+      version: "28.29-rc1",
+      status: "Release candidate",
+      meta: "Discord bot · Static website · GitHub Pages",
+      tagline: "A Discord bot for staff operations, moderation, support and community management, with a public static website.",
+      description:
+        "FyLith (pronounced Fy-Lith) is a Discord bot for support, staff " +
+        "workflows and community management, configurable per server with clear " +
+        "permission boundaries. Its public face is a seven-page static website: " +
+        "home, why, capabilities, how it works, privacy, compare and FAQ. The " +
+        "bot repository stays private; the website ships only the approved " +
+        "content. The current release is v28.29-rc1 and staging/production " +
+        "certification has not been completed.",
+      features: [
+        "Seven short pages instead of one long scroll, every one working without JavaScript",
+        "Feature checklist comparing FyLith with Carl-bot, Dyno and Wick, using only vendor-published facts, date-stamped",
+        "Accessibility built in: one heading per page, skip link, visible focus, keyboard-operable tabs and accordions, AA+ contrast",
+        "Flat design system with self-hosted Source Serif 4 and IBM Plex fonts, one 720px content column and a palette sampled from the artwork",
+        "Static and fast: no trackers, analytics or third-party embeds, with robots.txt, sitemap and social card",
+        "Deployed through an official GitHub Pages workflow, with independent review passes for copy, accessibility, layout and fact-checking"
+      ],
+      tech: ["HTML", "CSS", "JavaScript", "GitHub Pages", "Source Serif 4 / IBM Plex"],
+      images: [
+        { src: "assets/img/projects/fylith-banner.jpg", alt: "FyLith banner: pink cherry blossoms framing the FyLith wordmark on a deep plum background" }
+      ],
+      links: [
+        { label: "Website", url: "https://f-oxira.github.io/FyLith.Page/" },
+        { label: "GitHub", url: "https://github.com/f-oxira/FyLith.Page" }
+      ]
+    },
     {
       id: "rivet",
       name: "Rivet",
