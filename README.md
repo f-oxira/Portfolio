@@ -19,8 +19,8 @@ The browser tab title is "Foxira Portfolio" on every page. There is no footer.
 
 ## Content sources
 
-- About me, experience, server history, why choose me, links and RDMC text come from the About profile in the owner's Rivet application.
-- The avatar (`assets/img/foxira.jpg`) and the 41 vouch screenshots (`assets/img/vouches/`) are real assets from Rivet, extracted from its embedded vouch archive. Every vouch in Rivet's data is included except `v7`, which has no screenshot.
+- About me, experience, server history, links and RDMC text come from the About profile in the owner's Rivet application. The why-choose-me results were written with the owner.
+- The avatar (`assets/img/foxira.jpg`) and the 41 vouch screenshots (`assets/img/vouches/`) are real assets from Rivet, extracted from its embedded vouch archive. Every vouch in Rivet's data is included except `v7`, which has no screenshot. Captions were checked against the screenshots with OCR; names the screenshots themselves truncate are kept as-is.
 - Project descriptions and feature lists come from the owner's project files and public CurseForge pages. Bypasser and FyLith come from the owner's `Bypasser` and `FyLith.Page` GitHub repositories.
 - Most project screenshots are self-hosted in `assets/img/projects/`. The Kitty Cosmetics and Anti Afk galleries load from the public CurseForge CDN (`media.forgecdn.net`). Bypasser and FyLith screenshots are the preview artwork from the owner's repositories.
 

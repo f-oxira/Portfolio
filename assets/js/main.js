@@ -11,6 +11,12 @@
 
   var ALL = SITE.software.concat(SITE.mods);
 
+  /* Project pages live two folders deep (software/<id>/, mods/<id>/), so
+     root-relative asset paths from the data file need ../../ up there.
+     Listing pages sit at the root and don't need it. */
+  var ROOT = document.body.getAttribute("data-project") ? "../../" : "";
+  function asset(src) { return /^https?:\/\//.test(src) ? src : ROOT + src; }
+
   function esc(s) {
     return String(s == null ? "" : s)
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
@@ -92,8 +98,21 @@
 
     h += '<section class="section wrap"><div class="prose reveal">' +
       '<div class="section-head"><h2>Why choose me</h2></div>' +
-      '<p>' + esc(a.why) + '</p>' +
+      '<ul class="check-list">' +
+        a.why.map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("") +
+      '</ul>' +
       '<h3>I build my own tools</h3><p>' + esc(a.tools) + '</p>' +
+    '</div></section>';
+
+    var vCount = SITE.vouches.length;
+    h += '<section class="section wrap"><div class="reveal proof">' +
+      '<div class="proof-num">' + vCount + '</div>' +
+      '<div class="proof-body">' +
+        '<h2>Vouches</h2>' +
+        '<p>' + vCount + ' screenshots of vouches left on my staff profile by clients, ' +
+        'staff and server owners, in the order I received them.</p>' +
+        '<a class="btn" href="experience.html#vouches">See all ' + vCount + ' vouches' + arrow() + '</a>' +
+      '</div>' +
     '</div></section>';
 
     h += '<section class="section wrap"><div class="reveal">' +
@@ -254,7 +273,7 @@
     var imgs = p.images, multi = imgs.length > 1;
     var h = '<div class="gallery" data-gallery="' + esc(p.id) + '">';
     h += '<div class="gallery-main">' +
-      '<img class="gallery-img" src="' + esc(imgs[0].src) + '" alt="' + esc(imgs[0].alt) + '">' +
+      '<img class="gallery-img" src="' + esc(asset(imgs[0].src)) + '" alt="' + esc(imgs[0].alt) + '">' +
       (multi ? '<span class="gallery-count"><span class="g-cur">1</span> / ' + imgs.length + '</span>' : '') +
     '</div>';
     if (multi) {
@@ -263,7 +282,7 @@
         h += '<button class="thumb" type="button" role="tab" data-i="' + i + '"' +
           ' aria-current="' + (i === 0 ? 'true' : 'false') + '"' +
           ' aria-label="Show image ' + (i + 1) + ' of ' + imgs.length + '">' +
-          '<img src="' + esc(im.src) + '" alt="" loading="lazy"></button>';
+          '<img src="' + esc(asset(im.src)) + '" alt="" loading="lazy"></button>';
       });
       h += '</div>';
     }
@@ -281,7 +300,7 @@
           var i = parseInt(t.getAttribute("data-i"), 10);
           var im = p.images[i];
           if (!im) return;
-          main.src = im.src; main.alt = im.alt;
+          main.src = asset(im.src); main.alt = im.alt;
           if (cur) cur.textContent = String(i + 1);
           Array.prototype.forEach.call(thumbs, function (o) {
             o.setAttribute("aria-current", o === t ? "true" : "false");
