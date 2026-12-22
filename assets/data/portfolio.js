@@ -42,7 +42,6 @@ window.SITE = {
       { label: "RDMC Studio", url: "https://bit.ly/RDMC-Studios" },
       { label: "GitHub", url: "https://github.com/f-oxira" },
       { label: "Discord: foxira.md", url: "https://discord.com/users/834689653365800960" },
-      { label: "Instagram: @f.oxira", url: "https://instagram.com/f.oxira" },
       { label: "Email: foxira.md@gmail.com", url: "mailto:foxira.md@gmail.com" }
     ]
   },
@@ -169,8 +168,8 @@ window.SITE = {
       tech: ["C", "C++", "Python", "Shell", "BusyBox", "Linux kernel"],
       images: [
         { src: "assets/img/projects/bypasser-start-menu.png", alt: "Bypasser desktop with its searchable Start menu and floating dock" },
-        { src: "assets/img/projects/bypasser-shield-antivirus.png", alt: "Shield Antivirus showing a sample scan result" },
-        { src: "assets/img/projects/bypasser-security-overview.png", alt: "System Manager security overview for an encrypted installation" }
+        { src: "assets/img/projects/bypasser-home-screen.png", alt: "Bypasser desktop home screen" },
+        { src: "assets/img/projects/bypasser-personalisation.png", alt: "Personalisation settings for accent colours, wallpaper and desktop options" }
       ],
       links: [
         { label: "GitHub", url: "https://github.com/f-oxira/Bypasser" }
