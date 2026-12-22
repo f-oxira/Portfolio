@@ -1,6 +1,6 @@
 # Foxira Portfolio
 
-A personal portfolio for **Foxira (also known as Rings, [f-oxira](https://github.com/f-oxira))**: Minecraft staff member, builder, Discord configuration specialist (RDMC), and developer of native software and Fabric mods. Pure static HTML/CSS/JS, no build step, hosted on GitHub Pages.
+A personal portfolio for **Foxira (also known as Rings, [f-oxira](https://github.com/f-oxira))**: Minecraft staff member, builder, Discord configuration specialist (RDMC), and developer of an operating system, native software, websites and Fabric mods. Pure static HTML/CSS/JS, no build step, hosted on GitHub Pages.
 
 **Live:** https://f-oxira.github.io/Portfolio/
 
@@ -9,7 +9,7 @@ A personal portfolio for **Foxira (also known as Rings, [f-oxira](https://github
 | Page | File | Contents |
 |---|---|---|
 | Home | `index.html` | About me, interests, why choose me, links |
-| Software | `software.html` | Rivet |
+| Software | `software.html` | Bypasser, FyLith, Rivet |
 | Mods | `mods.html` | This Is You, Foxs Foxy Cosmetics, Foxs Kitty Cosmetics, Foxs Anti Afk |
 | Experience | `experience.html` | Staffing experience, skills, server history, all 41 vouch screenshots |
 | RDMC | `rdmc.html` | RDMC Studio Discord configuration service |
@@ -20,8 +20,8 @@ The browser tab title is "Foxira Portfolio" on every page. There is no footer.
 
 - About me, experience, server history, why choose me, links and RDMC text come from the About profile in the owner's Rivet application.
 - The avatar (`assets/img/foxira.jpg`) and the 41 vouch screenshots (`assets/img/vouches/`) are real assets from Rivet, extracted from its embedded vouch archive. Every vouch in Rivet's data is included except `v7`, which has no screenshot.
-- Project descriptions and feature lists come from the owner's project files and public CurseForge pages.
-- Most project screenshots are self-hosted in `assets/img/projects/`. The Kitty Cosmetics and Anti Afk galleries load from the public CurseForge CDN (`media.forgecdn.net`).
+- Project descriptions and feature lists come from the owner's project files and public CurseForge pages. Bypasser and FyLith come from the owner's `Bypasser` and `FyLith.Page` GitHub repositories.
+- Most project screenshots are self-hosted in `assets/img/projects/`. The Kitty Cosmetics and Anti Afk galleries load from the public CurseForge CDN (`media.forgecdn.net`). Bypasser and FyLith screenshots are the preview artwork from the owner's repositories.
 
 No project source code is stored here. No fictional projects, statistics, clients or testimonials. The site uses no em dashes.
 
