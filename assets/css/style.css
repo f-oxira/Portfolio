@@ -478,15 +478,113 @@ ul.history .h-role { color: var(--accent); font-size: 13px; white-space: nowrap;
 .viewer-close:focus-visible,
 .viewer-nav:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ---- Links ----------------------------------------------------------- */
-.links-grid { display: flex; flex-wrap: wrap; gap: 12px; }
-.link-pill {
-  font-size: 14px; color: var(--text);
-  padding: 10px 16px; border: 1px solid var(--line);
-  border-radius: 100px; background: var(--bg-raise);
+/* ---- Links (find me online) ------------------------------------------ */
+.links-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  gap: 12px;
+}
+.link-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px;
+  background: var(--bg-raise);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: border-color .15s ease, transform .15s ease;
+}
+.link-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.lc-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.lc-name { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+.lc-arrow { color: var(--accent); font-size: 16px; transition: transform .15s ease; }
+.link-card:hover .lc-arrow { transform: translateX(3px); }
+.lc-sub {
+  font-size: 13px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---- Preview cards (listing pages) ----------------------------------- */
+.preview {
+  display: grid;
+  grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+  padding: 44px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.preview:last-child { border-bottom: none; }
+.preview-media {
+  display: block;
+  aspect-ratio: 16 / 9;
+  background: var(--bg-inset);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.preview-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .25s ease;
+}
+.preview:hover .preview-media img { transform: scale(1.03); }
+.preview-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.preview-head h2 {
+  font-size: clamp(22px, 3vw, 28px);
+  letter-spacing: -0.02em;
+  font-weight: 640;
+  margin: 0;
+}
+.preview-head h2 a:hover { color: var(--accent); }
+.preview .project-meta { margin-bottom: 14px; }
+.preview-tag {
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--text);
+  font-weight: 450;
+  margin: 0 0 10px;
+}
+.preview-desc { color: var(--muted); font-size: 14.5px; margin: 0 0 22px; }
+.preview-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.preview-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.plink {
+  font-size: 13px;
+  color: var(--muted);
+  padding: 7px 13px;
+  border: 1px solid var(--line);
+  border-radius: 100px;
   transition: border-color .15s ease, color .15s ease;
 }
-.link-pill:hover { border-color: var(--accent); color: var(--accent); }
+.plink:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ---- Project page breadcrumb ----------------------------------------- */
+.crumb { padding-top: 28px; }
+.crumb a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--muted);
+  transition: color .15s ease;
+}
+.crumb a:hover { color: var(--accent); }
+#project .project:first-of-type { padding-top: 24px; }
 
 /* ---- RDMC head ------------------------------------------------------- */
 .rdmc-head { padding-bottom: 44px; }
@@ -507,7 +605,9 @@ ul.history .h-role { color: var(--accent); font-size: 13px; white-space: nowrap;
   .btn.primary:hover { background: var(--accent); }
   .tile:hover { transform: none; border-color: var(--line); }
   .vouch-card:hover { transform: none; border-color: var(--line); }
-  .link-pill:hover { border-color: var(--line); color: var(--text); }
+  .link-card:hover { transform: none; border-color: var(--line); }
+  .preview:hover .preview-media img { transform: none; }
+  .link-card:hover .lc-arrow { transform: none; }
   .tile:hover .arrow { transform: none; }
   .btn:hover .arrow { transform: none; }
 }
@@ -544,6 +644,13 @@ ul.history .h-role { color: var(--accent); font-size: 13px; white-space: nowrap;
   .project { padding: 36px 0; }
   .project-meta { margin-bottom: 20px; }
   .project-body { gap: 22px; }
+  .preview { grid-template-columns: 1fr; gap: 18px; padding: 32px 0; }
+  .preview-head h2 { font-size: 22px; }
+  .preview-tag { font-size: 16px; }
+  .preview-desc { font-size: 14px; margin-bottom: 18px; }
+  .preview-foot { flex-direction: column; align-items: stretch; }
+  .preview-foot .btn { justify-content: center; }
+  .crumb { padding-top: 20px; }
   .project-info .tagline { font-size: 16.5px; }
   .project-info .desc { font-size: 14.5px; margin-bottom: 20px; }
   .features { margin-bottom: 20px; }

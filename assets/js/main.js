@@ -28,6 +28,24 @@
   }
   function arrow() { return ' <span class="arrow">&rarr;</span>'; }
 
+  /* Split a link label like "Discord: foxira.md" into name + handle, or
+     fall back to the label and the URL host. */
+  function linkMeta(l) {
+    var i = l.label.indexOf(": ");
+    if (i !== -1) return { name: l.label.slice(0, i), sub: l.label.slice(i + 2) };
+    if (l.url.indexOf("mailto:") === 0) return { name: "Email", sub: l.url.slice(7) };
+    var host = l.url;
+    try { host = new URL(l.url).hostname.replace(/^www\./, ""); } catch (e) {}
+    return { name: l.label, sub: host };
+  }
+
+  /* First ~cap characters of a description, cut at a word boundary. */
+  function previewText(text, cap) {
+    if (text.length <= cap) return text;
+    var cut = text.lastIndexOf(" ", cap);
+    return text.slice(0, cut > cap * 0.6 ? cut : cap) + "\u2026";
+  }
+
   /* ---- Navigation ---------------------------------------------------- */
   function markNav() {
     var page = document.body.getAttribute("data-page");
@@ -82,7 +100,12 @@
       '<div class="section-head"><h2>Find me online</h2></div>' +
       '<div class="links-grid">' +
         a.links.map(function (l) {
-          return '<a class="link-pill"' + ext(l.url) + '>' + esc(l.label) + '</a>';
+          var m = linkMeta(l);
+          return '<a class="link-card"' + ext(l.url) + '>' +
+            '<span class="lc-top"><span class="lc-name">' + esc(m.name) + '</span>' +
+            '<span class="lc-arrow">&rarr;</span></span>' +
+            '<span class="lc-sub">' + esc(m.sub) + '</span>' +
+          '</a>';
         }).join("") +
       '</div>' +
     '</div></section>';
@@ -305,6 +328,60 @@
     wireGalleries(host);
   }
 
+  /* ---- Preview cards (listing pages) --------------------------------- */
+  function previewHTML(p, base) {
+    var chips = "";
+    if (p.version) chips += '<span class="chip version">v' + esc(p.version) + '</span>';
+    if (p.status) chips += '<span class="chip dev">' + esc(p.status) + '</span>';
+
+    var links = "";
+    if (p.curseforge) links += '<a class="plink"' + ext(p.curseforge) + '>CurseForge</a>';
+    if (p.links) p.links.forEach(function (l) {
+      links += '<a class="plink"' + ext(l.url) + '>' + esc(l.label) + '</a>';
+    });
+
+    var href = base + "/" + p.id + "/";
+    var img = p.images && p.images.length ? p.images[0] : null;
+
+    return '<article class="preview reveal" id="' + esc(p.id) + '">' +
+      '<a class="preview-media" href="' + esc(href) + '" tabindex="-1" aria-hidden="true">' +
+        (img ? '<img src="' + esc(img.src) + '" alt="" loading="lazy">' : '') +
+      '</a>' +
+      '<div class="preview-body">' +
+        '<div class="preview-head"><h2><a href="' + esc(href) + '">' + esc(p.name) + '</a></h2>' + chips + '</div>' +
+        '<p class="project-meta">' + esc(p.meta) + '</p>' +
+        '<p class="preview-tag">' + esc(p.tagline) + '</p>' +
+        '<p class="preview-desc">' + esc(previewText(p.description, 240)) + '</p>' +
+        '<div class="preview-foot">' +
+          '<div class="preview-links">' + links + '</div>' +
+          '<a class="btn primary" href="' + esc(href) + '">View project' + arrow() + '</a>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }
+  function renderPreviews(list, hostId, base) {
+    var host = document.getElementById(hostId);
+    if (!host) return;
+    host.innerHTML = list.map(function (p) { return previewHTML(p, base); }).join("");
+  }
+
+  /* ---- Full project page (software/<id>/ and mods/<id>/) ------------- */
+  function renderProjectPage() {
+    var host = document.getElementById("project");
+    if (!host) return;
+    var p = byId(document.body.getAttribute("data-project"));
+    if (!p) {
+      host.innerHTML = '<section class="section wrap"><p>That project doesn\'t exist.</p>' +
+        '<div class="hero-actions"><a class="btn primary" href="../../index.html">Back to home' + arrow() + '</a></div></section>';
+      return;
+    }
+    var isSoft = SITE.software.indexOf(p) !== -1;
+    var crumb = '<nav class="crumb"><a href="../../' + (isSoft ? "software" : "mods") +
+      '.html">&larr; ' + (isSoft ? "Software" : "Mods") + '</a></nav>';
+    host.innerHTML = crumb + projectHTML(p);
+    wireGalleries(host);
+  }
+
   /* ---- Reveal -------------------------------------------------------- */
   function reveal() {
     var els = document.querySelectorAll(".reveal");
@@ -327,8 +404,9 @@
     markNav();
     var page = document.body.getAttribute("data-page");
     if (page === "home") renderHome();
-    else if (page === "software") renderProjects(SITE.software, "projects");
-    else if (page === "mods") renderProjects(SITE.mods, "projects");
+    else if (document.body.getAttribute("data-project")) renderProjectPage();
+    else if (page === "software") renderPreviews(SITE.software, "projects", "software");
+    else if (page === "mods") renderPreviews(SITE.mods, "projects", "mods");
     else if (page === "experience") renderExperience();
     else if (page === "rdmc") renderRdmc();
     reveal();
