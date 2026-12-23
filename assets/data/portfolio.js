@@ -72,7 +72,7 @@ window.SITE = {
       { name: "Acending", role: "Builder" },
       { name: "Valatic", role: "Trial Builder" }
     ],
-    vouchesNote: "Screenshots of vouches left on my staff profile, in the order I received them."
+    vouchesNote: "Screenshots of feedback left on my staff profile by clients, staff and server owners."
   },
 
   vouches: [
