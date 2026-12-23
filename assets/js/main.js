@@ -82,13 +82,7 @@
       '</div>' +
     '</section>';
 
-    h += '<section class="section wrap"><div class="prose reveal">' +
-      '<div class="section-head"><h2>Why choose me</h2></div>' +
-      '<ul class="check-list">' +
-        a.why.map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("") +
-      '</ul>' +
-      '<h3>I build my own tools</h3><p>' + esc(a.tools) + '</p>' +
-    '</div></section>';
+
 
     var vCount = SITE.vouches.length;
     h += '<section class="section wrap"><div class="reveal proof">' +
