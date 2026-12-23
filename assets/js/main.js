@@ -121,7 +121,7 @@
         var image = p.images && p.images.length ? p.images[0] : null;
         var destination = pageOf(p).replace(".html", "") + "/" + p.id + "/";
         return '<a class="featured-card" href="' + esc(destination) + '">' +
-          '<div class="featured-media">' + (image ? '<img src="' + esc(asset(image.src)) + '" alt="' + esc(image.alt) + '" loading="lazy">' : '') + '</div>' +
+          '<div class="featured-media' + (p.id === "rivet" ? " featured-media-logo" : "") + '">' + (image ? '<img src="' + esc(asset(image.src)) + '" alt="' + esc(image.alt) + '" loading="lazy">' : '') + '</div>' +
           '<div class="featured-copy"><div class="featured-title"><h3>' + esc(p.name) + '</h3>' +
           (p.status ? '<span class="chip dev">' + esc(p.status) + '</span>' : '') + '</div>' +
           '<p>' + esc(p.tagline) + '</p><span class="featured-link">View project &rarr;</span></div></a>';
