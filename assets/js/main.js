@@ -175,13 +175,11 @@
         '<button class="vouch-slide" type="button" data-v="0" aria-label="Open current vouch screenshot">' +
           '<img class="vouch-slide-img" src="' + esc(SITE.vouches[0].img) + '" alt="Vouch screenshot 1" loading="lazy">' +
         '</button>' +
-        '<div class="vouch-carousel-controls">' +
-          '<button class="vouch-step prev" type="button" aria-label="Previous screenshot">&larr;</button>' +
+        '<div class="vouch-carousel-meta">' +
           '<span class="vouch-position" aria-live="polite">01 / ' + String(SITE.vouches.length).padStart(2, "0") + '</span>' +
-          '<button class="vouch-step next" type="button" aria-label="Next screenshot">&rarr;</button>' +
+          '<span class="vouch-hint">A rotating selection of messages</span>' +
         '</div>' +
         '<div class="vouch-progress" aria-hidden="true"><span></span></div>' +
-        '<p class="vouch-hint">Automatically rotates · Select an image to view it larger</p>' +
       '</div>' +
     '</div></section>';
 
@@ -223,11 +221,9 @@
     function startRotation() {
       if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       stopRotation();
-      rotation = window.setInterval(function () { showSlide(current + 1); }, 5000);
+      rotation = window.setInterval(function () { showSlide(current + 1); }, 4200);
     }
     if (carousel) {
-      carousel.querySelector(".prev").addEventListener("click", function () { showSlide(current - 1); });
-      carousel.querySelector(".next").addEventListener("click", function () { showSlide(current + 1); });
       carousel.addEventListener("mouseenter", stopRotation);
       carousel.addEventListener("mouseleave", startRotation);
       carousel.addEventListener("focusin", stopRotation);
