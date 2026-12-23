@@ -1395,3 +1395,147 @@ html.touch-device .hero .lede, html.touch-device .about-hero .lede { font-size:1
 html.touch-device .section-head h2 { font-size:23px; }
 html.touch-device .links-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 html.touch-device .link-card { min-width:0; padding:14px; }
+
+
+/* Phone layout correction: keep the identity row compact and put the intro
+   beside the portrait, with the longer content flowing at full width. */
+@media (max-width: 760px) {
+  .site-header {
+    height: auto;
+    min-height: 0;
+  }
+  .nav {
+    height: auto;
+    min-height: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 12px;
+    padding-top: 10px;
+    padding-bottom: 7px;
+  }
+  .brand {
+    flex: 0 0 auto;
+    font-size: 15px;
+  }
+  .nav-ext {
+    display: none;
+  }
+  .nav-links {
+    order: 3;
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
+    margin: 5px 0 0;
+    justify-content: space-between;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .nav-links a {
+    flex: 0 0 auto;
+    padding: 7px 5px 8px;
+    font-size: 11px;
+  }
+  .hero.about-hero {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    align-items: start;
+    column-gap: 18px;
+    row-gap: 18px;
+    padding-top: 38px;
+    padding-bottom: 40px;
+  }
+  .hero-portrait {
+    grid-column: 1;
+    grid-row: 1;
+    width: 88px;
+    max-width: 88px;
+    margin: 5px 0 0 4px;
+  }
+  .hero-portrait::before {
+    top: 6px;
+    left: 6px;
+    right: -6px;
+    bottom: -6px;
+  }
+  .about-hero .avatar {
+    width: 88px;
+    height: 110px;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+  .portrait-note { display: none; }
+  .about-hero .hero-text { display: contents; }
+  .about-hero .hero-text h1 {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    margin: 0;
+    font-size: clamp(43px, 11vw, 62px);
+    line-height: .94;
+    overflow-wrap: anywhere;
+  }
+  .about-hero .hero-text .alias {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin: 0;
+    font-size: 10px;
+    line-height: 1.6;
+  }
+  .about-hero .hero-text .lede {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  .about-hero .hero-text .hero-actions {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 2px;
+  }
+  .hero-actions .btn {
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 9px;
+    font-size: 11px;
+    line-height: 1.35;
+    text-align: center;
+    white-space: normal;
+  }
+  .hero-actions .btn.primary { grid-column: 1 / -1; }
+  .section { padding: 38px 0; }
+  .section-head { align-items: flex-start; }
+  .section-head h2, .prose h2 { font-size: 27px; }
+  .featured-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .featured-card, .featured-card:not(:first-child) { display: block; min-width: 0; }
+  .featured-card:first-child { grid-row: auto; }
+  .featured-media,
+  .featured-card:first-child .featured-media,
+  .featured-card:not(:first-child) .featured-media {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+  }
+  .featured-copy,
+  .featured-card:not(:first-child) .featured-copy { padding: 13px 0 0; }
+  .featured-copy p { min-height: 0; }
+  .links-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
+  .link-card { min-width: 0; overflow-wrap: anywhere; }
+  .proof { align-items: center; gap: 18px; }
+  .proof-num { font-size: 58px; }
+  .proof-body h2 { font-size: 24px; }
+  .footer-inner { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 380px) {
+  .hero.about-hero { grid-template-columns: 76px minmax(0, 1fr); column-gap: 15px; }
+  .hero-portrait { width: 76px; max-width: 76px; }
+  .about-hero .avatar { width: 76px; height: 95px; }
+  .about-hero .hero-text h1 { font-size: 44px; }
+  .hero-actions .btn { font-size: 10px; padding-left: 6px; padding-right: 6px; }
+  .proof { align-items: flex-start; }
+  .proof-num { font-size: 52px; }
+}
