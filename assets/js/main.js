@@ -166,19 +166,22 @@
       '</div>' +
     '</div></section>';
 
-    h += '<section class="section wrap" id="vouches"><div class="reveal">' +
+    h += '<section class="section wrap" id="vouches"><div class="reveal vouch-carousel-wrap">' +
       '<div class="section-head">' +
         '<h2 class="block-title">Vouches</h2>' +
-        '<p class="section-note"><span class="v-total">' + SITE.vouches.length + '</span> screenshots</p>' +
       '</div>' +
       '<p class="muted-note">' + esc(e.vouchesNote) + '</p>' +
-      '<div class="vouch-grid">' +
-        SITE.vouches.map(function (v, i) {
-          return '<button class="vouch-card reveal" type="button" data-v="' + i + '"' +
-            ' aria-label="Open vouch screenshot ' + (i + 1) + ' of ' + SITE.vouches.length + '">' +
-            '<span class="vouch-shot"><img src="' + esc(v.img) + '" alt="" loading="lazy"></span>' +
-          '</button>';
-        }).join("") +
+      '<div class="vouch-carousel" aria-label="Vouch screenshot carousel">' +
+        '<button class="vouch-slide" type="button" data-v="0" aria-label="Open current vouch screenshot">' +
+          '<img class="vouch-slide-img" src="' + esc(SITE.vouches[0].img) + '" alt="Vouch screenshot 1" loading="lazy">' +
+        '</button>' +
+        '<div class="vouch-carousel-controls">' +
+          '<button class="vouch-step prev" type="button" aria-label="Previous screenshot">&larr;</button>' +
+          '<span class="vouch-position" aria-live="polite">01 / ' + String(SITE.vouches.length).padStart(2, "0") + '</span>' +
+          '<button class="vouch-step next" type="button" aria-label="Next screenshot">&rarr;</button>' +
+        '</div>' +
+        '<div class="vouch-progress" aria-hidden="true"><span></span></div>' +
+        '<p class="vouch-hint">Automatically rotates · Select an image to view it larger</p>' +
       '</div>' +
     '</div></section>';
 
@@ -190,6 +193,47 @@
   function wireVouchViewer(root) {
     var cards = root.querySelectorAll("[data-v]");
     if (!cards.length) return;
+    var slide = root.querySelector(".vouch-slide");
+    var carousel = root.querySelector(".vouch-carousel");
+    var position = root.querySelector(".vouch-position");
+    var progress = root.querySelector(".vouch-progress span");
+    var current = 0, rotation = null;
+    function showSlide(next) {
+      current = (next + SITE.vouches.length) % SITE.vouches.length;
+      var item = SITE.vouches[current];
+      var slideImg = slide.querySelector("img");
+      slide.classList.add("changing");
+      window.setTimeout(function () {
+        slideImg.src = item.img;
+        slideImg.alt = "Vouch screenshot " + (current + 1);
+        slide.setAttribute("data-v", String(current));
+        position.textContent = String(current + 1).padStart(2, "0") + " / " + String(SITE.vouches.length).padStart(2, "0");
+        slide.classList.remove("changing");
+      }, 160);
+      if (progress) {
+        progress.style.animation = "none";
+        void progress.offsetWidth;
+        progress.style.animation = "";
+      }
+    }
+    function stopRotation() {
+      if (rotation) window.clearInterval(rotation);
+      rotation = null;
+    }
+    function startRotation() {
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      stopRotation();
+      rotation = window.setInterval(function () { showSlide(current + 1); }, 5000);
+    }
+    if (carousel) {
+      carousel.querySelector(".prev").addEventListener("click", function () { showSlide(current - 1); });
+      carousel.querySelector(".next").addEventListener("click", function () { showSlide(current + 1); });
+      carousel.addEventListener("mouseenter", stopRotation);
+      carousel.addEventListener("mouseleave", startRotation);
+      carousel.addEventListener("focusin", stopRotation);
+      carousel.addEventListener("focusout", startRotation);
+      startRotation();
+    }
     var viewer = document.createElement("div");
     viewer.className = "viewer";
     viewer.setAttribute("role", "dialog");
@@ -229,7 +273,7 @@
     }
 
     Array.prototype.forEach.call(cards, function (c) {
-      c.addEventListener("click", function () { open(parseInt(c.getAttribute("data-v"), 10)); });
+      c.addEventListener("click", function () { stopRotation(); open(parseInt(c.getAttribute("data-v"), 10)); });
     });
     viewer.querySelector(".viewer-close").addEventListener("click", close);
     viewer.querySelector(".prev").addEventListener("click", function () { step(-1); });
