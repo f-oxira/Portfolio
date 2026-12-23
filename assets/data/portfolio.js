@@ -14,10 +14,9 @@ window.SITE = {
     github: "https://github.com/f-oxira",
     curseforge: "https://www.curseforge.com/members/foxira/projects",
     intro:
-      "I'm Foxira, also known as Rings. I'm a UK-based Minecraft staff member " +
-      "and builder, I run RDMC for Discord server configuration, and I build " +
-      "an operating system, native software, websites and Fabric mods in my " +
-      "spare time."
+      "I build software, websites and Fabric mods, mostly around the things " +
+      "I enjoy using. I also work in Minecraft communities, from moderation " +
+      "and building to Discord server configuration."
   },
 
   about: {
