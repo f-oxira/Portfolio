@@ -1298,3 +1298,18 @@ ul.plain li { padding: 5px 0; }
   .hero-actions { grid-template-columns: minmax(0, 1fr); }
   .hero-actions .btn.primary { grid-column: auto; }
 }
+
+
+/* Cool midnight base keeps the sky-blue accent consistent across pages. */
+:root {
+  --bg: #050b12;
+  --bg-raise: #0a1520;
+  --bg-inset: #02070d;
+  --line: #1a3448;
+  --line-soft: #122738;
+  --text: #e8f6ff;
+  --muted: #a9c1d2;
+  --faint: #7897aa;
+}
+.site-header { background: rgba(5, 11, 18, .94); }
+.site-footer { background: #030912; }
