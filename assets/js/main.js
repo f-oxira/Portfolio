@@ -270,7 +270,6 @@
         r.services.map(function (s, i) { return '<div class="service-card"><span class="service-index">0' + (i + 1) + '</span><h4>' + esc(s) + '</h4></div>'; }).join("") +
       '</div>' +
       '<h3>How the handover works</h3><p>' + esc(r.ownership) + '</p>' +
-      '<p class="muted-note">The exact scope is agreed before configuration begins, so the server structure and included automation match the community\'s needs.</p>'
       '<div class="project-links"><a class="btn primary"' + ext(r.url) + '>Visit RDMC Studios' + arrow() + '</a></div>' +
     '</div></section>';
     host.innerHTML = h;
