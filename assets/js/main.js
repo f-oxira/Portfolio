@@ -53,10 +53,13 @@
     var h = "";
 
     h += '<section class="hero about-hero wrap">' +
-      '<img class="avatar" src="' + esc(p.avatar) + '" alt="Foxira avatar" width="148" height="148">' +
+      '<div class="hero-portrait">' +
+        '<img class="avatar" src="' + esc(p.avatar) + '" alt="Foxira avatar" width="270" height="338">' +
+        '<p class="portrait-note">Independent work / United Kingdom</p>' +
+      '</div>' +
       '<div class="hero-text">' +
         '<p class="eyebrow">' + esc(p.role) + '</p>' +
-        '<h1>' + esc(p.name) + '</h1>' +
+        '<h1>' + esc(p.name) + '<span class="hero-period">.</span></h1>' +
         '<p class="alias">also known as ' + esc(p.alias) + ' &middot; ' + esc(p.location) + '</p>' +
         '<p class="lede">' + esc(p.intro) + '</p>' +
         '<div class="hero-actions">' +
