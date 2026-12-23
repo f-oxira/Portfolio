@@ -42,6 +42,7 @@ window.SITE = {
       { label: "RDMC Studio", url: "https://bit.ly/RDMC-Studios" },
       { label: "GitHub", url: "https://github.com/f-oxira" },
       { label: "Discord: foxira.md", url: "https://discord.com/users/834689653365800960" },
+      { label: "Email: foxira.md@gmail.com", url: "mailto:foxira.md@gmail.com" },
       { label: "Email: foxira.md@gmail.com", url: "mailto:foxira.md@gmail.com" }
     ]
   },
