@@ -61,7 +61,6 @@
         '<p class="portrait-note">Thanks Aya for the pfp</p>' +
       '</div>' +
       '<div class="hero-text">' +
-        '<p class="eyebrow">' + esc(p.role) + '</p>' +
         '<h1>' + esc(p.name) + '<span class="hero-period">.</span></h1>' +
         '<p class="alias">also known as ' + esc(p.alias) + ' &middot; ' + esc(p.location) + '</p>' +
         '<p class="lede">' + esc(p.intro) + '</p>' +
@@ -175,11 +174,9 @@
       '<p class="muted-note">' + esc(e.vouchesNote) + '</p>' +
       '<div class="vouch-grid">' +
         SITE.vouches.map(function (v, i) {
-          var cap = v.role ? esc(v.who) + ' &middot; ' + esc(v.role) : esc(v.who);
           return '<button class="vouch-card reveal" type="button" data-v="' + i + '"' +
-            ' aria-label="Open vouch ' + (i + 1) + ' of ' + SITE.vouches.length + ': ' + esc(v.who) + '">' +
+            ' aria-label="Open vouch screenshot ' + (i + 1) + ' of ' + SITE.vouches.length + '">' +
             '<span class="vouch-shot"><img src="' + esc(v.img) + '" alt="" loading="lazy"></span>' +
-            '<span class="vouch-cap">' + cap + '</span>' +
           '</button>';
         }).join("") +
       '</div>' +
@@ -212,9 +209,8 @@
     function paint() {
       var v = SITE.vouches[idx];
       img.src = v.img;
-      img.alt = "Vouch from " + (v.role ? v.who + ", " + v.role : v.who);
-      cap.textContent = (v.role ? v.who + " \u00b7 " + v.role : v.who) +
-        "   (" + (idx + 1) + " / " + SITE.vouches.length + ")";
+      img.alt = "Vouch screenshot";
+      cap.textContent = "Screenshot " + (idx + 1) + " / " + SITE.vouches.length;
     }
     function open(i) {
       idx = i; last = document.activeElement; paint();
