@@ -1313,3 +1313,74 @@ ul.plain li { padding: 5px 0; }
 }
 .site-header { background: rgba(5, 11, 18, .94); }
 .site-footer { background: #030912; }
+
+
+/* Phone-first layout is keyed to touch capability, not viewport width.
+   Browser zoom-out can make a phone report a desktop-sized CSS viewport. */
+html.touch-device .hero-portrait::before { content: none; }
+html.touch-device .hero-portrait { max-width: 116px; width: 116px; margin: 0 0 4px 6px; }
+html.touch-device .about-hero .avatar {
+  width: 116px; height: 116px; aspect-ratio: 1 / 1;
+  border-radius: 2px; object-fit: cover;
+}
+html.touch-device .portrait-note {
+  display: block; margin: 13px 0 0; padding: 0;
+  color: var(--faint); font-size: 10px; line-height: 1.4;
+  letter-spacing: .04em; text-transform: none;
+  white-space: nowrap;
+}
+html.touch-device .about-hero {
+  display: grid; grid-template-columns: minmax(0, 1fr);
+  min-height: 0; gap: 20px; align-items: start;
+}
+html.touch-device .about-hero .hero-text { display: block; min-width: 0; }
+html.touch-device .about-hero h1 { font-size: clamp(48px, 8vw, 68px); line-height: .95; }
+html.touch-device .featured-grid {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px;
+}
+html.touch-device .featured-card,
+html.touch-device .featured-card:not(:first-child) {
+  display: block; min-width: 0; padding-bottom: 20px;
+}
+html.touch-device .featured-card:first-child { grid-row: auto; }
+html.touch-device .featured-media,
+html.touch-device .featured-card:first-child .featured-media,
+html.touch-device .featured-card:not(:first-child) .featured-media {
+  aspect-ratio: 16 / 10; min-height: 0; height: auto;
+}
+html.touch-device .featured-copy,
+html.touch-device .featured-card:not(:first-child) .featured-copy { padding: 14px 0 0; }
+html.touch-device .featured-copy p { min-height: 0; }
+html.touch-device .links-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html.touch-device .wrap { width: 100%; max-width: 100%; padding-left: 20px; padding-right: 20px; }
+html.touch-device .site-header { height: auto; min-height: 0; }
+html.touch-device .nav {
+  height: auto; min-height: 0; display: flex; flex-wrap: wrap;
+  gap: 5px 12px; padding-top: 10px; padding-bottom: 8px;
+}
+html.touch-device .nav-links {
+  order: 3; width: 100%; min-width: 0; margin: 0;
+  justify-content: space-between; gap: 4px; overflow-x: auto;
+}
+html.touch-device .nav-links a { flex: 0 0 auto; white-space: nowrap; font-size: 12px; padding: 8px 6px; }
+html.touch-device .nav-ext { margin-left: auto; gap: 12px; }
+html.touch-device .hero { padding-top: 42px; padding-bottom: 42px; }
+html.touch-device .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+html.touch-device .hero-actions .btn { min-width: 0; min-height: 44px; justify-content: center; }
+html.touch-device .hero-actions .btn.primary { grid-column: 1 / -1; }
+html.touch-device .project-body,
+html.touch-device .history-cols,
+html.touch-device .preview { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+html.touch-device .tiles,
+html.touch-device .vouch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html.touch-device .footer-inner { grid-template-columns: minmax(0, 1fr); }
+html.touch-device .footer-links { justify-content: flex-start; }
+@media (max-width: 380px) {
+  html.touch-device .wrap { padding-left: 14px; padding-right: 14px; }
+  html.touch-device .fact-grid,
+  html.touch-device .tiles,
+  html.touch-device .vouch-grid,
+  html.touch-device .links-grid { grid-template-columns: minmax(0, 1fr); }
+  html.touch-device .hero-actions { grid-template-columns: minmax(0, 1fr); }
+  html.touch-device .hero-actions .btn.primary { grid-column: auto; }
+}
