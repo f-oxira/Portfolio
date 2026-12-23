@@ -8,6 +8,9 @@
 
   var SITE = window.SITE;
   if (!SITE) return;
+  if (('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches)) {
+    document.documentElement.classList.add('touch-device');
+  }
 
   var ALL = SITE.software.concat(SITE.mods);
 
@@ -55,7 +58,7 @@
     h += '<section class="hero about-hero wrap">' +
       '<div class="hero-portrait">' +
         '<img class="avatar" src="' + esc(p.avatar) + '" alt="Foxira avatar" width="270" height="338">' +
-        '<p class="portrait-note">Independent work / United Kingdom</p>' +
+        '<p class="portrait-note">Thanks Aya for the pfp</p>' +
       '</div>' +
       '<div class="hero-text">' +
         '<p class="eyebrow">' + esc(p.role) + '</p>' +
