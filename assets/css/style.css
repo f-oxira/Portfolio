@@ -1318,9 +1318,9 @@ ul.plain li { padding: 5px 0; }
 /* Phone-first layout is keyed to touch capability, not viewport width.
    Browser zoom-out can make a phone report a desktop-sized CSS viewport. */
 html.touch-device .hero-portrait::before { content: none; }
-html.touch-device .hero-portrait { max-width: 116px; width: 116px; margin: 0 0 4px 6px; }
+html.touch-device .hero-portrait { max-width: min(100%, 360px); width: 100%; margin: 0 auto 4px; }
 html.touch-device .about-hero .avatar {
-  width: 116px; height: 116px; aspect-ratio: 1 / 1;
+  width: 100%; height: auto; aspect-ratio: 4 / 5;
   border-radius: 2px; object-fit: cover;
 }
 html.touch-device .portrait-note {
