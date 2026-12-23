@@ -177,7 +177,7 @@
         '</button>' +
         '<div class="vouch-carousel-meta">' +
           '<span class="vouch-position" aria-live="polite">01 / ' + String(SITE.vouches.length).padStart(2, "0") + '</span>' +
-          '<span class="vouch-hint">A rotating selection of messages</span>' +
+          '<span class="vouch-hint">Community feedback</span>' +
         '</div>' +
         '<div class="vouch-progress" aria-hidden="true"><span></span></div>' +
       '</div>' +
@@ -232,7 +232,6 @@
       }
     }
     function startRotation() {
-      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       if (rotation) window.clearInterval(rotation);
       rotation = window.setInterval(function () { showSlide(current + 1); }, 5200);
     }
@@ -277,7 +276,7 @@
     }
 
     Array.prototype.forEach.call(cards, function (c) {
-      c.addEventListener("click", function () { stopRotation(); open(parseInt(c.getAttribute("data-v"), 10)); });
+      c.addEventListener("click", function () { open(parseInt(c.getAttribute("data-v"), 10)); });
     });
     viewer.querySelector(".viewer-close").addEventListener("click", close);
     viewer.querySelector(".prev").addEventListener("click", function () { step(-1); });
@@ -510,7 +509,7 @@
       bubble.style.setProperty("--bubble-alpha", (0.22 + ((i * 3) % 5) * 0.07).toFixed(2));
       layer.appendChild(bubble);
     }
-    document.body.appendChild(layer);
+    document.body.insertBefore(layer, document.body.firstChild);
   }
 
   function boot() {
