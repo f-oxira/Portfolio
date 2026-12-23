@@ -60,8 +60,9 @@
         '<p class="alias">also known as ' + esc(p.alias) + ' &middot; ' + esc(p.location) + '</p>' +
         '<p class="lede">' + esc(p.intro) + '</p>' +
         '<div class="hero-actions">' +
-          '<a class="btn primary" href="experience.html">See my experience' + arrow() + '</a>' +
-          '<a class="btn" href="rdmc.html">RDMC Studio' + arrow() + '</a>' +
+          '<a class="btn primary" href="software.html">Explore software' + arrow() + '</a>' +
+          '<a class="btn" href="mods.html">Explore mods' + arrow() + '</a>' +
+          '<a class="btn" href="experience.html">See my experience' + arrow() + '</a>' +
         '</div>' +
       '</div>' +
     '</section>';
@@ -111,6 +112,20 @@
         }).join("") +
       '</div>' +
     '</div></section>';
+
+
+    var featured = [byId("bypasser"), byId("rivet"), byId("this-is-you")].filter(Boolean);
+    h += '<section class="section wrap"><div class="reveal">' +
+      '<div class="section-head"><h2>Selected work</h2><a class="text-link" href="software.html">Browse all software &rarr;</a></div>' +
+      '<div class="featured-grid">' + featured.map(function (p) {
+        var image = p.images && p.images.length ? p.images[0] : null;
+        var destination = pageOf(p).replace(".html", "") + "/" + p.id + "/";
+        return '<a class="featured-card" href="' + esc(destination) + '">' +
+          '<div class="featured-media">' + (image ? '<img src="' + esc(asset(image.src)) + '" alt="' + esc(image.alt) + '" loading="lazy">' : '') + '</div>' +
+          '<div class="featured-copy"><div class="featured-title"><h3>' + esc(p.name) + '</h3>' +
+          (p.status ? '<span class="chip dev">' + esc(p.status) + '</span>' : '') + '</div>' +
+          '<p>' + esc(p.tagline) + '</p><span class="featured-link">View project &rarr;</span></div></a>';
+      }).join("") + '</div></div></section>';
 
     h += '<section class="section wrap"><div class="reveal">' +
       '<div class="section-head"><h2>What I do</h2></div>' +
@@ -231,6 +246,15 @@
       if (ev.key === "Escape") close();
       else if (ev.key === "ArrowLeft") step(-1);
       else if (ev.key === "ArrowRight") step(1);
+      else if (ev.key === "Tab") {
+        var focusable = viewer.querySelectorAll("button:not([disabled])");
+        var first = focusable[0], lastButton = focusable[focusable.length - 1];
+        if (ev.shiftKey && document.activeElement === first) {
+          ev.preventDefault(); lastButton.focus();
+        } else if (!ev.shiftKey && document.activeElement === lastButton) {
+          ev.preventDefault(); first.focus();
+        }
+      }
     });
   }
 
@@ -242,10 +266,11 @@
     var h = '<section class="section wrap"><div class="prose reveal">' +
       '<p class="tagline">' + esc(r.intro) + '</p>' +
       '<p>' + esc(r.about) + '</p>' +
-      '<h3>Services include</h3><ul class="check-list">' +
-        r.services.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") +
-      '</ul>' +
-      '<h3>Ownership</h3><p>' + esc(r.ownership) + '</p>' +
+      '<h3>Services include</h3><div class="service-grid">' +
+        r.services.map(function (s, i) { return '<div class="service-card"><span class="service-index">0' + (i + 1) + '</span><h4>' + esc(s) + '</h4></div>'; }).join("") +
+      '</div>' +
+      '<h3>How the handover works</h3><p>' + esc(r.ownership) + '</p>' +
+      '<p class="muted-note">The exact scope is agreed before configuration begins, so the server structure and included automation match the community\'s needs.</p>'
       '<div class="project-links"><a class="btn primary"' + ext(r.url) + '>Visit RDMC Studios' + arrow() + '</a></div>' +
     '</div></section>';
     host.innerHTML = h;
@@ -401,6 +426,29 @@
     Array.prototype.forEach.call(els, function (e) { io.observe(e); });
   }
 
+  /* ---- Shared footer ------------------------------------------------- */
+  function renderFooter() {
+    var prefix = ROOT;
+    var footer = document.createElement("footer");
+    footer.className = "site-footer";
+    footer.innerHTML =
+      '<div class="wrap footer-inner">' +
+        '<div class="footer-brand"><a class="brand" href="' + prefix + 'index.html"><span class="mark"></span>Foxira</a>' +
+        '<p>Independent projects, software and Minecraft mods.</p></div>' +
+        '<nav class="footer-links" aria-label="Footer">' +
+          '<a href="' + prefix + 'software.html">Software</a>' +
+          '<a href="' + prefix + 'mods.html">Mods</a>' +
+          '<a href="' + prefix + 'experience.html">Experience</a>' +
+          '<a href="' + prefix + 'rdmc.html">RDMC Studio</a>' +
+          '<a href="https://github.com/f-oxira" target="_blank" rel="noopener noreferrer">GitHub</a>' +
+          '<a href="https://www.curseforge.com/members/foxira/projects" target="_blank" rel="noopener noreferrer">CurseForge</a>' +
+        '</nav>' +
+        '<div class="footer-bottom"><small>© ' + new Date().getFullYear() + ' Foxira</small>' +
+          '<a href="#top" class="back-top">Back to top ↑</a></div>' +
+      '</div>';
+    document.body.appendChild(footer);
+  }
+
   /* ---- Boot ---------------------------------------------------------- */
   function boot() {
     markNav();
@@ -411,6 +459,7 @@
     else if (page === "mods") renderPreviews(SITE.mods, "projects", "mods");
     else if (page === "experience") renderExperience();
     else if (page === "rdmc") renderRdmc();
+    renderFooter();
     reveal();
     if (location.hash) {
       var t = document.getElementById(location.hash.slice(1));
