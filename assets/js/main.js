@@ -266,6 +266,7 @@
       viewer.classList.remove("open");
       document.body.style.overflow = "";
       if (last && last.focus) last.focus();
+      startRotation();
     }
     function step(d) {
       idx = (idx + d + SITE.vouches.length) % SITE.vouches.length;
