@@ -1539,3 +1539,42 @@ html.touch-device .link-card { min-width:0; padding:14px; }
   .proof { align-items: flex-start; }
   .proof-num { font-size: 52px; }
 }
+
+
+/* A quiet animated ambient glow adds depth without competing with content. */
+body { isolation: isolate; position: relative; }
+body::before {
+  content: "";
+  position: fixed;
+  z-index: 0;
+  inset: -28%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 18% 28%, rgba(24, 112, 165, .17), transparent 34%),
+    radial-gradient(ellipse at 78% 22%, rgba(30, 91, 145, .13), transparent 32%),
+    radial-gradient(ellipse at 62% 82%, rgba(16, 125, 164, .12), transparent 36%),
+    radial-gradient(ellipse at 12% 88%, rgba(24, 65, 112, .12), transparent 30%);
+  background-size: 150% 150%;
+  animation: ambient-drift 34s ease-in-out infinite alternate;
+  will-change: background-position, transform;
+}
+.site-header, main, .site-footer { position: relative; z-index: 1; }
+@keyframes ambient-drift {
+  0% { background-position: 0% 15%; transform: translate3d(-1.5%, -1%, 0) scale(1); }
+  50% { background-position: 70% 45%; transform: translate3d(1.5%, 1%, 0) scale(1.035); }
+  100% { background-position: 100% 85%; transform: translate3d(-.5%, 1.5%, 0) scale(1.015); }
+}
+/* The email link occupies a centered row beneath the two-column link grid. */
+.links-grid .email-link {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(260px, 52%);
+  text-align: center;
+}
+.links-grid .email-link .lc-top { justify-content: center; }
+@media (max-width: 420px) {
+  .links-grid .email-link { width: min(240px, 76%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; transform: none; }
+}
