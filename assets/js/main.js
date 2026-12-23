@@ -195,41 +195,48 @@
     var carousel = root.querySelector(".vouch-carousel");
     var position = root.querySelector(".vouch-position");
     var progress = root.querySelector(".vouch-progress span");
-    var current = 0, rotation = null;
+    var current = 0, rotation = null, changing = false;
     function showSlide(next) {
-      current = (next + SITE.vouches.length) % SITE.vouches.length;
-      var item = SITE.vouches[current];
+      if (changing) return;
+      changing = true;
+      var nextIndex = (next + SITE.vouches.length) % SITE.vouches.length;
+      var item = SITE.vouches[nextIndex];
       var slideImg = slide.querySelector("img");
       slide.classList.add("changing");
       window.setTimeout(function () {
+        slideImg.onload = function () {
+          slideImg.onload = null;
+          current = nextIndex;
+          slideImg.alt = "Vouch screenshot " + (current + 1);
+          slide.setAttribute("data-v", String(current));
+          position.textContent = String(current + 1).padStart(2, "0") + " / " + String(SITE.vouches.length).padStart(2, "0");
+          window.requestAnimationFrame(function () {
+            window.requestAnimationFrame(function () {
+              slide.classList.remove("changing");
+              changing = false;
+            });
+          });
+        };
+        slideImg.onerror = function () {
+          slideImg.onload = slideImg.onerror = null;
+          slide.classList.remove("changing");
+          changing = false;
+        };
         slideImg.src = item.img;
-        slideImg.alt = "Vouch screenshot " + (current + 1);
-        slide.setAttribute("data-v", String(current));
-        position.textContent = String(current + 1).padStart(2, "0") + " / " + String(SITE.vouches.length).padStart(2, "0");
-        slide.classList.remove("changing");
-      }, 160);
+        if (slideImg.complete && slideImg.naturalWidth) slideImg.onload();
+      }, 420);
       if (progress) {
         progress.style.animation = "none";
         void progress.offsetWidth;
         progress.style.animation = "";
       }
     }
-    function stopRotation() {
-      if (rotation) window.clearInterval(rotation);
-      rotation = null;
-    }
     function startRotation() {
       if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      stopRotation();
-      rotation = window.setInterval(function () { showSlide(current + 1); }, 4200);
+      if (rotation) window.clearInterval(rotation);
+      rotation = window.setInterval(function () { showSlide(current + 1); }, 5200);
     }
-    if (carousel) {
-      carousel.addEventListener("mouseenter", stopRotation);
-      carousel.addEventListener("mouseleave", startRotation);
-      carousel.addEventListener("focusin", stopRotation);
-      carousel.addEventListener("focusout", startRotation);
-      startRotation();
-    }
+    if (carousel) startRotation();
     var viewer = document.createElement("div");
     viewer.className = "viewer";
     viewer.setAttribute("role", "dialog");
@@ -486,7 +493,28 @@
   }
 
   /* ---- Boot ---------------------------------------------------------- */
+  function createAmbientBubbles() {
+    if (document.querySelector(".ambient-bubbles")) return;
+    var layer = document.createElement("div");
+    layer.className = "ambient-bubbles";
+    layer.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < 24; i++) {
+      var bubble = document.createElement("span");
+      bubble.className = "ambient-bubble";
+      var size = 7 + ((i * 17) % 23);
+      bubble.style.left = ((i * 47) % 100) + "%";
+      bubble.style.setProperty("--bubble-size", size + "px");
+      bubble.style.setProperty("--bubble-time", (15 + ((i * 11) % 19)) + "s");
+      bubble.style.setProperty("--bubble-delay", (-((i * 7) % 32)) + "s");
+      bubble.style.setProperty("--bubble-drift", (((i * 13) % 90) - 45) + "px");
+      bubble.style.setProperty("--bubble-alpha", (0.22 + ((i * 3) % 5) * 0.07).toFixed(2));
+      layer.appendChild(bubble);
+    }
+    document.body.appendChild(layer);
+  }
+
   function boot() {
+    createAmbientBubbles();
     markNav();
     var page = document.body.getAttribute("data-page");
     if (page === "home") renderHome();
