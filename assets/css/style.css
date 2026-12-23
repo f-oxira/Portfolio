@@ -764,6 +764,8 @@ ul.history .h-role { color: var(--accent); font-size: 13px; white-space: nowrap;
   transition: transform .25s ease;
 }
 .featured-card:hover .featured-media img { transform: scale(1.035); }
+.featured-media-logo { display: flex; align-items: center; justify-content: center; padding: 22px; }
+.featured-media-logo img { object-fit: contain; }
 .featured-copy { padding: 18px; }
 .featured-title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .featured-title h3 { margin: 0; font-size: 18px; letter-spacing: -.015em; }
