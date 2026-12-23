@@ -129,9 +129,9 @@
     h += '<section class="section wrap"><div class="reveal">' +
       '<div class="section-head"><h2>What I do</h2></div>' +
       '<div class="tiles">' +
-      '<a class="tile" href="software.html"><div class="tile-top"><h3>Software</h3><span class="arrow">&rarr;</span></div>' +
+      '<a class="tile" href="software.html"><div class="tile-top"><h3>Software</h3></div>' +
         '<p>Operating systems, desktop tools and websites, including Bypasser and Rivet.</p></a>' +
-      '<a class="tile" href="mods.html"><div class="tile-top"><h3>Minecraft Mods</h3><span class="arrow">&rarr;</span></div>' +
+      '<a class="tile" href="mods.html"><div class="tile-top"><h3>Minecraft Mods</h3></div>' +
         '<p>Client-side Fabric mods, published on CurseForge.</p></a>' +
     '</div></div></section>';
 
