@@ -94,8 +94,6 @@
       '<div class="proof-num">' + vCount + '</div>' +
       '<div class="proof-body">' +
         '<h2>Vouches</h2>' +
-        '<p>' + vCount + ' screenshots of vouches left on my staff profile by clients, ' +
-        'staff and server owners, in the order I received them.</p>' +
         '<a class="btn" href="experience.html#vouches">See all ' + vCount + ' vouches' + arrow() + '</a>' +
       '</div>' +
     '</div></section>';
@@ -170,15 +168,10 @@
       '<div class="section-head">' +
         '<h2 class="block-title">Vouches</h2>' +
       '</div>' +
-      '<p class="muted-note">' + esc(e.vouchesNote) + '</p>' +
       '<div class="vouch-carousel" aria-label="Vouch screenshot carousel">' +
         '<button class="vouch-slide" type="button" data-v="0" aria-label="Open current vouch screenshot">' +
           '<img class="vouch-slide-img" src="' + esc(SITE.vouches[0].img) + '" alt="Vouch screenshot 1" loading="lazy">' +
         '</button>' +
-        '<div class="vouch-carousel-meta">' +
-          '<span class="vouch-position" aria-live="polite">01 / ' + String(SITE.vouches.length).padStart(2, "0") + '</span>' +
-          '<span class="vouch-hint">Community feedback</span>' +
-        '</div>' +
         '<div class="vouch-progress" aria-hidden="true"><span></span></div>' +
       '</div>' +
     '</div></section>';
@@ -193,7 +186,6 @@
     if (!cards.length) return;
     var slide = root.querySelector(".vouch-slide");
     var carousel = root.querySelector(".vouch-carousel");
-    var position = root.querySelector(".vouch-position");
     var progress = root.querySelector(".vouch-progress span");
     var current = 0, rotation = null, changing = false;
     function showSlide(next) {
@@ -209,7 +201,6 @@
           current = nextIndex;
           slideImg.alt = "Vouch screenshot " + (current + 1);
           slide.setAttribute("data-v", String(current));
-          position.textContent = String(current + 1).padStart(2, "0") + " / " + String(SITE.vouches.length).padStart(2, "0");
           window.requestAnimationFrame(function () {
             window.requestAnimationFrame(function () {
               slide.classList.remove("changing");
@@ -245,18 +236,16 @@
       '<button class="viewer-close" type="button" aria-label="Close">&times;</button>' +
       '<button class="viewer-nav prev" type="button" aria-label="Previous vouch">&larr;</button>' +
       '<button class="viewer-nav next" type="button" aria-label="Next vouch">&rarr;</button>' +
-      '<figure class="viewer-stage"><img class="viewer-img" alt=""><figcaption class="viewer-cap"></figcaption></figure>';
+      '<figure class="viewer-stage"><img class="viewer-img" alt=""></figure>';
     document.body.appendChild(viewer);
 
     var img = viewer.querySelector(".viewer-img");
-    var cap = viewer.querySelector(".viewer-cap");
     var idx = 0, last = null;
 
     function paint() {
       var v = SITE.vouches[idx];
       img.src = v.img;
       img.alt = "Vouch screenshot";
-      cap.textContent = "Screenshot " + (idx + 1) + " / " + SITE.vouches.length;
     }
     function open(i) {
       idx = i; last = document.activeElement; paint();
