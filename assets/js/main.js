@@ -116,7 +116,7 @@
 
     var featured = [byId("bypasser"), byId("rivet"), byId("this-is-you")].filter(Boolean);
     h += '<section class="section wrap"><div class="reveal">' +
-      '<div class="section-head"><h2>Selected work</h2><a class="text-link" href="software.html">Browse all software &rarr;</a></div>' +
+      '<div class="section-head"><h2>Selected work</h2><p class="section-note">Software & modding</p></div>' +
       '<div class="featured-grid">' + featured.map(function (p) {
         var image = p.images && p.images.length ? p.images[0] : null;
         var destination = pageOf(p).replace(".html", "") + "/" + p.id + "/";
@@ -444,7 +444,7 @@
           '<a href="https://www.curseforge.com/members/foxira/projects" target="_blank" rel="noopener noreferrer">CurseForge</a>' +
         '</nav>' +
         '<div class="footer-bottom"><small>© ' + new Date().getFullYear() + ' Foxira</small>' +
-          '<a href="#top" class="back-top">Back to top ↑</a></div>' +
+          '<a href="#" class="back-top">Back to top ↑</a></div>' +
       '</div>';
     document.body.appendChild(footer);
   }
