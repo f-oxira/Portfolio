@@ -1842,3 +1842,22 @@ html.touch-device .nav-links a { flex: 0 0 auto; font-size: 10px; padding: 6px 4
   justify-self: center;
   margin-inline: auto;
 }
+
+/* ---- About page: tighter, fuller use of available space ------------- */
+body[data-page="about"] main { padding-bottom: 52px; }
+body[data-page="about"] #about .section { padding: 40px 0; }
+body[data-page="about"] #about .prose { max-width: none; }
+body[data-page="about"] #about .prose > p { max-width: 82ch; }
+body[data-page="about"] #about .section-head { margin-bottom: 18px; }
+body[data-page="about"] #about .fact-grid {
+  gap: 28px;
+  margin-top: 22px;
+}
+body[data-page="about"] #about .links-grid {
+  max-width: 920px;
+  gap: 10px;
+}
+@media (max-width: 760px) {
+  body[data-page="about"] #about .section { padding: 30px 0; }
+  body[data-page="about"] #about .fact-grid { gap: 18px; margin-top: 18px; }
+}
