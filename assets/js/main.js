@@ -118,8 +118,9 @@
       '<div class="section-head"><h2>Find me online</h2></div>' +
       '<div class="links-grid">' +
         a.links.map(function (l) {
-          return '<a class="link-card' + (l.url.indexOf("mailto:") === 0 ? ' email-link' : '') + '"' + ext(l.url) + '>' +
-            '<span class="lc-top"><span class="lc-name">' + esc(l.label) + '</span><span class="lc-arrow">&rarr;</span></span>' +
+          var isEmail = l.url.indexOf("mailto:") === 0;
+          return '<a class="btn online-link' + (isEmail ? ' email-link' : '') + '"' + ext(l.url) + '>' +
+            (isEmail ? 'Email' : 'Discord') +
           '</a>';
         }).join("") +
       '</div></div></section>';
