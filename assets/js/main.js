@@ -402,7 +402,7 @@
         '<p class="preview-desc">' + esc(p.description) + '</p>' +
         '<div class="preview-foot">' +
           '<div class="preview-links">' + links + '</div>' +
-          '<a class="btn primary" href="' + esc(href) + '">View project' '</a>' +
+          '<a class="btn primary" href="' + esc(href) + '">View project</a>' +
         '</div>' +
       '</div>' +
     '</article>';
@@ -420,7 +420,7 @@
     var p = byId(document.body.getAttribute("data-project"));
     if (!p) {
       host.innerHTML = '<section class="section wrap"><p>That project doesn\'t exist.</p>' +
-        '<div class="hero-actions"><a class="btn primary" href="/Portfolio/">Back to home' '</a></div></section>';
+        '<div class="hero-actions"><a class="btn primary" href="/Portfolio/">Back to home</a></div></section>';
       return;
     }
     var isSoft = SITE.software.indexOf(p) !== -1;
