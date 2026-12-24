@@ -35,7 +35,6 @@
   function ext(url) {
     return ' href="' + esc(url) + '" target="_blank" rel="noopener noreferrer"';
   }
-  function arrow() { return ' <span class="arrow">&rarr;</span>'; }
 
 
 
@@ -293,7 +292,7 @@
         r.services.map(function (s, i) { return '<div class="service-card"><span class="service-index">0' + (i + 1) + '</span><h4>' + esc(s) + '</h4></div>'; }).join("") +
       '</div>' +
       '<h3>How the handover works</h3><p>' + esc(r.ownership) + '</p>' +
-      '<div class="project-links"><a class="btn primary"' + ext(r.url) + '>Visit RDMC Studios' + arrow() + '</a></div>' +
+      '<div class="project-links"><a class="btn primary"' + ext(r.url) + '>Visit RDMC Studios' '</a></div>' +
     '</div></section>';
     host.innerHTML = h;
   }
@@ -347,9 +346,9 @@
     if (p.status) chips += '<span class="chip dev">' + esc(p.status) + '</span>';
 
     var links = "";
-    if (p.curseforge) links += '<a class="btn primary"' + ext(p.curseforge) + '>CurseForge' + arrow() + '</a>';
+    if (p.curseforge) links += '<a class="btn primary"' + ext(p.curseforge) + '>CurseForge' '</a>';
     if (p.links) p.links.forEach(function (l) {
-      links += '<a class="btn"' + ext(l.url) + '>' + esc(l.label) + arrow() + '</a>';
+      links += '<a class="btn"' + ext(l.url) + '>' + esc(l.label) '</a>';
     });
 
     var feats = p.features.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("");
@@ -403,7 +402,7 @@
         '<p class="preview-desc">' + esc(p.description) + '</p>' +
         '<div class="preview-foot">' +
           '<div class="preview-links">' + links + '</div>' +
-          '<a class="btn primary" href="' + esc(href) + '">View project' + arrow() + '</a>' +
+          '<a class="btn primary" href="' + esc(href) + '">View project' '</a>' +
         '</div>' +
       '</div>' +
     '</article>';
@@ -421,7 +420,7 @@
     var p = byId(document.body.getAttribute("data-project"));
     if (!p) {
       host.innerHTML = '<section class="section wrap"><p>That project doesn\'t exist.</p>' +
-        '<div class="hero-actions"><a class="btn primary" href="/Portfolio/">Back to home' + arrow() + '</a></div></section>';
+        '<div class="hero-actions"><a class="btn primary" href="/Portfolio/">Back to home' '</a></div></section>';
       return;
     }
     var isSoft = SITE.software.indexOf(p) !== -1;
