@@ -1747,3 +1747,43 @@ body[data-page="home"] main { padding-bottom: 48px; }
 /* Remove excess space below the homepage's final project section. */
 body[data-page="home"] main { padding-bottom: 0; }
 body[data-page="home"] #home > .section:last-child { padding-bottom: 12px; }
+
+
+/* Compact phone header: keep navigation on one short row where possible. */
+@media (max-width: 760px) {
+  .site-header { height: 48px; min-height: 48px; }
+  .nav {
+    height: 48px; min-height: 48px;
+    flex-wrap: nowrap; gap: 8px;
+    padding-top: 0; padding-bottom: 0;
+  }
+  .brand { font-size: 13px; gap: 7px; }
+  .brand .mark { width: 10px; height: 10px; }
+  .nav-links {
+    order: 0; flex: 1 1 auto; width: auto; min-width: 0;
+    margin: 0 0 0 auto; gap: 0;
+    justify-content: space-between; overflow-x: auto;
+  }
+  .nav-links a {
+    flex: 0 0 auto; padding: 6px 4px;
+    font-size: 10px; line-height: 1.2;
+  }
+  .nav-links a[aria-current="page"]::after { left: 4px; right: 4px; bottom: 1px; }
+}
+@media (max-width: 380px) {
+  .nav { gap: 5px; }
+  .brand { font-size: 12px; gap: 5px; }
+  .nav-links a { font-size: 9px; padding-left: 3px; padding-right: 3px; }
+}
+html.touch-device .site-header { height: 48px; min-height: 48px; }
+html.touch-device .nav {
+  height: 48px; min-height: 48px; flex-wrap: nowrap;
+  gap: 8px; padding-top: 0; padding-bottom: 0;
+}
+html.touch-device .brand { font-size: 13px; gap: 7px; }
+html.touch-device .brand .mark { width: 10px; height: 10px; }
+html.touch-device .nav-links {
+  order: 0; flex: 1 1 auto; width: auto; min-width: 0;
+  margin: 0 0 0 auto; gap: 0; justify-content: space-between;
+}
+html.touch-device .nav-links a { flex: 0 0 auto; font-size: 10px; padding: 6px 4px; }
