@@ -60,6 +60,7 @@
         '<p class="portrait-note">Thanks Aya for the pfp</p>' +
       '</div>' +
       '<div class="hero-text">' +
+        '<p class="eyebrow">Portfolio · Projects, software & community work</p>' +
         '<h1>' + esc(p.name) + '<span class="hero-period">.</span></h1>' +
         '<p class="alias">also known as ' + esc(p.alias) + ' &middot; ' + esc(p.location) + '</p>' +
         '<p class="lede">' + esc(p.intro) + '</p>' +
@@ -457,6 +458,8 @@
     footer.className = "site-footer";
     footer.innerHTML =
       '<div class="wrap footer-inner">' +
+        '<div class="footer-brand"><a class="brand" href="' + prefix + '"><span class="mark"></span>Foxira</a>' +
+          '<p>Independent projects, software and community work.</p></div>' +
         '<nav class="footer-links" aria-label="Footer">' +
           '<a href="' + prefix + 'about/">About</a>' +
           '<a href="' + prefix + 'software/">Software</a>' +
