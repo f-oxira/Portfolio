@@ -2398,3 +2398,13 @@ body[data-page="rdmc"] .service-card h4 {
 @media (prefers-reduced-motion: reduce) {
   .welcome-modal, .welcome-modal-backdrop, .welcome-continue span { animation: none; transition: none; }
 }
+
+
+/* Welcome overlay: keep the homepage fixed behind the modal. */
+body.welcome-open { overflow: hidden !important; }
+.welcome-modal-skin {
+  transform: scaleX(-1) scale(1.08);
+}
+@media (max-width: 650px) {
+  .welcome-modal-skin { transform: scaleX(-1) scale(1.04); }
+}
