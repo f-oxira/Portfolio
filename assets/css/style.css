@@ -19,7 +19,7 @@
   --radius: 6px;
   --maxw: 1120px;
   --header-h: 64px;
-  --font: "Playfair Display", Georgia, serif;
+  --font: "Playfair", Georgia, serif;
 }
 
 * { box-sizing: border-box; }
@@ -844,7 +844,7 @@ ul.history .h-role { color: var(--accent); font-size: 13px; white-space: nowrap;
   --accent-soft: rgba(112, 201, 255, .16);
   --radius: 2px;
   --maxw: 1160px;
-  --font: "Playfair Display", Georgia, serif;
+  --font: "Playfair", Georgia, serif;
 }
 
 body {
@@ -2052,7 +2052,7 @@ p, li { text-wrap: pretty; }
 /* Keep Playfair typography consistent on wide desktop layouts too. */
 @media (min-width: 1001px) {
   body, body * {
-    font-family: "Playfair Display", Georgia, serif;
+    font-family: "Playfair", Georgia, serif;
   }
   .site-header .nav-links a,
   .site-header .nav-ext a {
@@ -2065,7 +2065,7 @@ p, li { text-wrap: pretty; }
 /* ---- Refined shared header/footer typography and compact footer ----- */
 .site-header, .site-header *,
 .site-footer, .site-footer * {
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Playfair", Georgia, serif;
 }
 .site-footer {
   padding: 12px 0 9px;
@@ -2140,7 +2140,7 @@ p, li { text-wrap: pretty; }
 /* Keep the selected typeface consistent across every page and breakpoint. */
 
 html, body, body * {
-  font-family: "Playfair Display", Georgia, serif !important;
+  font-family: "Playfair", Georgia, serif !important;
 }
 
 /* A single compact, aligned header across desktop layouts. */
