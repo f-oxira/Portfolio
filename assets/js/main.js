@@ -454,8 +454,6 @@
     footer.className = "site-footer";
     footer.innerHTML =
       '<div class="wrap footer-inner">' +
-        '<div class="footer-brand"><a class="brand" href="' + prefix + 'index.html"><span class="mark"></span>Foxira</a>' +
-        '<p>Independent projects, software and Minecraft mods.</p></div>' +
         '<nav class="footer-links" aria-label="Footer">' +
           '<a href="' + prefix + 'about.html">About</a>' +
           '<a href="' + prefix + 'software.html">Software</a>' +
