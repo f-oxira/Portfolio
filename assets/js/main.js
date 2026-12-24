@@ -54,21 +54,23 @@
     var p = SITE.profile;
     var h = "";
 
-    h += '<section class="welcome-screen wrap" aria-label="Welcome">' +
-      '<div class="welcome-copy">' +
-        '<p class="welcome-kicker">WELCOME TO MY CORNER OF THE INTERNET</p>' +
-        '<h1>' + esc(p.name) + '<span class="hero-period">.</span></h1>' +
-        '<p class="welcome-meta">' + esc(p.alias) + ' &middot; ' + esc(p.role) + ' &middot; ' + esc(p.location) + '</p>' +
-        '<p class="welcome-description">' + esc(p.intro) + '</p>' +
-        '<a class="btn primary welcome-continue" href="#portfolio-content">Continue <span aria-hidden="true">&rarr;</span></a>' +
-      '</div>' +
-      '<div class="welcome-visual">' +
-        '<img class="welcome-avatar" src="' + esc(p.avatar) + '" alt="Foxira profile picture" width="220" height="275">' +
-        '<img class="welcome-skin" src="https://s.namemc.com/3d/skin/body.png?id=240868391c8deed5&model=slim&width=300&height=450" alt="Foxira Minecraft skin" width="150" height="225">' +
-      '</div>' +
-    '</section>' +
-    '<div id="portfolio-content">' +
-    '<section class="hero about-hero wrap">'
+    h += '<div class="welcome-modal-backdrop" id="welcome-modal" role="dialog" aria-modal="true" aria-labelledby="welcome-title">' +
+      '<section class="welcome-modal">' +
+        '<div class="welcome-modal-copy">' +
+          '<p class="welcome-kicker">A LITTLE INTRODUCTION</p>' +
+          '<h2 id="welcome-title">Hey, I\'m ' + esc(p.name) + '<span class="hero-period">.</span></h2>' +
+          '<p class="welcome-meta">' + esc(p.alias) + ' &middot; ' + esc(p.role) + '</p>' +
+          '<p class="welcome-description">' + esc(p.intro) + '</p>' +
+          '<button class="btn primary welcome-continue" id="welcome-continue" type="button">Continue <span aria-hidden="true">&rarr;</span></button>' +
+        '</div>' +
+        '<div class="welcome-modal-visual">' +
+          '<img class="welcome-modal-avatar" src="' + esc(p.avatar) + '" alt="Foxira profile picture" width="220" height="275">' +
+          '<img class="welcome-modal-skin" src="https://s.namemc.com/3d/skin/body.png?id=240868391c8deed5&model=slim&width=512&height=768" alt="Foxira Minecraft skin" width="220" height="330">' +
+        '</div>' +
+      '</section>' +
+    '</div>';
+
+    h += '<section class="hero about-hero wrap">' +
       '<div class="hero-portrait">' +
         '<img class="avatar" src="' + esc(p.avatar) + '" alt="Foxira avatar" width="270" height="338">' +
         '<p class="portrait-note">Thanks Aya for the pfp</p>' +
@@ -83,6 +85,7 @@
           '<a class="btn hero-experience" href="/Portfolio/experience/">See my experience</a>' +
         '</div>' +
       '</div>' +
+      '<img class="minecraft-skin" src="https://s.namemc.com/3d/skin/body.png?id=240868391c8deed5&model=slim&width=300&height=450" alt="Foxira Minecraft skin 3D model" width="180" height="270" loading="eager">' +
     '</section>';
 
     var vCount = SITE.vouches.length;
@@ -107,8 +110,15 @@
           '<p>' + esc(p.tagline) + '</p><span class="featured-link">View project &rarr;</span></div></a>';
       }).join("") + '</div></div></section>';
 
-    h += '</div>';
     host.innerHTML = h;
+    var welcome = document.getElementById("welcome-modal");
+    var continueButton = document.getElementById("welcome-continue");
+    if (continueButton && welcome) {
+      continueButton.addEventListener("click", function () {
+        welcome.classList.add("is-closing");
+        window.setTimeout(function () { welcome.remove(); }, 220);
+      });
+    }
   }
 
   /* ---- About --------------------------------------------------------- */
