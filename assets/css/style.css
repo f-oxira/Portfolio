@@ -1831,4 +1831,8 @@ html.touch-device .nav-links a { flex: 0 0 auto; font-size: 10px; padding: 6px 4
 
 
 /* Center the final hero action when it wraps onto its own row. */
-.hero-actions .hero-experience { margin-inline: auto; }
+.hero-actions .hero-experience {
+  grid-column: 1 / -1;
+  justify-self: center;
+  margin-inline: auto;
+}
