@@ -1960,3 +1960,88 @@ p, li { text-wrap: pretty; }
   .project-body { gap: 20px !important; }
   .footer-links { gap: 12px 16px; }
 }
+
+
+/* ---- Desktop navigation: balanced, clear and deliberately spaced ---- */
+@media (min-width: 1001px) {
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    min-height: 76px;
+    background: rgba(8, 11, 14, .94);
+    border-bottom: 1px solid rgba(148, 163, 184, .18);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, .22);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+  .site-header .nav {
+    width: min(100% - 56px, 1440px);
+    min-height: 76px;
+    height: 76px;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: minmax(150px, 1fr) auto minmax(190px, 1fr);
+    align-items: center;
+    gap: clamp(20px, 3vw, 48px);
+  }
+  .site-header .brand {
+    justify-self: start;
+    font-size: 21px;
+    font-weight: 750;
+    letter-spacing: -.045em;
+  }
+  .site-header .brand .mark {
+    width: 12px;
+    height: 12px;
+    box-shadow: 0 0 18px rgba(56, 189, 248, .35);
+  }
+  .site-header .nav-links {
+    justify-self: center;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px;
+    border: 1px solid rgba(148, 163, 184, .15);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .035);
+  }
+  .site-header .nav-links a {
+    position: relative;
+    padding: 10px 15px;
+    border-radius: 999px;
+    color: #c5cdd4;
+    font-size: 13px;
+    font-weight: 560;
+    transition: color .18s ease, background .18s ease;
+  }
+  .site-header .nav-links a:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, .075);
+  }
+  .site-header .nav-links a[aria-current="page"] {
+    color: #fff;
+    background: rgba(255, 255, 255, .11);
+  }
+  .site-header .nav-links a[aria-current="page"]::after { display: none; }
+  .site-header .nav-ext {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .site-header .nav-ext a {
+    padding: 10px 13px;
+    border: 1px solid rgba(148, 163, 184, .2);
+    border-radius: 10px;
+    color: #d5dde3;
+    font-size: 12px;
+    font-weight: 600;
+    transition: border-color .18s ease, background .18s ease, color .18s ease;
+  }
+  .site-header .nav-ext a:hover {
+    color: #fff;
+    border-color: rgba(148, 163, 184, .42);
+    background: rgba(255, 255, 255, .07);
+  }
+}
