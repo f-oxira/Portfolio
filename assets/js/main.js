@@ -292,7 +292,7 @@
       '<p class="tagline">' + esc(r.intro) + '</p>' +
       '<p>' + esc(r.about) + '</p>' +
       '<h3>Services include</h3><div class="service-grid">' +
-        r.services.map(function (s, i) { return '<div class="service-card"><span class="service-index">0' + (i + 1) + '</span><h4>' + esc(s) + '</h4></div>'; }).join("") +
+        r.services.map(function (s) { return '<div class="service-card"><h4>' + esc(s) + '</h4></div>'; }).join("") +
       '</div>' +
       '<h3>How the handover works</h3><p>' + esc(r.ownership) + '</p>' +
       '<div class="project-links"><a class="btn primary"' + ext(r.url) + '>Visit RDMC Studios</a></div>' +
