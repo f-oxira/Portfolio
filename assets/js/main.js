@@ -458,7 +458,7 @@
     footer.innerHTML =
       '<div class="wrap footer-inner">' +
         '<div class="footer-brand"><a class="brand" href="' + prefix + '"><span class="mark"></span>Foxira</a>' +
-          '<p>Independent projects, software and community work.</p></div>' +
+          '<p>Projects · Software · Community</p></div>' +
         '<nav class="footer-links" aria-label="Footer">' +
           '<a href="' + prefix + 'about/">About</a>' +
           '<a href="' + prefix + 'software/">Software</a>' +
