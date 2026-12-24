@@ -1798,3 +1798,31 @@ html.touch-device .nav-links a { flex: 0 0 auto; font-size: 10px; padding: 6px 4
 }
 
 
+
+
+/* Minecraft skin beside the existing profile picture; keep the hero layout intact. */
+.hero-portrait .portrait-pair {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .58fr);
+  align-items: center;
+  gap: 10px;
+}
+.hero-portrait .portrait-pair .avatar {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+}
+.hero-portrait .minecraft-skin {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 270px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 16px rgba(0,0,0,.35));
+}
+@media (max-width: 760px) {
+  .hero-portrait .portrait-pair { gap: 4px; }
+  .hero-portrait .minecraft-skin { max-height: 120px; }
+}
