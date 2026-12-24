@@ -17,7 +17,7 @@
   /* Project pages live two folders deep (software/<id>/, mods/<id>/), so
      root-relative asset paths from the data file need ../../ up there.
      Listing pages sit at the root and don't need it. */
-  var ROOT = document.body.getAttribute("data-project") ? "../../" : "";
+  var ROOT = document.body.getAttribute("data-root") || (document.body.getAttribute("data-project") ? "../../" : "");
   function asset(src) { return /^https?:\/\//.test(src) ? src : ROOT + src; }
 
   function esc(s) {
@@ -86,7 +86,7 @@
       '<div class="section-head"><h2>Selected work</h2><p class="section-note">Software & modding</p></div>' +
       '<div class="featured-grid">' + featured.map(function (p) {
         var image = p.images && p.images.length ? p.images[0] : null;
-        var destination = pageOf(p).replace(".html", "") + "/" + p.id + "/";
+        var destination = pageOf(p) + "/" + p.id + "/";
         return '<a class="featured-card" href="' + esc(destination) + '">' +
           '<div class="featured-media' + (p.id === "rivet" ? " featured-media-logo" : "") + '">' + (image ? '<img src="' + esc(asset(image.src)) + '" alt="' + esc(image.alt) + '" loading="lazy">' : '') + '</div>' +
           '<div class="featured-copy"><div class="featured-title"><h3>' + esc(p.name) + '</h3>' +
@@ -425,7 +425,7 @@
     }
     var isSoft = SITE.software.indexOf(p) !== -1;
     var crumb = '<nav class="crumb"><a href="../../' + (isSoft ? "software" : "mods") +
-      '.html">&larr; ' + (isSoft ? "Software" : "Mods") + '</a></nav>';
+      '/">&larr; ' + (isSoft ? "Software" : "Mods") + '</a></nav>';
     host.innerHTML = crumb + projectHTML(p);
     wireGalleries(host);
   }
@@ -449,7 +449,7 @@
 
   /* ---- Shared footer ------------------------------------------------- */
   function renderFooter() {
-    var prefix = ROOT;
+    var prefix = "/Portfolio/";
     var footer = document.createElement("footer");
     footer.className = "site-footer";
     footer.innerHTML =
