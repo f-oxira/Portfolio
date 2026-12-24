@@ -1065,7 +1065,18 @@ ul.plain li { padding: 5px 0; }
 .tile p { max-width: 44ch; color: var(--muted); font-size: 13px; line-height: 1.7; }
 .tile .arrow, .lc-arrow { color: var(--accent); }
 
-.links-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
+.links-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+.links-grid .online-link {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  justify-content: center;
+  text-align: center;
+}
 .link-card {
   padding: 13px 0;
   border: 0;
@@ -1564,16 +1575,11 @@ body::before {
   50% { background-position: 70% 45%; transform: translate3d(1.5%, 1%, 0) scale(1.035); }
   100% { background-position: 100% 85%; transform: translate3d(-.5%, 1.5%, 0) scale(1.015); }
 }
-/* The email link occupies a centered row beneath the two-column link grid. */
+/* Email spans the full row so every contact button uses the available width. */
 .links-grid .email-link {
   grid-column: 1 / -1;
-  justify-self: center;
-  width: min(260px, 52%);
-  text-align: center;
-}
-.links-grid .email-link .lc-top { justify-content: center; }
-@media (max-width: 420px) {
-  .links-grid .email-link { width: min(240px, 76%); }
+  justify-self: stretch;
+  width: 100%;
 }
 @media (prefers-reduced-motion: reduce) {
   body::before { animation: none; transform: none; }
