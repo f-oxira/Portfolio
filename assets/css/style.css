@@ -1737,3 +1737,9 @@ body::before {
   90% { opacity: var(--bubble-alpha); }
   100% { transform: translate3d(var(--bubble-drift), -18vh, 0) scale(1.12); opacity: 0; }
 }
+
+
+/* ---- Compact homepage spacing --------------------------------------- */
+body[data-page="home"] .about-hero { padding-bottom: 20px; }
+body[data-page="home"] .about-hero + .section { padding-top: 20px; }
+body[data-page="home"] main { padding-bottom: 48px; }
