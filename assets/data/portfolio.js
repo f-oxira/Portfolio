@@ -14,7 +14,7 @@ window.SITE = {
     github: "https://github.com/f-oxira",
     curseforge: "https://www.curseforge.com/members/foxira/projects",
     intro:
-      "I build software, websites and Fabric mods, mostly around the things " +
+      "I build software and Fabric mods, mostly around the things " +
       "I enjoy using. I also work in Minecraft communities, from moderation " +
       "and building to Discord server configuration."
   },
