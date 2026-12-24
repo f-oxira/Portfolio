@@ -65,7 +65,7 @@
         '</div>' +
         '<div class="welcome-modal-visual">' +
           '<img class="welcome-modal-avatar" src="' + esc(p.avatar) + '" alt="Foxira profile picture" width="220" height="275">' +
-          '<img class="welcome-modal-skin" src="https://render.namemc.com/skin/3d/body.png?skin=240868391c8deed5&model=slim&theta=35&phi=14&time=146&width=600&height=800" alt="Foxira Minecraft skin" width="220" height="330">' +
+          '<img class="welcome-modal-skin" src="https://s.namemc.com/3d/skin/body.png?id=240868391c8deed5&model=slim&theta=-30&phi=21&time=90&width=600&height=800" alt="Foxira Minecraft skin" width="220" height="330">' +
         '</div>' +
       '</section>' +
     '</div>';
