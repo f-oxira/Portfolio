@@ -60,7 +60,6 @@
         '<p class="portrait-note">Thanks Aya for the pfp</p>' +
       '</div>' +
       '<div class="hero-text">' +
-        '<p class="eyebrow">Portfolio · Projects, software & community work</p>' +
         '<h1>' + esc(p.name) + '<span class="hero-period">.</span></h1>' +
         '<p class="alias">also known as ' + esc(p.alias) + ' &middot; ' + esc(p.location) + '</p>' +
         '<p class="lede">' + esc(p.intro) + '</p>' +
