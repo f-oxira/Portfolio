@@ -2255,3 +2255,19 @@ main .notfound h1 {
 
 /* RDMC service titles: plain white text, without numbered labels. */
 body[data-page="rdmc"] .service-card h4 { color: #fff !important; }
+
+
+/* RDMC service cards: compact sizing around the service text. */
+body[data-page="rdmc"] .service-grid {
+  gap: 8px;
+  margin: 14px 0 24px;
+}
+body[data-page="rdmc"] .service-card {
+  min-height: 0;
+  padding: 11px 14px;
+}
+body[data-page="rdmc"] .service-card h4 {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.35;
+}
