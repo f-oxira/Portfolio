@@ -57,15 +57,15 @@
     h += '<div class="welcome-modal-backdrop" id="welcome-modal" role="dialog" aria-modal="true" aria-labelledby="welcome-title">' +
       '<section class="welcome-modal">' +
         '<div class="welcome-modal-copy">' +
-          '<p class="welcome-kicker">A LITTLE INTRODUCTION</p>' +
           '<h2 id="welcome-title">Hey, I\'m ' + esc(p.name) + '<span class="hero-period">.</span></h2>' +
-          '<p class="welcome-meta">' + esc(p.alias) + ' &middot; ' + esc(p.role) + '</p>' +
-          '<p class="welcome-description">' + esc(p.intro) + '</p>' +
+          '<p class="welcome-meta">' + esc(p.alias) + ' &middot; 16 · UK</p>' +
+          '<p class="welcome-meta welcome-role">' + esc(p.role) + '</p>' +
+          '<p class="welcome-description">I enjoy creating software and Minecraft mods, working with communities, and turning ideas into practical projects.</p>' +
           '<button class="btn primary welcome-continue" id="welcome-continue" type="button">Continue <span aria-hidden="true">&rarr;</span></button>' +
         '</div>' +
         '<div class="welcome-modal-visual">' +
           '<img class="welcome-modal-avatar" src="' + esc(p.avatar) + '" alt="Foxira profile picture" width="220" height="275">' +
-          '<img class="welcome-modal-skin" src="https://s.namemc.com/3d/skin/body.png?id=240868391c8deed5&model=slim&width=512&height=768" alt="Foxira Minecraft skin" width="220" height="330">' +
+          '<img class="welcome-modal-skin" src="https://render.namemc.com/skin/3d/body.png?skin=240868391c8deed5&model=slim&theta=35&phi=14&time=146&width=600&height=800" alt="Foxira Minecraft skin" width="220" height="330">' +
         '</div>' +
       '</section>' +
     '</div>';
@@ -113,8 +113,10 @@
     var welcome = document.getElementById("welcome-modal");
     var continueButton = document.getElementById("welcome-continue");
     if (continueButton && welcome) {
+      document.body.classList.add("welcome-open");
       continueButton.addEventListener("click", function () {
         welcome.classList.add("is-closing");
+        document.body.classList.remove("welcome-open");
         window.setTimeout(function () { welcome.remove(); }, 220);
       });
     }
