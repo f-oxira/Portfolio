@@ -2251,3 +2251,7 @@ main .notfound h1 {
   color: var(--heading) !important;
   font-weight: 800 !important;
 }
+
+
+/* RDMC service titles: plain white text, without numbered labels. */
+body[data-page="rdmc"] .service-card h4 { color: #fff !important; }
