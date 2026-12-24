@@ -85,7 +85,6 @@
           '<a class="btn hero-experience" href="/Portfolio/experience/">See my experience</a>' +
         '</div>' +
       '</div>' +
-      '<img class="minecraft-skin" src="https://s.namemc.com/3d/skin/body.png?id=240868391c8deed5&model=slim&width=300&height=450" alt="Foxira Minecraft skin 3D model" width="180" height="270" loading="eager">' +
     '</section>';
 
     var vCount = SITE.vouches.length;
