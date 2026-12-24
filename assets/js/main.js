@@ -389,7 +389,7 @@
       links += '<a class="plink"' + ext(l.url) + '>' + esc(l.label) + '</a>';
     });
 
-    var href = ROOT + base + "/" + p.id + "/";
+    var href = base === "software" ? "/Portfolio/software/" + p.id + "/" : ROOT + base + "/" + p.id + "/";
     var img = p.images && p.images.length ? p.images[0] : null;
 
     return '<article class="preview reveal" id="' + esc(p.id) + '">' +
