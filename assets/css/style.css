@@ -1810,23 +1810,25 @@ html.touch-device .nav-links a { flex: 0 0 auto; font-size: 10px; padding: 6px 4
 .footer-bottom small, .back-top { font-size: 11px; }
 
 
-/* Footer links stay on one line without horizontal scrolling. */
+/* Footer navigation: seven equal-width slots, never a horizontal scroller. */
+.site-footer, .footer-inner { min-width: 0; max-width: 100%; }
 .footer-links {
-  display: flex;
-  flex-wrap: nowrap;
-  justify-content: space-between;
-  gap: 3px;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
   width: 100%;
   min-width: 0;
-  overflow: visible;
+  overflow: hidden;
   padding: 2px 0;
 }
 .footer-links a {
-  flex: 1 1 0;
+  display: block;
   min-width: 0;
-  padding: 6px 2px;
+  padding: 6px 0;
   text-align: center;
   white-space: nowrap;
-  font-size: clamp(8px, 2.5vw, 11px);
-  letter-spacing: -0.25px;
+  overflow: hidden;
+  text-overflow: clip;
+  font-size: clamp(6px, 2vw, 10px);
+  letter-spacing: -0.45px;
 }
