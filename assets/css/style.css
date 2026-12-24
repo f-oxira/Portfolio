@@ -2060,3 +2060,78 @@ p, li { text-wrap: pretty; }
     letter-spacing: 0;
   }
 }
+
+
+/* ---- Refined shared header/footer typography and compact footer ----- */
+.site-header, .site-header *,
+.site-footer, .site-footer * {
+  font-family: "Playfair Display", Georgia, serif;
+}
+.site-footer {
+  padding: 12px 0 9px;
+  background: #050607;
+}
+.footer-inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 22px;
+}
+.footer-brand { min-width: 0; }
+.footer-brand .brand { font-size: 17px; }
+.footer-brand p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.25;
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 5px 13px;
+  padding: 0;
+  overflow: visible;
+}
+.footer-links a {
+  display: inline-block;
+  padding: 3px 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-decoration: none;
+}
+.footer-links a:hover { color: #fff; }
+.footer-bottom {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 10px;
+}
+.footer-bottom small, .back-top { font-size: 10px; }
+@media (min-width: 1001px) {
+  .site-header .nav { min-height: 68px; height: 68px; }
+  .site-header { min-height: 68px; }
+}
+@media (max-width: 760px) {
+  .footer-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+  }
+  .footer-brand { display: flex; align-items: center; gap: 10px; }
+  .footer-brand p { margin: 0; font-size: 9px; }
+  .footer-links {
+    justify-content: flex-start;
+    gap: 4px 12px;
+  }
+  .footer-links a { font-size: 10px; }
+  .footer-bottom { padding-top: 5px; }
+}
