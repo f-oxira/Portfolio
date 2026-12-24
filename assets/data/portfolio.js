@@ -9,7 +9,7 @@ window.SITE = {
     name: "Foxira",
     alias: "Rings",
     avatar: "assets/img/foxira.jpg",
-    role: "Minecraft staff, builder & Discord configuration",
+    role: "Minecraft Staff, Builder & Discord Configuration",
     location: "United Kingdom",
     github: "https://github.com/f-oxira",
     curseforge: "https://www.curseforge.com/members/foxira/projects",
