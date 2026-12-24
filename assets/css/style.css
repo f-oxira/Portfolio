@@ -1809,14 +1809,14 @@ html.touch-device .nav-links a { flex: 0 0 auto; font-size: 10px; padding: 6px 4
   top: 38%;
   transform: translateY(-50%) scaleX(-1);
   display: block;
-  width: clamp(100px, 13vw, 160px);
-  max-height: 280px;
+  width: clamp(140px, 16vw, 190px);
+  max-height: 320px;
   height: auto;
   object-fit: contain;
   filter: drop-shadow(0 8px 16px rgba(0,0,0,.35));
   pointer-events: none;
 }
-.about-hero .hero-text { padding-right: clamp(108px, 14vw, 170px); }
+.about-hero .hero-text { padding-right: clamp(150px, 17vw, 205px); }
 @media (max-width: 760px) {
   .about-hero .minecraft-skin {
     width: 105px;
