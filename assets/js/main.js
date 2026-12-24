@@ -119,8 +119,10 @@
       '<div class="links-grid">' +
         a.links.map(function (l) {
           var isEmail = l.url.indexOf("mailto:") === 0;
+          var isDiscord = l.url.indexOf("https://discord.com/") === 0;
+          var label = isEmail ? "Email" : (isDiscord ? "Discord" : l.label);
           return '<a class="btn online-link' + (isEmail ? ' email-link' : '') + '"' + ext(l.url) + '>' +
-            (isEmail ? 'Email' : 'Discord') +
+            esc(label) +
           '</a>';
         }).join("") +
       '</div></div></section>';
