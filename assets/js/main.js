@@ -30,7 +30,7 @@
     return null;
   }
   function pageOf(p) {
-    return SITE.software.indexOf(p) !== -1 ? "software.html" : "mods.html";
+    return SITE.software.indexOf(p) !== -1 ? "software" : "mods";
   }
   function ext(url) {
     return ' href="' + esc(url) + '" target="_blank" rel="noopener noreferrer"';
@@ -65,9 +65,9 @@
         '<p class="alias">also known as ' + esc(p.alias) + ' &middot; ' + esc(p.location) + '</p>' +
         '<p class="lede">' + esc(p.intro) + '</p>' +
         '<div class="hero-actions">' +
-          '<a class="btn primary" href="software.html">Explore software' + arrow() + '</a>' +
-          '<a class="btn" href="mods.html">Explore mods' + arrow() + '</a>' +
-          '<a class="btn" href="experience.html">See my experience' + arrow() + '</a>' +
+          '<a class="btn primary" href="/Portfolio/software/">Explore software' + arrow() + '</a>' +
+          '<a class="btn" href="/Portfolio/mods/">Explore mods' + arrow() + '</a>' +
+          '<a class="btn" href="/Portfolio/experience/">See my experience' + arrow() + '</a>' +
         '</div>' +
       '</div>' +
     '</section>';
@@ -77,7 +77,7 @@
       '<div class="proof-num">' + vCount + '</div>' +
       '<div class="proof-body">' +
         '<h2>Vouches</h2>' +
-        '<a class="btn" href="experience.html#vouches">See all ' + vCount + ' vouches' + arrow() + '</a>' +
+        '<a class="btn" href="/Portfolio/experience/#vouches">See all ' + vCount + ' vouches' + arrow() + '</a>' +
       '</div>' +
     '</div></section>';
 
@@ -420,7 +420,7 @@
     var p = byId(document.body.getAttribute("data-project"));
     if (!p) {
       host.innerHTML = '<section class="section wrap"><p>That project doesn\'t exist.</p>' +
-        '<div class="hero-actions"><a class="btn primary" href="../../index.html">Back to home' + arrow() + '</a></div></section>';
+        '<div class="hero-actions"><a class="btn primary" href="/Portfolio/">Back to home' + arrow() + '</a></div></section>';
       return;
     }
     var isSoft = SITE.software.indexOf(p) !== -1;
@@ -455,11 +455,11 @@
     footer.innerHTML =
       '<div class="wrap footer-inner">' +
         '<nav class="footer-links" aria-label="Footer">' +
-          '<a href="' + prefix + 'about.html">About</a>' +
-          '<a href="' + prefix + 'software.html">Software</a>' +
-          '<a href="' + prefix + 'mods.html">Mods</a>' +
-          '<a href="' + prefix + 'experience.html">Experience</a>' +
-          '<a href="' + prefix + 'rdmc.html">RDMC Studio</a>' +
+          '<a href="' + prefix + 'about/">About</a>' +
+          '<a href="' + prefix + 'software/">Software</a>' +
+          '<a href="' + prefix + 'mods/">Mods</a>' +
+          '<a href="' + prefix + 'experience/">Experience</a>' +
+          '<a href="' + prefix + 'rdmc/">RDMC Studio</a>' +
           '<a href="https://github.com/f-oxira" target="_blank" rel="noopener noreferrer">GitHub</a>' +
           '<a href="https://www.curseforge.com/members/foxira/projects" target="_blank" rel="noopener noreferrer">CurseForge</a>' +
         '</nav>' +
