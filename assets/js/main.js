@@ -451,10 +451,7 @@
         '<div class="hero-actions"><a class="btn primary" href="/Portfolio/">Back to home</a></div></section>';
       return;
     }
-    var isSoft = SITE.software.indexOf(p) !== -1;
-    var crumb = '<nav class="crumb"><a href="../../' + (isSoft ? "software" : "mods") +
-      '/">&larr; ' + (isSoft ? "Software" : "Mods") + '</a></nav>';
-    host.innerHTML = crumb + projectHTML(p);
+    host.innerHTML = projectHTML(p);
     wireGalleries(host);
   }
 
