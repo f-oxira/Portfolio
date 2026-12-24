@@ -1,7 +1,7 @@
 /* =========================================================================
    Foxira Portfolio renderer.
    Reads window.SITE and renders the current page:
-   home / software / mods / experience / rdmc.
+   home / about / software / mods / experience / rdmc.
    ========================================================================= */
 (function () {
   "use strict";
@@ -72,23 +72,6 @@
       '</div>' +
     '</section>';
 
-    h += '<section class="section wrap">' +
-      '<div class="prose reveal">' +
-        '<div class="section-head"><h2>About me</h2></div>' +
-        '<p>' + esc(a.intro) + '</p>' +
-      '</div>' +
-      '<div class="reveal">' +
-        '<div class="fact-grid">' +
-          '<div class="fact"><h3>Minecraft IGN</h3><p>' + a.ign.map(esc).join(" &middot; ") + '</p></div>' +
-          '<div class="fact"><h3>Interests</h3><ul class="plain">' +
-            a.interests.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") +
-          '</ul></div>' +
-        '</div>' +
-      '</div>' +
-    '</section>';
-
-
-
     var vCount = SITE.vouches.length;
     h += '<section class="section wrap"><div class="reveal proof">' +
       '<div class="proof-num">' + vCount + '</div>' +
@@ -97,19 +80,6 @@
         '<a class="btn" href="experience.html#vouches">See all ' + vCount + ' vouches' + arrow() + '</a>' +
       '</div>' +
     '</div></section>';
-
-    h += '<section class="section wrap"><div class="reveal">' +
-      '<div class="section-head"><h2>Find me online</h2></div>' +
-      '<div class="links-grid">' +
-        a.links.map(function (l) {
-          return '<a class="link-card' + (l.url.indexOf("mailto:") === 0 ? ' email-link' : '') + '"' + ext(l.url) + '>' +
-            '<span class="lc-top"><span class="lc-name">' + esc(l.label) + '</span>' +
-            '<span class="lc-arrow">&rarr;</span></span>' +
-          '</a>';
-        }).join("") +
-      '</div>' +
-    '</div></section>';
-
 
     var featured = [byId("bypasser"), byId("rivet"), byId("this-is-you")].filter(Boolean);
     h += '<section class="section wrap"><div class="reveal">' +
@@ -133,6 +103,35 @@
         '<p>Client-side Fabric mods, published on CurseForge.</p></a>' +
     '</div></div></section>';
 
+    host.innerHTML = h;
+  }
+
+  /* ---- About --------------------------------------------------------- */
+  function renderAbout() {
+    var host = document.getElementById("about");
+    if (!host) return;
+    var a = SITE.about;
+    var h = "";
+
+    h += '<section class="section wrap"><div class="prose reveal">' +
+      '<div class="section-head"><h2>About me</h2></div>' +
+      '<p>' + esc(a.intro) + '</p>' +
+      '<div class="fact-grid">' +
+        '<div class="fact"><h3>Minecraft IGN</h3><p>' + a.ign.map(esc).join(" &middot; ") + '</p></div>' +
+        '<div class="fact"><h3>Interests</h3><ul class="plain">' +
+          a.interests.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") +
+        '</ul></div>' +
+      '</div></div></section>';
+
+    h += '<section class="section wrap"><div class="reveal">' +
+      '<div class="section-head"><h2>Find me online</h2></div>' +
+      '<div class="links-grid">' +
+        a.links.map(function (l) {
+          return '<a class="link-card' + (l.url.indexOf("mailto:") === 0 ? ' email-link' : '') + '"' + ext(l.url) + '>' +
+            '<span class="lc-top"><span class="lc-name">' + esc(l.label) + '</span><span class="lc-arrow">&rarr;</span></span>' +
+          '</a>';
+        }).join("") +
+      '</div></div></section>';
     host.innerHTML = h;
   }
 
@@ -467,6 +466,7 @@
         '<div class="footer-brand"><a class="brand" href="' + prefix + 'index.html"><span class="mark"></span>Foxira</a>' +
         '<p>Independent projects, software and Minecraft mods.</p></div>' +
         '<nav class="footer-links" aria-label="Footer">' +
+          '<a href="' + prefix + 'about.html">About</a>' +
           '<a href="' + prefix + 'software.html">Software</a>' +
           '<a href="' + prefix + 'mods.html">Mods</a>' +
           '<a href="' + prefix + 'experience.html">Experience</a>' +
@@ -507,6 +507,7 @@
     var page = document.body.getAttribute("data-page");
     if (page === "home") renderHome();
     else if (document.body.getAttribute("data-project")) renderProjectPage();
+    else if (page === "about") renderAbout();
     else if (page === "software") renderPreviews(SITE.software, "projects", "software");
     else if (page === "mods") renderPreviews(SITE.mods, "projects", "mods");
     else if (page === "experience") renderExperience();
