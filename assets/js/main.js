@@ -469,8 +469,30 @@
     document.body.appendChild(footer);
   }
 
+  /* ---- Minecraft sweet-berry snowfall ------------------------------- */
+  function createBerryFall() {
+    if (typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (document.querySelector(".berry-fall")) return;
+    var layer = document.createElement("div");
+    layer.className = "berry-fall";
+    layer.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < 18; i++) {
+      var berry = document.createElement("span");
+      berry.className = "falling-berry";
+      berry.style.left = (Math.random() * 100) + "%";
+      berry.style.animationDuration = (17 + Math.random() * 15) + "s";
+      berry.style.animationDelay = (-Math.random() * 30) + "s";
+      berry.style.setProperty("--sway", (Math.random() * 100 - 50) + "px");
+      berry.style.opacity = (0.32 + Math.random() * 0.48).toFixed(2);
+      layer.appendChild(berry);
+    }
+    document.body.appendChild(layer);
+  }
+
   /* ---- Boot ---------------------------------------------------------- */
   function boot() {
+    createBerryFall();
     markNav();
     var page = document.body.getAttribute("data-page");
     if (page === "home") renderHome();
