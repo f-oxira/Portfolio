@@ -1796,3 +1796,47 @@ html.touch-device .nav-links a { flex: 0 0 auto; font-size: 10px; padding: 6px 4
   font-size: clamp(6px, 2vw, 10px);
   letter-spacing: -0.45px;
 }
+
+
+/* Minecraft sweet berries drifting down like gentle snowfall. */
+.berry-fall {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+.falling-berry {
+  position: absolute;
+  top: -28px;
+  width: 4px;
+  height: 4px;
+  background: #d72b4c;
+  image-rendering: pixelated;
+  box-shadow:
+    -4px 4px #c51f3d, 0 4px #e13b56, 4px 4px #b91e3b,
+    -8px 8px #c51f3d, -4px 8px #e13b56, 0 8px #d72b4c, 4px 8px #c51f3d, 8px 8px #a91835,
+    -4px 12px #b91e3b, 0 12px #d72b4c, 4px 12px #c51f3d,
+    0 16px #a91835;
+  animation: berry-drift linear infinite;
+  will-change: transform;
+}
+.falling-berry::before {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  top: -4px;
+  left: 0;
+  background: #65a943;
+  box-shadow: 4px 0 #82bd4d, -4px 4px #4f9638, 0 4px #5ca33e;
+}
+@keyframes berry-drift {
+  0% { transform: translate3d(0, -30px, 0) rotate(0deg); }
+  50% { transform: translate3d(var(--sway), 52vh, 0) rotate(150deg); }
+  100% { transform: translate3d(0, 108vh, 0) rotate(320deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .berry-fall { display: none; }
+}
