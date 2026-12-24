@@ -52,7 +52,7 @@
   function renderHome() {
     var host = document.getElementById("home");
     if (!host) return;
-    var p = SITE.profile, a = SITE.about;
+    var p = SITE.profile;
     var h = "";
 
     h += '<section class="hero about-hero wrap">' +
