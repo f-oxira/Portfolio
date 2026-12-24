@@ -17,7 +17,7 @@
   /* Project pages live two folders deep (software/<id>/, mods/<id>/), so
      root-relative asset paths from the data file need ../../ up there.
      Listing pages sit at the root and don't need it. */
-  var ROOT = document.body.getAttribute("data-root") || (document.body.getAttribute("data-project") ? "../../" : "");
+  var ROOT = document.body.getAttribute("data-root") || (document.body.getAttribute("data-project") ? "../../" : "/Portfolio/");
   function asset(src) { return /^https?:\/\//.test(src) ? src : ROOT + src; }
 
   function esc(s) {
@@ -389,7 +389,7 @@
       links += '<a class="plink"' + ext(l.url) + '>' + esc(l.label) + '</a>';
     });
 
-    var href = base + "/" + p.id + "/";
+    var href = "/Portfolio/" + base + "/" + p.id + "/";
     var img = p.images && p.images.length ? p.images[0] : null;
 
     return '<article class="preview reveal" id="' + esc(p.id) + '">' +
