@@ -237,7 +237,7 @@
 
     function paint() {
       var v = SITE.vouches[idx];
-      img.src = v.img;
+      img.src = asset(v.img);
       img.alt = "Vouch screenshot";
     }
     function open(i) {
