@@ -2402,9 +2402,7 @@ body[data-page="rdmc"] .service-card h4 {
 
 /* Welcome overlay: keep the homepage fixed behind the modal. */
 body.welcome-open { overflow: hidden !important; }
-.welcome-modal-skin {
-  transform: scaleX(-1) scale(1.08);
-}
+.welcome-modal-skin { transform: none; }
 @media (max-width: 650px) {
-  .welcome-modal-skin { transform: scaleX(-1) scale(1.04); }
+  .welcome-modal-skin { transform: none; }
 }
