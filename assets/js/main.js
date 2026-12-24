@@ -161,7 +161,7 @@
       '</div>' +
       '<div class="vouch-carousel" aria-label="Vouch screenshot carousel">' +
         '<button class="vouch-slide" type="button" data-v="0" aria-label="Open current vouch screenshot">' +
-          '<img class="vouch-slide-img" src="' + esc(SITE.vouches[0].img) + '" alt="Vouch screenshot 1" loading="lazy">' +
+          '<img class="vouch-slide-img" src="' + esc(asset(SITE.vouches[0].img)) + '" alt="Vouch screenshot 1" loading="lazy">' +
         '</button>' +
         '<div class="vouch-progress" aria-hidden="true"><span></span></div>' +
       '</div>' +
@@ -204,7 +204,7 @@
           slide.classList.remove("changing");
           changing = false;
         };
-        slideImg.src = item.img;
+        slideImg.src = asset(item.img);
         if (slideImg.complete && slideImg.naturalWidth) slideImg.onload();
       }, 420);
       if (progress) {
