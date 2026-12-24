@@ -57,10 +57,7 @@
 
     h += '<section class="hero about-hero wrap">' +
       '<div class="hero-portrait">' +
-        '<div class="portrait-pair">' +
-          '<img class="avatar" src="' + esc(p.avatar) + '" alt="Foxira avatar" width="270" height="338">' +
-          '<img class="minecraft-skin" src="https://s.namemc.com/3d/skin/body.png?id=240868391c8deed5&width=300&height=450" alt="Foxira Minecraft skin 3D model" width="180" height="270" loading="eager">' +
-        '</div>' +
+        '<img class="avatar" src="' + esc(p.avatar) + '" alt="Foxira avatar" width="270" height="338">' +
         '<p class="portrait-note">Thanks Aya for the pfp</p>' +
       '</div>' +
       '<div class="hero-text">' +
@@ -73,6 +70,7 @@
           '<a class="btn" href="/Portfolio/experience/">See my experience' + arrow() + '</a>' +
         '</div>' +
       '</div>' +
+      '<img class="minecraft-skin" src="https://s.namemc.com/3d/skin/body.png?id=240868391c8deed5&width=300&height=450" alt="Foxira Minecraft skin 3D model" width="180" height="270" loading="eager">' +
     '</section>';
 
     var vCount = SITE.vouches.length;
