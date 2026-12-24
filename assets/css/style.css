@@ -1822,9 +1822,9 @@ html.touch-device .nav-links a { flex: 0 0 auto; font-size: 10px; padding: 6px 4
     width: 88px;
     max-height: 145px;
     right: 0;
-    top: auto;
-    bottom: 18px;
-    transform: scaleX(-1);
+    top: 25%;
+    bottom: auto;
+    transform: translateY(-50%) scaleX(-1);
   }
   .about-hero .hero-text { padding-right: 0; }
 }
