@@ -717,7 +717,6 @@ ul.history .h-role { color: var(--accent); font-size: 13px; white-space: nowrap;
   .reveal { opacity: 1; transform: none; }
 }
 
-
 /* ---- Refinement pass: focus, featured work and shared footer --------- */
 :focus-visible {
   outline: 2px solid var(--accent);
@@ -825,7 +824,6 @@ ul.history .h-role { color: var(--accent); font-size: 13px; white-space: nowrap;
   .featured-card { grid-template-columns: 1fr; }
   .featured-media { min-height: 0; aspect-ratio: 16 / 9; border-right: 0; border-bottom: 1px solid var(--line); }
 }
-
 
 /* =========================================================================
    Foxira visual direction: independent studio / editorial field notes.
@@ -1188,7 +1186,6 @@ ul.plain li { padding: 5px 0; }
   .proof-num { font-size: 56px; }
 }
 
-
 /* Device art direction: intentionally distinct desktop and phone compositions. */
 @media (min-width: 761px) {
   .wrap { max-width: 1240px; }
@@ -1248,7 +1245,6 @@ ul.plain li { padding: 5px 0; }
   .proof-body h2 { font-size: 25px; }
   .page-head { padding-top: 46px; }
   .footer-inner { grid-template-columns: 1fr; }
-  .footer-links { justify-content: flex-start; }
 }
 @media (max-width: 420px) {
   .wrap { padding-left: 16px; padding-right: 16px; }
@@ -1260,7 +1256,6 @@ ul.plain li { padding: 5px 0; }
   .hero-actions .btn.primary { grid-column: auto; }
   .fact-grid { grid-template-columns: 1fr; }
 }
-
 
 /* Keep the phone composition on touch devices even when browser zoom-out
    expands the CSS viewport beyond the normal mobile breakpoint. */
@@ -1312,7 +1307,6 @@ ul.plain li { padding: 5px 0; }
   .hero-actions .btn.primary { grid-column: auto; }
 }
 
-
 /* Cool midnight base keeps the sky-blue accent consistent across pages. */
 :root {
   --bg: #050b12;
@@ -1326,7 +1320,6 @@ ul.plain li { padding: 5px 0; }
 }
 .site-header { background: rgba(5, 11, 18, .94); }
 .site-footer { background: #030912; }
-
 
 /* Phone-first layout is keyed to touch capability, not viewport width.
    Browser zoom-out can make a phone report a desktop-sized CSS viewport. */
@@ -1398,7 +1391,6 @@ html.touch-device .footer-links { justify-content: flex-start; }
   html.touch-device .hero-actions .btn.primary { grid-column: auto; }
 }
 
-
 /* Final phone sizing: keep the profile compact and readable without desktop mode. */
 html.touch-device .hero-portrait { width:112px; max-width:112px; margin:0 0 4px 6px; }
 html.touch-device .about-hero .avatar { width:112px; height:112px; aspect-ratio:1; border-radius:50%; object-fit:cover; }
@@ -1408,7 +1400,6 @@ html.touch-device .hero .lede, html.touch-device .about-hero .lede { font-size:1
 html.touch-device .section-head h2 { font-size:23px; }
 html.touch-device .links-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 html.touch-device .link-card { min-width:0; padding:14px; }
-
 
 /* Phone layout correction: keep the identity row compact and put the intro
    beside the portrait, with the longer content flowing at full width. */
@@ -1477,7 +1468,6 @@ html.touch-device .link-card { min-width:0; padding:14px; }
     aspect-ratio: 4 / 5;
     object-fit: cover;
   }
-  .portrait-note { display: none; }
   .about-hero .hero-text { display: contents; }
   .about-hero .hero-text h1 {
     grid-column: 2;
@@ -1519,13 +1509,11 @@ html.touch-device .link-card { min-width:0; padding:14px; }
     text-align: center;
     white-space: normal;
   }
-  .hero-actions .btn.primary { grid-column: 1 / -1; }
   .section { padding: 38px 0; }
   .section-head { align-items: flex-start; }
   .section-head h2, .prose h2 { font-size: 27px; }
   .featured-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .featured-card, .featured-card:not(:first-child) { display: block; min-width: 0; }
-  .featured-card:first-child { grid-row: auto; }
   .featured-media,
   .featured-card:first-child .featured-media,
   .featured-card:not(:first-child) .featured-media {
@@ -1535,7 +1523,6 @@ html.touch-device .link-card { min-width:0; padding:14px; }
   }
   .featured-copy,
   .featured-card:not(:first-child) .featured-copy { padding: 13px 0 0; }
-  .featured-copy p { min-height: 0; }
   .links-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
   .link-card { min-width: 0; overflow-wrap: anywhere; }
   .proof { align-items: center; gap: 18px; }
@@ -1552,7 +1539,6 @@ html.touch-device .link-card { min-width:0; padding:14px; }
   .proof { align-items: flex-start; }
   .proof-num { font-size: 52px; }
 }
-
 
 /* A quiet animated ambient glow adds depth without competing with content. */
 body { isolation: isolate; position: relative; }
@@ -1587,7 +1573,6 @@ body::before {
   body::before { animation: none; transform: none; }
 }
 
-
 /* Unified pure-black canvas and restrained Minecraft-inspired atmosphere. */
 :root {
   --bg: #000000;
@@ -1600,7 +1585,6 @@ body::before {
   --faint: #7897aa;
 }
 html, body { background: #000; }
-body { isolation: isolate; position: relative; }
 .site-header { background: rgba(0, 0, 0, .88); }
 .site-footer { background: #000; }
 body::before {
@@ -1611,7 +1595,6 @@ body::before {
     radial-gradient(ellipse at 12% 88%, rgba(24, 65, 112, .08), transparent 30%);
   animation: ambient-drift 38s ease-in-out infinite alternate;
 }
-.site-header, main, .site-footer { position: relative; z-index: 1; }
 
 /* Give the Experience page a deliberate, consistent content structure. */
 #experience .section { padding-top: 38px; padding-bottom: 38px; }
@@ -1664,7 +1647,6 @@ body::before {
   body::after { animation: none; }
 }
 
-
 /* Hands-free vouch reel: the frame hugs each screenshot's natural dimensions. */
 #experience .vouch-carousel {
   display: flex; flex-direction: column; align-items: center;
@@ -1707,10 +1689,6 @@ body::before {
   #experience .vouch-slide { transition: none; }
 }
 
-
-
-
-
 /* ---- Compact homepage spacing --------------------------------------- */
 body[data-page="home"] .about-hero { padding-bottom: 20px; }
 body[data-page="home"] .about-hero + .section { padding-top: 20px; }
@@ -1719,7 +1697,6 @@ body[data-page="home"] main { padding-bottom: 48px; }
 /* Remove excess space below the homepage's final project section. */
 body[data-page="home"] main { padding-bottom: 0; }
 body[data-page="home"] #home > .section:last-child { padding-bottom: 12px; }
-
 
 /* Compact phone header: keep navigation on one short row where possible. */
 @media (max-width: 760px) {
@@ -1760,7 +1737,6 @@ html.touch-device .nav-links {
 }
 html.touch-device .nav-links a { flex: 0 0 auto; font-size: 10px; padding: 6px 4px; }
 
-
 /* Compact footer navigation */
 .site-footer { padding: 12px 0 10px; }
 .footer-inner { display: flex; flex-direction: column; gap: 10px; align-items: stretch; }
@@ -1780,7 +1756,6 @@ html.touch-device .nav-links a { flex: 0 0 auto; font-size: 10px; padding: 6px 4
   font-size: 11px;
 }
 .footer-bottom small, .back-top { font-size: 11px; }
-
 
 /* Footer navigation: seven equal-width slots, never a horizontal scroller. */
 .site-footer, .footer-inner { min-width: 0; max-width: 100%; }
@@ -1804,9 +1779,6 @@ html.touch-device .nav-links a { flex: 0 0 auto; font-size: 10px; padding: 6px 4
   font-size: clamp(6px, 2vw, 10px);
   letter-spacing: -0.45px;
 }
-
-
-
 
 /* Minecraft skin anchored at the far right of the hero without changing its grid. */
 .about-hero { position: relative; }
@@ -1837,7 +1809,6 @@ html.touch-device .nav-links a { flex: 0 0 auto; font-size: 10px; padding: 6px 4
   .about-hero .hero-text { padding-right: 0; }
 }
 
-
 /* Center the final hero action when it wraps onto its own row. */
 .hero-actions .hero-experience {
   grid-column: 1 / -1;
@@ -1863,7 +1834,6 @@ body[data-page="about"] #about .links-grid {
   body[data-page="about"] #about .section { padding: 30px 0; }
   body[data-page="about"] #about .fact-grid { gap: 18px; margin-top: 18px; }
 }
-
 
 /* ---- Consistency and readability repair ----------------------------- */
 :root {
@@ -1952,8 +1922,6 @@ p, li { text-wrap: pretty; }
 @media (max-width: 760px) {
   .preview { grid-template-columns: 1fr; gap: 16px; }
   .preview-media { aspect-ratio: 16 / 9; }
-  .footer-inner { grid-template-columns: 1fr; gap: 18px; }
-  .footer-links { justify-content: flex-start; }
 }
 @media (max-width: 520px) {
   .nav-ext { display: none; }
@@ -1962,7 +1930,6 @@ p, li { text-wrap: pretty; }
   .project-body { gap: 20px !important; }
   .footer-links { gap: 12px 16px; }
 }
-
 
 /* ---- Desktop navigation: balanced, clear and deliberately spaced ---- */
 @media (min-width: 1001px) {
@@ -2048,7 +2015,6 @@ p, li { text-wrap: pretty; }
   }
 }
 
-
 /* Keep Playfair typography consistent on wide desktop layouts too. */
 @media (min-width: 1001px) {
   body, body * {
@@ -2060,7 +2026,6 @@ p, li { text-wrap: pretty; }
     letter-spacing: 0;
   }
 }
-
 
 /* ---- Refined shared header/footer typography and compact footer ----- */
 .site-header, .site-header *,
@@ -2215,8 +2180,6 @@ html, body, body * {
   .site-footer .footer-links a { font-size: 10px !important; }
   .site-footer .footer-bottom { margin-top: 2px; }
 }
-
-
 
 /* Ensure the external portfolio link sits centrally in the footer. */
 .site-footer .footer-links a[href*="curseforge.com"] {
