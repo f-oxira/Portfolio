@@ -844,7 +844,7 @@ ul.history .h-role { color: var(--accent); font-size: 13px; white-space: nowrap;
   --accent-soft: rgba(112, 201, 255, .16);
   --radius: 2px;
   --maxw: 1160px;
-  --font: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font: "Playfair Display", Georgia, serif;
 }
 
 body {
@@ -2045,5 +2045,18 @@ p, li { text-wrap: pretty; }
     color: #fff;
     border-color: rgba(148, 163, 184, .42);
     background: rgba(255, 255, 255, .07);
+  }
+}
+
+
+/* Keep Playfair typography consistent on wide desktop layouts too. */
+@media (min-width: 1001px) {
+  body, body * {
+    font-family: "Playfair Display", Georgia, serif;
+  }
+  .site-header .nav-links a,
+  .site-header .nav-ext a {
+    font-size: 13px;
+    letter-spacing: 0;
   }
 }
