@@ -470,28 +470,7 @@
   }
 
   /* ---- Boot ---------------------------------------------------------- */
-  function createAmbientBubbles() {
-    if (document.querySelector(".ambient-bubbles")) return;
-    var layer = document.createElement("div");
-    layer.className = "ambient-bubbles";
-    layer.setAttribute("aria-hidden", "true");
-    for (var i = 0; i < 24; i++) {
-      var bubble = document.createElement("span");
-      bubble.className = "ambient-bubble";
-      var size = 7 + ((i * 17) % 23);
-      bubble.style.left = ((i * 47) % 100) + "%";
-      bubble.style.setProperty("--bubble-size", size + "px");
-      bubble.style.setProperty("--bubble-time", (15 + ((i * 11) % 19)) + "s");
-      bubble.style.setProperty("--bubble-delay", (-((i * 7) % 32)) + "s");
-      bubble.style.setProperty("--bubble-drift", (((i * 13) % 90) - 45) + "px");
-      bubble.style.setProperty("--bubble-alpha", (0.22 + ((i * 3) % 5) * 0.07).toFixed(2));
-      layer.appendChild(bubble);
-    }
-    document.body.insertBefore(layer, document.body.firstChild);
-  }
-
   function boot() {
-    createAmbientBubbles();
     markNav();
     var page = document.body.getAttribute("data-page");
     if (page === "home") renderHome();
