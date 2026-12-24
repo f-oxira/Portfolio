@@ -65,9 +65,9 @@
         '<p class="alias">also known as ' + esc(p.alias) + ' &middot; ' + esc(p.location) + '</p>' +
         '<p class="lede">' + esc(p.intro) + '</p>' +
         '<div class="hero-actions">' +
-          '<a class="btn" href="/Portfolio/software/">Explore software' + arrow() + '</a>' +
-          '<a class="btn" href="/Portfolio/mods/">Explore mods' + arrow() + '</a>' +
-          '<a class="btn hero-experience" href="/Portfolio/experience/">See my experience' + arrow() + '</a>' +
+          '<a class="btn" href="/Portfolio/software/">Explore software</a>' +
+          '<a class="btn" href="/Portfolio/mods/">Explore mods</a>' +
+          '<a class="btn hero-experience" href="/Portfolio/experience/">See my experience</a>' +
         '</div>' +
       '</div>' +
       '<img class="minecraft-skin" src="https://s.namemc.com/3d/skin/body.png?id=240868391c8deed5&model=slim&width=300&height=450" alt="Foxira Minecraft skin 3D model" width="180" height="270" loading="eager">' +
@@ -78,7 +78,7 @@
       '<div class="proof-num">' + vCount + '</div>' +
       '<div class="proof-body">' +
         '<h2>Vouches</h2>' +
-        '<a class="btn" href="/Portfolio/experience/#vouches">See all ' + vCount + ' vouches' + arrow() + '</a>' +
+        '<a class="btn" href="/Portfolio/experience/#vouches">See all ' + vCount + ' vouches</a>' +
       '</div>' +
     '</div></section>';
 
