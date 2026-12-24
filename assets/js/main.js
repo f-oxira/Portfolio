@@ -394,7 +394,7 @@
 
     return '<article class="preview reveal" id="' + esc(p.id) + '">' +
       '<a class="preview-media" href="' + esc(href) + '" tabindex="-1" aria-hidden="true">' +
-        (img ? '<img src="' + esc(img.src) + '" alt="" loading="lazy">' : '') +
+        (img ? '<img src="' + esc(asset(img.src)) + '" alt="" loading="lazy">' : '') +
       '</a>' +
       '<div class="preview-body">' +
         '<div class="preview-head"><h2><a href="' + esc(href) + '">' + esc(p.name) + '</a></h2>' + chips + '</div>' +
