@@ -2138,7 +2138,7 @@ p, li { text-wrap: pretty; }
 
 /* ---- Final shared typography and compact navigation/footer ---------- */
 /* Keep the selected typeface consistent across every page and breakpoint. */
-@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&display=swap");
+
 html, body, body * {
   font-family: "Playfair Display", Georgia, serif !important;
 }
@@ -2216,3 +2216,13 @@ html, body, body * {
   .site-footer .footer-bottom { margin-top: 2px; }
 }
 
+
+
+/* Ensure the external portfolio link sits centrally in the footer. */
+.site-footer .footer-links a[href*="curseforge.com"] {
+  flex: 0 0 100%;
+  width: max-content;
+  max-width: 100%;
+  margin-inline: auto;
+  text-align: center;
+}
