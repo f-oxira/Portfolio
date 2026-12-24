@@ -346,9 +346,9 @@
     if (p.status) chips += '<span class="chip dev">' + esc(p.status) + '</span>';
 
     var links = "";
-    if (p.curseforge) links += '<a class="btn primary"' + ext(p.curseforge) + '>CurseForge' '</a>';
+    if (p.curseforge) links += '<a class="btn primary"' + ext(p.curseforge) + '>CurseForge</a>';
     if (p.links) p.links.forEach(function (l) {
-      links += '<a class="btn"' + ext(l.url) + '>' + esc(l.label) '</a>';
+      links += '<a class="btn"' + ext(l.url) + '>' + esc(l.label) + '</a>';
     });
 
     var feats = p.features.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("");
