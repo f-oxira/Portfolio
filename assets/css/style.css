@@ -2226,3 +2226,31 @@ html, body, body * {
   margin-inline: auto;
   text-align: center;
 }
+
+/* ---- Stronger, brighter content typography -------------------------- */
+:root {
+  --text: #ffffff;
+  --muted: #ffffff;
+  --faint: #ffffff;
+}
+body { color: #fff; }
+main p,
+main li,
+main .fact h3,
+main .project-meta,
+main .section-note,
+main .muted-note {
+  color: #fff !important;
+}
+main .prose p,
+main .fact p,
+main ul.plain li,
+main .preview-desc,
+main .project-info .desc,
+main .project-info .tagline,
+main .preview-tag {
+  color: #fff !important;
+  font-size: clamp(17px, 1.35vw, 20px) !important;
+  font-weight: 650 !important;
+  line-height: 1.65;
+}
