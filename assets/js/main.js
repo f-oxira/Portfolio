@@ -54,22 +54,6 @@
     var p = SITE.profile;
     var h = "";
 
-    h += '<div class="welcome-modal-backdrop" id="welcome-modal" role="dialog" aria-modal="true" aria-labelledby="welcome-title">' +
-      '<section class="welcome-modal">' +
-        '<div class="welcome-modal-copy">' +
-          '<h2 id="welcome-title">Hey, I\'m ' + esc(p.name) + '<span class="hero-period">.</span></h2>' +
-          '<p class="welcome-meta">' + esc(p.alias) + ' &middot; 16 · UK</p>' +
-          '<p class="welcome-meta welcome-role">' + esc(p.role) + '</p>' +
-          '<p class="welcome-description">I enjoy creating software and Minecraft mods, working with communities, and turning ideas into practical projects.</p>' +
-          '<button class="btn primary welcome-continue" id="welcome-continue" type="button">Continue <span aria-hidden="true">&rarr;</span></button>' +
-        '</div>' +
-        '<div class="welcome-modal-visual">' +
-          '<img class="welcome-modal-avatar" src="' + esc(p.avatar) + '" alt="Foxira profile picture" width="220" height="275">' +
-          '<img class="welcome-modal-skin" src="https://s.namemc.com/3d/skin/body.png?id=240868391c8deed5&model=slim&theta=-30&phi=21&time=90&width=600&height=800" alt="Foxira Minecraft skin" width="220" height="330">' +
-        '</div>' +
-      '</section>' +
-    '</div>';
-
     h += '<section class="hero about-hero wrap">' +
       '<div class="hero-portrait">' +
         '<img class="avatar" src="' + esc(p.avatar) + '" alt="Foxira avatar" width="270" height="338">' +
@@ -102,24 +86,15 @@
       '<div class="featured-grid">' + featured.map(function (p) {
         var image = p.images && p.images.length ? p.images[0] : null;
         var destination = pageOf(p) + "/" + p.id + "/";
-        return '<a class="featured-card" href="' + esc(destination) + '">' +
-          '<div class="featured-media' + (p.id === "rivet" ? " featured-media-logo" : "") + '">' + (image ? '<img src="' + esc(asset(image.src)) + '" alt="' + esc(image.alt) + '" loading="lazy">' : '') + '</div>' +
+        return '<article class="featured-card">' +
+          '<a class="featured-media-link" href="' + esc(destination) + '" aria-label="Open ' + esc(p.name) + ' project">' +
+            '<div class="featured-media' + (p.id === "rivet" ? " featured-media-logo" : "") + '">' + (image ? '<img src="' + esc(asset(image.src)) + '" alt="' + esc(image.alt) + '" loading="lazy" decoding="async">' : '') + '</div></a>' +
           '<div class="featured-copy"><div class="featured-title"><h3>' + esc(p.name) + '</h3>' +
           (p.status ? '<span class="chip dev">' + esc(p.status) + '</span>' : '') + '</div>' +
-          '<p>' + esc(p.tagline) + '</p><span class="featured-link">View project &rarr;</span></div></a>';
+          '<p>' + esc(p.tagline) + '</p><a class="featured-link" href="' + esc(destination) + '">View project &rarr;</a></div></article>';
       }).join("") + '</div></div></section>';
 
     host.innerHTML = h;
-    var welcome = document.getElementById("welcome-modal");
-    var continueButton = document.getElementById("welcome-continue");
-    if (continueButton && welcome) {
-      document.body.classList.add("welcome-open");
-      continueButton.addEventListener("click", function () {
-        welcome.classList.add("is-closing");
-        document.body.classList.remove("welcome-open");
-        window.setTimeout(function () { welcome.remove(); }, 220);
-      });
-    }
   }
 
   /* ---- About --------------------------------------------------------- */
