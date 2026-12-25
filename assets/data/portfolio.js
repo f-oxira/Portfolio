@@ -9,20 +9,20 @@ window.SITE = {
     name: "Foxira",
     alias: "Rings",
     avatar: "assets/img/foxira.jpg",
-    role: "Minecraft Staff, Builder & Discord Configuration",
+    role: "Minecraft Staff & Discord Configuration",
     location: "United Kingdom",
     github: "https://github.com/f-oxira",
     curseforge: "https://www.curseforge.com/members/foxira/projects",
     intro:
       "I build software and Fabric mods, mostly around the things " +
       "I enjoy using. I also work in Minecraft communities, from moderation " +
-      "and building to Discord server configuration."
+      "and Discord server configuration."
   },
 
   about: {
     intro:
       "Hello, I'm Foxira (also known as Rings), a UK-based staff member with " +
-      "experience in Minecraft moderation, management, building, and Discord " +
+      "experience in Minecraft moderation, management, and Discord " +
       "configuration.",
     ign: ["Rings_", "foxira_", "Fxuri"],
     interests: [
