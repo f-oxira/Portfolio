@@ -2428,3 +2428,38 @@ body.welcome-open { overflow: hidden !important; }
     margin-top: 12px;
   }
 }
+
+
+/* Desktop portrait frame: keep the full avatar and credit inside its border. */
+@media (min-width: 761px) {
+  .hero-portrait {
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 300px;
+    min-width: 0;
+    padding: 18px;
+    margin: 0;
+  }
+  .hero-portrait::before {
+    inset: 0;
+    box-sizing: border-box;
+  }
+  .about-hero .avatar {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: 0;
+  }
+  .portrait-note {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    margin: 12px 0 0;
+    padding: 0;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    line-height: 1.4;
+  }
+}
