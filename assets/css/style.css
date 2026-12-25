@@ -2463,3 +2463,28 @@ body.welcome-open { overflow: hidden !important; }
     line-height: 1.4;
   }
 }
+
+
+/* Selected work: keep every project the same size in a single vertical list. */
+.featured-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 26px;
+}
+.featured-card,
+.featured-card:not(:first-child) {
+  display: block;
+  min-width: 0;
+  grid-row: auto;
+}
+.featured-media,
+.featured-card:first-child .featured-media,
+.featured-card:not(:first-child) .featured-media {
+  width: 100%;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+}
+.featured-copy,
+.featured-card:not(:first-child) .featured-copy {
+  padding: 14px 0 0;
+}
