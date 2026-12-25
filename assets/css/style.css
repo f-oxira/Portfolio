@@ -2603,3 +2603,13 @@ body.welcome-open { overflow: hidden !important; }
   .site-footer .footer-bottom small { font-size: 11px !important; }
 }
 
+
+
+/* Selected work: slightly narrower cards on desktop for a calmer scale. */
+@media (min-width: 761px) {
+  .featured-grid {
+    width: 92%;
+    max-width: 1080px;
+    margin-inline: auto;
+  }
+}
