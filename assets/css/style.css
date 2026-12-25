@@ -2406,3 +2406,25 @@ body.welcome-open { overflow: hidden !important; }
 @media (max-width: 650px) {
   .welcome-modal-skin { transform: none; }
 }
+
+
+/* Keep the portrait, credit and decorative frame together on desktop. */
+@media (min-width: 761px) {
+  .hero-portrait {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 0 13px 13px 0;
+  }
+  .hero-portrait::before {
+    top: 13px;
+    left: 13px;
+    right: 0;
+    bottom: 0;
+  }
+  .portrait-note {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    margin-top: 12px;
+  }
+}
