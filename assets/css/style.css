@@ -2657,3 +2657,44 @@ body.welcome-open { overflow: hidden !important; }
     margin-top: 2px;
   }
 }
+
+
+/* Selected work: image and project action are the only linked surfaces. */
+@media (min-width: 761px) {
+  body[data-page="home"] .featured-card {
+    grid-template-columns: minmax(190px, 27%) minmax(0, 1fr);
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    transform: none;
+  }
+  body[data-page="home"] .featured-media-link {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+  body[data-page="home"] .featured-media { border: 0; }
+  body[data-page="home"] .featured-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    image-rendering: auto;
+    transform: none !important;
+    filter: none !important;
+  }
+  body[data-page="home"] .featured-copy { padding: 0; }
+  body[data-page="home"] .featured-link {
+    display: inline-flex;
+    padding: 8px 13px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    text-decoration: none;
+  }
+  body[data-page="home"] .featured-link:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+}
