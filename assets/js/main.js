@@ -153,7 +153,7 @@
       '<div class="section-head"><h2>Server history</h2></div>' +
       '<div class="history-cols">' +
         '<div><h3 class="sub">General</h3>' + historyList(e.servers) + '</div>' +
-        '<div><h3 class="sub">Building</h3>' + historyList(e.building) + '</div>' +
+        '<div><h3 class="sub">Former building roles</h3>' + historyList(e.building) + '</div>' +
       '</div>' +
     '</div></section>';
 
