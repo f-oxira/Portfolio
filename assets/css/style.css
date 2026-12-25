@@ -2488,3 +2488,118 @@ body.welcome-open { overflow: hidden !important; }
 .featured-card:not(:first-child) .featured-copy {
   padding: 14px 0 0;
 }
+
+
+/* ---- Desktop-wide layout and footer refinement ---------------------- */
+/* These rules are desktop-only; all phone and tablet breakpoints remain
+   governed by their existing styles. */
+@media (min-width: 761px) {
+  html, body { min-width: 0; }
+  body { overflow-x: clip; }
+  .wrap {
+    width: min(1240px, calc(100% - 64px));
+    max-width: 1240px;
+    margin-inline: auto;
+  }
+  main { min-width: 0; }
+  main > section,
+  main .section,
+  main .page-head,
+  main .project,
+  main .hero {
+    min-width: 0;
+  }
+  main img,
+  main video,
+  main iframe {
+    max-width: 100%;
+  }
+  .page-head {
+    padding-top: clamp(54px, 6vw, 82px);
+    padding-bottom: clamp(28px, 3vw, 42px);
+  }
+  .page-head > *,
+  .section-head > * { min-width: 0; }
+  .section { padding-top: clamp(38px, 4vw, 58px); padding-bottom: clamp(38px, 4vw, 58px); }
+  .project-body,
+  .history-cols,
+  .preview,
+  .fact-grid,
+  .tiles,
+  .vouch-grid,
+  .links-grid,
+  .service-grid { min-width: 0; }
+  .project-body > *,
+  .history-cols > *,
+  .preview > *,
+  .fact-grid > *,
+  .tiles > *,
+  .vouch-grid > *,
+  .links-grid > *,
+  .service-grid > * { min-width: 0; }
+
+  /* Footer: two balanced columns, tidy links, and a stable legal row. */
+  .site-footer {
+    padding: 24px 0 18px !important;
+  }
+  .site-footer .footer-inner {
+    display: grid !important;
+    grid-template-columns: minmax(230px, .8fr) minmax(0, 1.2fr) !important;
+    align-items: center !important;
+    gap: 16px 36px !important;
+  }
+  .site-footer .footer-brand {
+    min-width: 0;
+    align-self: center;
+  }
+  .site-footer .footer-brand .brand { font-size: 18px; }
+  .site-footer .footer-brand p {
+    max-width: 38ch;
+    margin: 7px 0 0 !important;
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+  }
+  .site-footer .footer-links {
+    display: flex !important;
+    min-width: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end !important;
+    gap: 10px 20px !important;
+    overflow: visible;
+    padding: 4px 0;
+  }
+  .site-footer .footer-links a,
+  .site-footer .back-top {
+    display: inline-flex;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    max-width: 100%;
+    margin: 0 !important;
+    padding: 5px 0;
+    white-space: nowrap;
+    font-size: 12px !important;
+    line-height: 1.4;
+    text-align: left;
+    overflow: visible;
+  }
+  .site-footer .footer-links a[href*="curseforge.com"] {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    margin-inline: 0 !important;
+    text-align: left;
+  }
+  .site-footer .footer-bottom {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    width: 100%;
+    margin-top: 2px;
+    padding-top: 12px !important;
+    gap: 8px 20px;
+  }
+  .site-footer .footer-bottom small { font-size: 11px !important; }
+}
+
