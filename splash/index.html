@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome | Foxira</title>
+  <meta name="description" content="Welcome to Foxira's portfolio.">
+  <meta name="theme-color" content="#05080c">
+  <link rel="canonical" href="https://f-oxira.github.io/Portfolio/splash/">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css?v=74">
+  <style>
+    body[data-page="splash"] { min-height:100vh; display:grid; place-items:center; padding:28px 18px; background:radial-gradient(ellipse at 50% 20%,rgba(183,92,255,.13),transparent 48%),#05080c; }
+    .splash { width:min(900px,100%); display:grid; grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr); align-items:center; gap:clamp(28px,6vw,64px); padding:clamp(26px,5vw,58px); border:1px solid rgba(255,255,255,.1); border-radius:26px; background:linear-gradient(145deg,rgba(20,24,34,.96),rgba(9,12,18,.96)); box-shadow:0 28px 90px rgba(0,0,0,.45); }
+    .splash-portrait { display:grid; place-items:center; min-width:0; }
+    .splash-portrait img { display:block; width:min(100%,270px); max-height:340px; object-fit:contain; border-radius:20px; filter:drop-shadow(0 18px 32px rgba(0,0,0,.4)); }
+    .splash-copy .eyebrow { color:#bd83ff; font-size:.78rem; font-weight:800; letter-spacing:.18em; text-transform:uppercase; }
+    .splash-copy h1 { margin:12px 0 8px; color:#fff; font-size:clamp(2.5rem,7vw,4.5rem); line-height:1; letter-spacing:-.055em; }
+    .splash-copy .alias { margin:0 0 22px; color:#a8adbb; }
+    .splash-copy p:not(.alias) { max-width:44ch; color:#d0d3dc; line-height:1.75; }
+    .splash-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+    @media(max-width:650px) { .splash { grid-template-columns:1fr; gap:20px; text-align:center; } .splash-portrait img { width:min(58vw,210px); max-height:230px; } .splash-copy p:not(.alias) { margin-inline:auto; } .splash-actions { justify-content:center; } }
+  </style>
+</head>
+<body data-page="splash">
+  <main class="splash" aria-labelledby="splash-title">
+    <div class="splash-portrait">
+      <img src="../assets/img/foxira.jpg" alt="Foxira's profile picture" width="270" height="338">
+    </div>
+    <section class="splash-copy">
+      <span class="eyebrow">Welcome to my portfolio</span>
+      <h1 id="splash-title">Hey, I'm Foxira.</h1>
+      <p class="alias">Also known as Rings · United Kingdom</p>
+      <p>I make software and Fabric mods, and have spent time working in Minecraft communities. This is where I keep the projects, experience and things I've worked on.</p>
+      <div class="splash-actions">
+        <a class="btn primary" href="../">Enter portfolio</a>
+        <a class="btn" href="../about/">About me</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
