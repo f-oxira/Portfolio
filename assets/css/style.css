@@ -2613,3 +2613,47 @@ body.welcome-open { overflow: hidden !important; }
     margin-inline: auto;
   }
 }
+
+
+/* Selected work: compact horizontal rows so image, summary and link fit together at 100% zoom. */
+@media (min-width: 761px) {
+  body[data-page="home"] .featured-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    max-width: 1080px;
+    margin-inline: auto;
+    gap: 18px;
+  }
+  body[data-page="home"] .featured-card {
+    display: grid;
+    grid-template-columns: minmax(190px, 27%) minmax(0, 1fr);
+    align-items: center;
+    gap: 24px;
+    min-width: 0;
+    padding: 0 0 18px;
+  }
+  body[data-page="home"] .featured-media,
+  body[data-page="home"] .featured-card:first-child .featured-media {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    min-height: 0;
+  }
+  body[data-page="home"] .featured-copy {
+    min-width: 0;
+    padding: 0;
+  }
+  body[data-page="home"] .featured-title h3 {
+    font-size: 21px;
+  }
+  body[data-page="home"] .featured-copy p {
+    max-width: 72ch;
+    margin: 8px 0 10px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  body[data-page="home"] .featured-link {
+    display: inline-block;
+    margin-top: 2px;
+  }
+}
