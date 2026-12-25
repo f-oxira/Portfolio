@@ -55,7 +55,7 @@ window.SITE = {
       "Moderation and player support",
       "Staff coordination",
       "Community engagement",
-      "Building and small-network management",
+      "Past building experience and small-network management",
       "Professional communication"
     ],
     servers: [
@@ -68,9 +68,9 @@ window.SITE = {
       { name: "ForeignMc", role: "Mod" }
     ],
     building: [
-      { name: "WestMC", role: "Builder" },
-      { name: "Acending", role: "Builder" },
-      { name: "Valatic", role: "Trial Builder" }
+      { name: "WestMC", role: "Former Builder" },
+      { name: "Acending", role: "Former Builder" },
+      { name: "Valatic", role: "Former Trial Builder" }
     ],
     vouchesNote: "Screenshots of feedback left on my staff profile by clients, staff and server owners."
   },
